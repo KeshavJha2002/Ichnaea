@@ -1,4 +1,8 @@
 node_modules/
+dist/
+**/dist/
+.runtime/
 examples/
+tools/cpp-tracer/build/
 **/*/node_modules/
 .env

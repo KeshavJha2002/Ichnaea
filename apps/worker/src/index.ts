@@ -1,4 +1,4 @@
-import { runWorkerLoop } from "./orchestration/workerLoop";
+import { runWorkerLoop } from "./orchestration/workerLoop.js";
 
 void runWorkerLoop().catch((error) => {
   console.error(error);

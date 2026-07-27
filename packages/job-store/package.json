@@ -1,0 +1,25 @@
+{
+  "name": "@tracer/job-store",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "src/index.ts",
+  "dependencies": {
+    "@tracer/config": "0.1.0",
+    "@tracer/core": "0.1.0",
+    "pg": "^8.13.1"
+  },
+  "devDependencies": {
+    "@types/pg": "^8.11.10"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "db:check": "tsx src/cli/checkConnection.ts",
+    "db:check:tables": "tsx src/cli/checkTables.ts",
+    "db:migrate": "tsx src/cli/migrate.ts",
+    "test": "vitest run --passWithNoTests",
+    "test:integration": "RUN_POSTGRES_INTEGRATION=1 vitest run --passWithNoTests",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.test.json"
+  }
+}

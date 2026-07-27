@@ -1,8 +1,8 @@
-import { createServer } from "./http/createServer";
+import { loadServerConfig } from "./config/serverConfig.js";
+import { createConfiguredServer } from "./http/createServer.js";
 
-const server = createServer();
-const port = Number(process.env.PORT ?? 3000);
+const config = loadServerConfig();
+const server = await createConfiguredServer();
 
-server.listen(port, () => {
-  console.log(`server listening on :${port}`);
-});
+await server.listen({ port: config.port, host: config.host });
+server.log.info(`server listening on ${config.host}:${config.port}`);

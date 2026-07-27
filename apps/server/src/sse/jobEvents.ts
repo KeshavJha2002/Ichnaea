@@ -1,10 +1,12 @@
-import type { ServerResponse } from "node:http";
+import type { FastifyReply } from "fastify";
 
 export function writeSseEvent(
-  response: ServerResponse,
+  reply: FastifyReply,
   event: string,
   data: unknown,
 ): void {
+  const response = reply.raw;
+
   response.write(`event: ${event}\n`);
   response.write(`data: ${JSON.stringify(data)}\n\n`);
 }

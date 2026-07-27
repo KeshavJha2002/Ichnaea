@@ -1,24 +1,44 @@
-import type { IncomingMessage, ServerResponse } from "node:http";
+import type { FastifyReply, FastifyRequest } from "fastify";
 
-import { submitCode } from "../services/submitCodeService";
+import type { SubmitCodeErrorResponse } from "../contracts/submitCodeContract.js";
+import { submitCode } from "../services/submitCodeService.js";
 
 export async function handleSubmitCode(
-  request: IncomingMessage,
-  response: ServerResponse,
+  request: FastifyRequest,
+  reply: FastifyReply,
 ): Promise<void> {
-  const body = await readJsonBody(request);
-  const result = await submitCode(body);
+  let result: Awaited<ReturnType<typeof submitCode>>;
 
-  response.writeHead(202, { "content-type": "application/json" });
-  response.end(JSON.stringify(result));
-}
+  try {
+    result = await submitCode(request.body);
+  } catch (error) {
+    request.log.error(
+      { err: error, requestId: request.id },
+      "failed to create submission job",
+    );
+    const message = error instanceof Error ? error.message : "invalid request";
+    const isValidationError =
+      message.startsWith("request body") ||
+      message.startsWith("language") ||
+      message.startsWith("code");
 
-async function readJsonBody(request: IncomingMessage): Promise<unknown> {
-  const chunks: Buffer[] = [];
-
-  for await (const chunk of request) {
-    chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk));
+    await writeError(
+      reply,
+      isValidationError ? 400 : 500,
+      isValidationError ? "invalid_request" : "internal_error",
+      isValidationError ? message : "failed to create job",
+    );
+    return;
   }
 
-  return JSON.parse(Buffer.concat(chunks).toString("utf8"));
+  await reply.code(202).send(result);
+}
+
+async function writeError(
+  reply: FastifyReply,
+  statusCode: number,
+  code: SubmitCodeErrorResponse["error"]["code"],
+  message: string,
+): Promise<void> {
+  await reply.code(statusCode).send({ error: { code, message } });
 }

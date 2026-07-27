@@ -1,14 +1,24 @@
-import type { IncomingMessage, ServerResponse } from "node:http";
+import type { FastifyReply, FastifyRequest } from "fastify";
 
-import { getJobStatus } from "../services/jobStatusService";
+import { getJobStatus } from "../services/jobStatusService.js";
+
+type JobStatusParams = {
+  signedJobId: string;
+};
 
 export async function handleJobStatus(
-  _request: IncomingMessage,
-  response: ServerResponse,
-  signedJobId: string,
+  request: FastifyRequest<{ Params: JobStatusParams }>,
+  reply: FastifyReply,
 ): Promise<void> {
-  const result = await getJobStatus(signedJobId);
-
-  response.writeHead(200, { "content-type": "application/json" });
-  response.end(JSON.stringify(result));
+  try {
+    const result = await getJobStatus(request.params.signedJobId);
+    await reply.code(200).send(result);
+  } catch (error) {
+    await reply.code(404).send({
+      error: {
+        code: "job_not_found",
+        message: error instanceof Error ? error.message : "job not found",
+      },
+    });
+  }
 }
