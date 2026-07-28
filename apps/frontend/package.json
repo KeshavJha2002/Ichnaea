@@ -7,7 +7,7 @@
     "dev": "vite",
     "dev:demo": "node ../../scripts/prepare-demo-samples.mjs && VITE_DEMO_MODE=true vite",
     "build": "tsc && vite build",
-    "build:demo": "node ../../scripts/prepare-demo-samples.mjs && tsc && VITE_DEMO_MODE=true vite build",
+    "build:demo": "tsc && VITE_DEMO_MODE=true vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit"
   },

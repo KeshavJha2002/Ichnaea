@@ -493,6 +493,8 @@ Generate the bundled sample artifacts:
 npm run demo:prepare
 ```
 
+Run this locally after changing files in `demo/`. Commit the generated files under `apps/frontend/public/demo-samples` before deploying.
+
 Build the static demo frontend:
 
 ```sh
@@ -518,7 +520,7 @@ and publish:
 apps/frontend/dist
 ```
 
-In demo mode the UI loads bundled `source.cpp`, `static.json`, `trace.jsonl`, and `static-tree.svg` files from `/demo-samples`. Source is read-only and there is no submit route dependency.
+In demo mode the UI loads bundled `source.cpp`, `static.json`, `trace.jsonl`, and `static-tree.svg` files from `/demo-samples`. Source is read-only and there is no submit route dependency. Vercel does not need Clang, Docker, Postgres, Kafka, or `tools/cpp-tracer/build`.
 
 Production-style single server:
 
