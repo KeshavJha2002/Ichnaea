@@ -3,19 +3,14 @@ const ALLOWED_HEADERS = new Set([
   "array",
   "bitset",
   "cmath",
-  "cstddef",
-  "cstdint",
   "deque",
-  "iomanip",
+  "functional",
   "iostream",
   "limits",
-  "list",
   "map",
   "numeric",
-  "optional",
   "queue",
   "set",
-  "sstream",
   "stack",
   "string",
   "tuple",
@@ -23,7 +18,6 @@ const ALLOWED_HEADERS = new Set([
   "unordered_set",
   "utility",
   "vector",
-  "bits/stdc++.h",
 ]);
 
 const BLOCKED_HEADERS = [

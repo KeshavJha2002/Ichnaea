@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "demo": true,
+  "sampleId": "balanced-bst",
+  "title": "Balanced BST",
+  "language": "cpp",
+  "generatedAt": "2026-07-28T09:12:00.806Z",
+  "source": {
+    "objectId": "demo-samples/balanced-bst/source.cpp",
+    "byteLength": 891,
+    "sha256": "d9f880c1348cac5c97602fa85c4a47d7f5246240c88a6dc1ba02c3b9885de805"
+  },
+  "trace": {
+    "objectId": "demo-samples/balanced-bst/trace.jsonl",
+    "eventCount": 566,
+    "byteLength": 70977,
+    "sha256": "730bfa5c3c580d63319b33f318b8ba3a2dea6fb8bbc9839446817c9cd66447bf"
+  },
+  "ast": {
+    "byteLength": 9153878,
+    "sha256": "42fbde54f907aa344f5ff5f7a9efbcaeeefc0cbb7440840c8ca4df30c4bc9ef1",
+    "stored": false
+  },
+  "output": {
+    "exitCode": 120,
+    "stdout": ""
+  }
+}

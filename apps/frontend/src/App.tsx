@@ -6,22 +6,26 @@ import {
   MiniMap,
   Position,
   ReactFlow,
-  type NodeMouseHandler,
+  type ReactFlowInstance,
   type NodeProps,
   useEdgesState,
   useNodesState
 } from "@xyflow/react";
-import { FileJson, Loader2, Pause, Play, RotateCcw, Send, SkipForward } from "lucide-react";
+import { FileJson, Focus, Image, Loader2, Pause, Play, RotateCcw, Send, SkipForward, X } from "lucide-react";
 import {
-  fetchArtifact,
+  fetchDemoManifest,
+  fetchDemoSampleArtifacts,
+  fetchJobResult,
   fetchJobStatus,
   submitCode,
-  subscribeToJobEvents,
-  type JobEventMessage
+  type DemoSample,
+  type JobResultResponse
 } from "./api";
 import {
   buildTraceGraph,
+  getActiveFlowNodeId,
   getAllCollapsibleNodeIds,
+  getRevealPathNodeIds,
   makeFlowElements,
   parseJsonlTrace,
   reduceReplay,
@@ -30,51 +34,58 @@ import {
 } from "./traceModel";
 
 const PLAY_INTERVAL_MS = 650;
-
-const defaultCode = `#include <bits/stdc++.h>
-using namespace std;
-
-class Solution {
-public:
-    int maxCoins(vector<int>& nums) {
-        int n = nums.size();
-        vector<int> a(n + 2, 1);
-        for (int i = 0; i < n; i++) a[i + 1] = nums[i];
-        function<int(int, int)> solve = [&](int left, int right) -> int {
-            if (left + 1 == right) return 0;
-            int best = 0;
-            for (int i = left + 1; i < right; i++) {
-                int candidate = solve(left, i) + a[left] * a[i] * a[right] + solve(i, right);
-                best = max(best, candidate);
-            }
-            return best;
-        };
-        return solve(0, n + 1);
-    }
-};
-
-int main() {
-    vector<int> nums = {3, 1, 5, 8};
-    Solution solution;
-    cout << solution.maxCoins(nums) << "\\n";
-}`;
+const RESULT_POLL_INTERVAL_MS = 1000;
+const DEMO_MODE = import.meta.env.VITE_DEMO_MODE === "true";
 
 type RunState = "idle" | "submitting" | "queued" | "running" | "completed" | "failed";
 
 export function App() {
-  const [code, setCode] = useState(defaultCode);
+  const [code, setCode] = useState("");
+  const [demoSamples, setDemoSamples] = useState<DemoSample[]>([]);
+  const [selectedDemoId, setSelectedDemoId] = useState<string | null>(null);
   const [runState, setRunState] = useState<RunState>("idle");
   const [jobId, setJobId] = useState<string | null>(null);
   const [status, setStatus] = useState("idle");
   const [expiresAt, setExpiresAt] = useState<string | null>(null);
-  const [messages, setMessages] = useState<JobEventMessage[]>([]);
   const [events, setEvents] = useState<TraceEvent[]>([]);
-  const [staticJson, setStaticJson] = useState<string | null>(null);
+  const [staticTreeSvg, setStaticTreeSvg] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [artifactError, setArtifactError] = useState<string | null>(null);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [playing, setPlaying] = useState(false);
+  const [focusMode, setFocusMode] = useState(true);
+  const [staticTreeOpen, setStaticTreeOpen] = useState(false);
+  const [flowInstance, setFlowInstance] = useState<ReactFlowInstance<TraceFlowNode> | null>(null);
   const [collapsedNodeIds, setCollapsedNodeIds] = useState<Set<string>>(new Set());
+
+  useEffect(() => {
+    if (!DEMO_MODE) {
+      return;
+    }
+
+    let cancelled = false;
+    fetchDemoManifest()
+      .then(async (manifest) => {
+        if (cancelled) {
+          return;
+        }
+        setDemoSamples(manifest.samples);
+        const firstSample = manifest.samples[0];
+        if (firstSample) {
+          await loadDemoSample(firstSample);
+        }
+      })
+      .catch((loadError) => {
+        if (!cancelled) {
+          setRunState("failed");
+          setError(loadError instanceof Error ? loadError.message : "Failed to load demo samples.");
+        }
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const graph = useMemo(() => {
     if (events.length === 0) {
@@ -105,6 +116,7 @@ export function App() {
     () => reduceReplay(events, currentEvent?.sequence ?? 0),
     [currentEvent?.sequence, events]
   );
+  const activeNodeId = useMemo(() => getActiveFlowNodeId(replay), [replay]);
   const elements = useMemo(
     () => (traceGraph ? makeFlowElements(traceGraph, replay, collapsedNodeIds) : { nodes: [], edges: [] }),
     [collapsedNodeIds, replay, traceGraph]
@@ -117,6 +129,41 @@ export function App() {
     setNodes(elements.nodes);
     setEdges(elements.edges);
   }, [elements, setEdges, setNodes]);
+
+  useEffect(() => {
+    if (!traceGraph) {
+      return;
+    }
+
+    const revealPath = getRevealPathNodeIds(traceGraph, replay.activeCallId, replay.activeBranchId);
+    setCollapsedNodeIds((current) => {
+      let changed = false;
+      const next = new Set(current);
+      for (const nodeId of revealPath) {
+        if (next.delete(nodeId)) {
+          changed = true;
+        }
+      }
+      return changed ? next : current;
+    });
+  }, [replay.activeBranchId, replay.activeCallId, traceGraph]);
+
+  useEffect(() => {
+    if (!focusMode || !flowInstance || !activeNodeId) {
+      return;
+    }
+
+    const frame = window.requestAnimationFrame(() => {
+      void flowInstance.fitView({
+        nodes: [{ id: activeNodeId }],
+        duration: 520,
+        padding: 1.8,
+        maxZoom: 1.35
+      });
+    });
+
+    return () => window.cancelAnimationFrame(frame);
+  }, [activeNodeId, flowInstance, focusMode, nodes]);
 
   useEffect(() => {
     if (!playing) {
@@ -136,45 +183,18 @@ export function App() {
     return () => window.clearInterval(timer);
   }, [maxIndex, playing]);
 
-  useEffect(() => {
-    if (!jobId) {
+  const handleSubmit = useCallback(async () => {
+    if (DEMO_MODE) {
       return;
     }
 
-    const source = subscribeToJobEvents(
-      jobId,
-      (message) => {
-        setMessages((current) => [message, ...current].slice(0, 40));
-        const nextStatus = readStatus(message.data);
-        if (nextStatus) {
-          setStatus(nextStatus);
-          setRunState(statusToRunState(nextStatus));
-        }
-
-        if (message.event === "execution_completed") {
-          void loadArtifacts(jobId);
-        }
-
-        if (message.event.endsWith("_failed") || message.event === "stream_error") {
-          setRunState("failed");
-        }
-      },
-      (message) => {
-        setMessages((current) => [{ event: "event_source_error", data: { message } }, ...current].slice(0, 40));
-      }
-    );
-
-    return () => source.close();
-  }, [jobId]);
-
-  const handleSubmit = useCallback(async () => {
     setRunState("submitting");
     setStatus("submitting");
     setError(null);
     setArtifactError(null);
     setEvents([]);
-    setStaticJson(null);
-    setMessages([]);
+    setStaticTreeSvg(null);
+    setStaticTreeOpen(false);
     setPlaying(false);
 
     try {
@@ -183,6 +203,7 @@ export function App() {
       setStatus(result.status);
       setExpiresAt(result.expires_at);
       setRunState(statusToRunState(result.status));
+      await pollJobResult(result.job_id);
     } catch (submitError) {
       setRunState("failed");
       setError(submitError instanceof Error ? submitError.message : "Failed to submit code.");
@@ -190,7 +211,7 @@ export function App() {
   }, [code]);
 
   const refreshStatus = useCallback(async () => {
-    if (!jobId) {
+    if (DEMO_MODE || !jobId) {
       return;
     }
 
@@ -199,12 +220,16 @@ export function App() {
       setStatus(result.status);
       setRunState(statusToRunState(result.status));
       if (result.status === "completed") {
-        await loadArtifacts(jobId);
+        await pollJobResult(jobId);
       }
     } catch (statusError) {
       setError(statusError instanceof Error ? statusError.message : "Failed to refresh job status.");
     }
   }, [jobId]);
+
+  const handleDemoSelect = useCallback(async (sample: DemoSample) => {
+    await loadDemoSample(sample);
+  }, []);
 
   const replayTrace = useCallback(() => {
     setCurrentIndex(0);
@@ -230,41 +255,78 @@ export function App() {
     setPlaying((value) => !value);
   }, [currentIndex, events.length, maxIndex]);
 
-  const toggleNodeCollapse = useCallback<NodeMouseHandler<TraceFlowNode>>((_, node) => {
-    setCollapsedNodeIds((current) => {
-      const next = new Set(current);
-      if (next.has(node.id)) {
-        next.delete(node.id);
-      } else {
-        next.add(node.id);
-      }
-      return next;
-    });
-  }, []);
+  async function pollJobResult(signedJobId: string) {
+    setRunState("running");
 
-  async function loadArtifacts(signedJobId: string) {
+    while (true) {
+      const result = await fetchJobResult(signedJobId);
+      setStatus(result.status);
+      setRunState(statusToRunState(result.status));
+
+      if (!result.terminal) {
+        await sleep(RESULT_POLL_INTERVAL_MS);
+        continue;
+      }
+
+      applyTerminalResult(result);
+      return;
+    }
+  }
+
+  function applyTerminalResult(result: JobResultResponse) {
+    if ("static_json" in result) {
+      try {
+        setStaticTreeSvg(result.static_tree_svg);
+        setEvents(parseJsonlTrace(result.trace_jsonl));
+        setArtifactError(null);
+        setRunState("completed");
+      } catch (loadError) {
+        setRunState("failed");
+        setArtifactError(loadError instanceof Error ? loadError.message : "Failed to parse trace artifacts.");
+      }
+      return;
+    }
+
+    setRunState("failed");
+    setError(formatJobError("error" in result ? result.error : null));
+  }
+
+  async function loadDemoSample(sample: DemoSample) {
+    setSelectedDemoId(sample.id);
+    setRunState("running");
+    setStatus("loading demo");
+    setJobId(null);
+    setExpiresAt(null);
+    setError(null);
+    setArtifactError(null);
+    setEvents([]);
+    setStaticTreeSvg(null);
+    setStaticTreeOpen(false);
+    setPlaying(false);
+
     try {
-      const [staticSource, traceSource] = await Promise.all([
-        fetchArtifact(signedJobId, "static_json"),
-        fetchArtifact(signedJobId, "trace_jsonl")
-      ]);
-      setStaticJson(formatJson(staticSource));
-      setEvents(parseJsonlTrace(traceSource));
-      setArtifactError(null);
+      const artifacts = await fetchDemoSampleArtifacts(sample);
+      setCode(artifacts.source);
+      setStaticTreeSvg(artifacts.static_tree_svg);
+      setEvents(parseJsonlTrace(artifacts.trace_jsonl));
+      setStatus(sample.title);
+      setRunState("completed");
     } catch (loadError) {
-      setArtifactError(loadError instanceof Error ? loadError.message : "Failed to load artifacts.");
+      setRunState("failed");
+      setStatus("demo load failed");
+      setError(loadError instanceof Error ? loadError.message : "Failed to load demo sample.");
     }
   }
 
   const progress = events.length > 0 ? Math.round((currentIndex / maxIndex) * 100) : 0;
-  const canSubmit = runState !== "submitting" && code.trim().length > 0;
+  const canSubmit = !DEMO_MODE && (runState === "idle" || runState === "completed" || runState === "failed") && code.trim().length > 0;
 
   return (
     <main className="app-shell">
       <section className="topbar">
         <div>
-          <p className="eyebrow">Tracer frontend</p>
-          <h1>C++ execution trace</h1>
+          <p className="eyebrow">{DEMO_MODE ? "Static demo" : "Tracer frontend"}</p>
+          <h1>{DEMO_MODE ? "C++ trace replay samples" : "C++ execution trace"}</h1>
         </div>
         <div className="metrics">
           <Metric label="Status" value={statusLabel(status)} />
@@ -275,59 +337,89 @@ export function App() {
 
       <section className="workspace">
         <aside className="submit-panel">
+          {DEMO_MODE ? (
+            <div className="sample-panel">
+              <div className="section-title">
+                <span>Examples</span>
+              </div>
+              <div className="sample-list">
+                {demoSamples.map((sample) => (
+                  <button
+                    className={sample.id === selectedDemoId ? "sample-button selected" : "sample-button"}
+                    key={sample.id}
+                    type="button"
+                    onClick={() => void handleDemoSelect(sample)}
+                  >
+                    <strong>{sample.title}</strong>
+                    <span>{sample.eventCount} events</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+          ) : null}
+
           <div className="panel-section">
             <div className="section-title">
               <span>Source</span>
-              <button className="text-button" type="button" onClick={() => setCode(defaultCode)}>
-                Reset
-              </button>
+              {DEMO_MODE ? (
+                <span className="readonly-pill">Read only</span>
+              ) : (
+                <button className="text-button" type="button" onClick={() => setCode("")} disabled={code.length === 0}>
+                  Clear
+                </button>
+              )}
             </div>
             <textarea
               className="code-editor"
               value={code}
+              placeholder="Paste one self-contained C++ file here."
+              readOnly={DEMO_MODE}
               spellCheck={false}
               onChange={(event) => setCode(event.currentTarget.value)}
             />
           </div>
 
-          <div className="action-row">
-            <button className="submit-button" type="button" onClick={handleSubmit} disabled={!canSubmit}>
-              {runState === "submitting" ? <Loader2 className="spin" size={18} /> : <Send size={18} />}
-              Submit
-            </button>
-            <button className="icon-button" type="button" onClick={refreshStatus} disabled={!jobId} aria-label="Refresh status">
-              <RotateCcw size={18} />
-            </button>
-          </div>
+          {!DEMO_MODE ? (
+            <div className="action-row">
+              <button className="submit-button" type="button" onClick={handleSubmit} disabled={!canSubmit}>
+                {runState === "submitting" ? <Loader2 className="spin" size={18} /> : <Send size={18} />}
+                Submit
+              </button>
+              <button className="icon-button" type="button" onClick={refreshStatus} disabled={!jobId} aria-label="Refresh status">
+                <RotateCcw size={18} />
+              </button>
+            </div>
+          ) : null}
 
-          <div className="job-card">
-            <div>
-              <span className="job-label">Job</span>
-              <strong>{jobId ?? "No job submitted"}</strong>
+          {!DEMO_MODE ? (
+            <div className="job-card">
+              <div>
+                <span className="job-label">Job</span>
+                <strong>{jobId ?? "No job submitted"}</strong>
+              </div>
+              <div>
+                <span className="job-label">Expires</span>
+                <strong>{expiresAt ? new Date(expiresAt).toLocaleString() : "-"}</strong>
+              </div>
             </div>
-            <div>
-              <span className="job-label">Expires</span>
-              <strong>{expiresAt ? new Date(expiresAt).toLocaleString() : "-"}</strong>
-            </div>
-          </div>
+          ) : null}
 
           {error ? <div className="error-line">{error}</div> : null}
           {artifactError ? <div className="error-line">{artifactError}</div> : null}
 
           <div className="event-log">
             <div className="section-title">
-              <span>SSE progress</span>
+              <span>Run result</span>
             </div>
-            {messages.length === 0 ? (
-              <p className="empty-copy">Submit code to start the event stream.</p>
-            ) : (
-              messages.map((message, index) => (
-                <div className="log-row" key={`${message.event}-${index}`}>
-                  <span>{message.event}</span>
-                  <pre>{JSON.stringify(message.data, null, 2)}</pre>
-                </div>
-              ))
-            )}
+            <p className="empty-copy">
+              {runState === "idle"
+                ? DEMO_MODE ? "Loading demo samples." : "Submit code to generate a trace."
+                : runState === "completed"
+                  ? DEMO_MODE ? "Sample trace loaded from bundled artifacts." : "Trace loaded from the completed job result."
+                  : runState === "failed"
+                    ? "Job stopped before a replayable trace was produced."
+                    : DEMO_MODE ? "Loading selected sample..." : "Waiting for the job result..."}
+            </p>
           </div>
         </aside>
 
@@ -342,6 +434,9 @@ export function App() {
               </button>
               <button className="icon-button" onClick={replayTrace} aria-label="Replay from start" disabled={events.length === 0}>
                 <RotateCcw size={18} />
+              </button>
+              <button className={focusMode ? "icon-button active" : "icon-button"} onClick={() => setFocusMode((value) => !value)} aria-label="Toggle focus mode" disabled={events.length === 0}>
+                <Focus size={18} />
               </button>
             </div>
 
@@ -379,8 +474,8 @@ export function App() {
                 edges={edges}
                 onNodesChange={onNodesChange}
                 onEdgesChange={onEdgesChange}
-                onNodeClick={toggleNodeCollapse}
                 nodeTypes={nodeTypes}
+                onInit={setFlowInstance}
                 fitView
                 fitViewOptions={{ padding: 0.18 }}
                 minZoom={0.08}
@@ -397,18 +492,29 @@ export function App() {
             )}
           </div>
 
-          <div className="artifact-drawer">
-            <div className="artifact-card">
-              <span className="event-type">{currentEvent?.event ?? "Current trace event"}</span>
-              <pre>{currentEvent ? JSON.stringify(currentEvent, null, 2) : "No trace event loaded."}</pre>
-            </div>
-            <div className="artifact-card">
-              <span className="event-type">static_json</span>
-              <pre>{staticJson ?? "No static artifact loaded."}</pre>
-            </div>
-          </div>
         </section>
       </section>
+      {staticTreeSvg ? (
+        <button className="static-tree-toast" type="button" onClick={() => setStaticTreeOpen(true)}>
+          <Image size={18} />
+          <span>Open generated tree image</span>
+        </button>
+      ) : null}
+
+      {staticTreeOpen && staticTreeSvg ? (
+        <div className="overlay" role="dialog" aria-modal="true" aria-label="Generated tree image">
+          <button className="overlay-backdrop" type="button" aria-label="Close generated tree image" onClick={() => setStaticTreeOpen(false)} />
+          <div className="static-tree-modal">
+            <div className="static-tree-modal-bar">
+              <strong>Generated recursion tree</strong>
+              <button className="icon-button" type="button" aria-label="Close generated tree image" onClick={() => setStaticTreeOpen(false)}>
+                <X size={18} />
+              </button>
+            </div>
+            <div className="static-tree-image" dangerouslySetInnerHTML={{ __html: staticTreeSvg }} />
+          </div>
+        </div>
+      ) : null}
     </main>
   );
 }
@@ -417,25 +523,28 @@ function TraceNode({ data }: NodeProps<TraceFlowNode>) {
   if (data.kind === "call") {
     return (
       <div className={["trace-node", "call-node", data.active ? "active-call" : "", data.baseCase ? "base-case" : "", data.returned ? "returned" : ""].join(" ")}>
-        <Handle className="flow-handle" type="target" position={Position.Left} />
-        <div className="node-main">f({data.left}, {data.right})</div>
+        <Handle className="flow-handle" type="target" position={Position.Top} />
+        <div className="node-main">
+          {data.functionName ?? (data.left !== undefined && data.right !== undefined ? `f(${data.left}, ${data.right})` : `call ${data.callId}`)}
+        </div>
         {data.collapsed ? <div className="collapse-pill">{data.hiddenChildCount} hidden</div> : null}
         <div className="node-meta">
           <span>depth {data.depth}</span>
           <span>{data.childRole}</span>
         </div>
+        {data.params && data.params.length > 0 ? <div className="node-params">{data.params.slice(0, 3).join(", ")}</div> : null}
         <div className="node-values">
           <span>best {data.bestValue ?? "-"}</span>
           <span>return {data.returnValue ?? "-"}</span>
         </div>
-        <Handle className="flow-handle" type="source" position={Position.Right} />
+        <Handle className="flow-handle" type="source" position={Position.Bottom} />
       </div>
     );
   }
 
   return (
     <div className={["trace-node", "branch-node", data.active ? "active-branch" : "", data.bestUpdated !== undefined ? "best-branch" : "", data.visited ? "visited" : ""].join(" ")}>
-      <Handle className="flow-handle" type="target" position={Position.Left} />
+      <Handle className="flow-handle" type="target" position={Position.Top} />
       <div className="node-main">i = {data.i}</div>
       {data.collapsed ? <div className="collapse-pill">{data.hiddenChildCount} hidden</div> : null}
       <div className="formula">{data.formula}</div>
@@ -443,7 +552,7 @@ function TraceNode({ data }: NodeProps<TraceFlowNode>) {
         <span>candidate {data.candidate ?? "-"}</span>
         <span>best {data.bestUpdated ?? "-"}</span>
       </div>
-      <Handle className="flow-handle" type="source" position={Position.Right} />
+      <Handle className="flow-handle" type="source" position={Position.Bottom} />
     </div>
   );
 }
@@ -455,15 +564,6 @@ function Metric({ label, value }: { label: string; value: number | string }) {
       <strong>{value}</strong>
     </div>
   );
-}
-
-function readStatus(data: unknown): string | null {
-  if (data && typeof data === "object" && "status" in data) {
-    const status = (data as { status?: unknown }).status;
-    return typeof status === "string" ? status : null;
-  }
-
-  return null;
 }
 
 function statusToRunState(status: string): RunState {
@@ -486,10 +586,24 @@ function statusLabel(status: string) {
   return status.replace(/_/g, " ");
 }
 
-function formatJson(source: string): string {
-  try {
-    return JSON.stringify(JSON.parse(source), null, 2);
-  } catch {
-    return source;
+function formatJobError(error: unknown): string {
+  if (!error) {
+    return "Job failed.";
   }
+
+  if (typeof error === "string") {
+    return error;
+  }
+
+  try {
+    return JSON.stringify(error, null, 2);
+  } catch {
+    return "Job failed.";
+  }
+}
+
+async function sleep(durationMs: number): Promise<void> {
+  await new Promise((resolve) => {
+    window.setTimeout(resolve, durationMs);
+  });
 }

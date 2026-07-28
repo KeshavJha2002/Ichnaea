@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-07-28T09:12:07.894Z",
+  "samples": [
+    {
+      "id": "balanced-bst",
+      "title": "Balanced BST",
+      "description": "Builds a height-balanced binary-search tree from sorted values, then recursively sums the tree.",
+      "sourcePath": "/demo-samples/balanced-bst/source.cpp",
+      "staticJsonPath": "/demo-samples/balanced-bst/static.json",
+      "traceJsonlPath": "/demo-samples/balanced-bst/trace.jsonl",
+      "staticTreeSvgPath": "/demo-samples/balanced-bst/static-tree.svg",
+      "eventCount": 566,
+      "exitCode": 120
+    },
+    {
+      "id": "karatsuba",
+      "title": "Karatsuba Multiplication",
+      "description": "Multiplies two integers through divide-and-conquer recursive subproblems.",
+      "sourcePath": "/demo-samples/karatsuba/source.cpp",
+      "staticJsonPath": "/demo-samples/karatsuba/static.json",
+      "traceJsonlPath": "/demo-samples/karatsuba/trace.jsonl",
+      "staticTreeSvgPath": "/demo-samples/karatsuba/static-tree.svg",
+      "eventCount": 337,
+      "exitCode": 188
+    },
+    {
+      "id": "minimax",
+      "title": "Minimax Tree",
+      "description": "Evaluates a small game tree with recursive minimax and alpha-beta pruning.",
+      "sourcePath": "/demo-samples/minimax/source.cpp",
+      "staticJsonPath": "/demo-samples/minimax/static.json",
+      "traceJsonlPath": "/demo-samples/minimax/trace.jsonl",
+      "staticTreeSvgPath": "/demo-samples/minimax/static-tree.svg",
+      "eventCount": 264,
+      "exitCode": 5
+    }
+  ]
+}

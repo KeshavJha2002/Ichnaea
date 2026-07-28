@@ -1,0 +1,240 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="8430" height="1025" viewBox="0 0 8430 1025">
+  <rect width="100%" height="100%" fill="#fbfcfe"/>
+  <text x="4215" y="38" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="28" font-weight="800" fill="#10202e">Karatsuba Multiplication</text>
+  <text x="4215" y="66" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700" fill="#52697b">Function calls and parameters from a precomputed trace</text>
+  <path d="M 4145 166 C 4145 208, 4145 177, 4145 219" fill="none" stroke="#9aaabd" stroke-width="1.6"/>
+  <path d="M 4145 311 C 4145 353, 4145 322, 4145 364" fill="none" stroke="#9aaabd" stroke-width="1.6"/>
+  <path d="M 4145 456 C 4145 498, 120 467, 120 509" fill="none" stroke="#9aaabd" stroke-width="1.6"/>
+  <path d="M 4145 456 C 4145 498, 350 467, 350 509" fill="none" stroke="#9aaabd" stroke-width="1.6"/>
+  <path d="M 4145 456 C 4145 498, 580 467, 580 509" fill="none" stroke="#9aaabd" stroke-width="1.6"/>
+  <path d="M 4145 456 C 4145 498, 810 467, 810 509" fill="none" stroke="#9aaabd" stroke-width="1.6"/>
+  <path d="M 4145 456 C 4145 498, 1845 467, 1845 509" fill="none" stroke="#9aaabd" stroke-width="1.6"/>
+  <path d="M 4145 456 C 4145 498, 3685 467, 3685 509" fill="none" stroke="#9aaabd" stroke-width="1.6"/>
+  <path d="M 4145 456 C 4145 498, 6330 467, 6330 509" fill="none" stroke="#9aaabd" stroke-width="1.6"/>
+  <path d="M 4145 456 C 4145 498, 8170 467, 8170 509" fill="none" stroke="#9aaabd" stroke-width="1.6"/>
+  <path d="M 1845 601 C 1845 643, 1040 612, 1040 654" fill="none" stroke="#9aaabd" stroke-width="1.6"/>
+  <path d="M 1845 601 C 1845 643, 1270 612, 1270 654" fill="none" stroke="#9aaabd" stroke-width="1.6"/>
+  <path d="M 1845 601 C 1845 643, 1500 612, 1500 654" fill="none" stroke="#9aaabd" stroke-width="1.6"/>
+  <path d="M 1845 601 C 1845 643, 1730 612, 1730 654" fill="none" stroke="#9aaabd" stroke-width="1.6"/>
+  <path d="M 1845 601 C 1845 643, 1960 612, 1960 654" fill="none" stroke="#9aaabd" stroke-width="1.6"/>
+  <path d="M 1845 601 C 1845 643, 2190 612, 2190 654" fill="none" stroke="#9aaabd" stroke-width="1.6"/>
+  <path d="M 1845 601 C 1845 643, 2420 612, 2420 654" fill="none" stroke="#9aaabd" stroke-width="1.6"/>
+  <path d="M 1845 601 C 1845 643, 2650 612, 2650 654" fill="none" stroke="#9aaabd" stroke-width="1.6"/>
+  <path d="M 3685 601 C 3685 643, 2880 612, 2880 654" fill="none" stroke="#9aaabd" stroke-width="1.6"/>
+  <path d="M 3685 601 C 3685 643, 3110 612, 3110 654" fill="none" stroke="#9aaabd" stroke-width="1.6"/>
+  <path d="M 3685 601 C 3685 643, 3340 612, 3340 654" fill="none" stroke="#9aaabd" stroke-width="1.6"/>
+  <path d="M 3685 601 C 3685 643, 3570 612, 3570 654" fill="none" stroke="#9aaabd" stroke-width="1.6"/>
+  <path d="M 3685 601 C 3685 643, 3800 612, 3800 654" fill="none" stroke="#9aaabd" stroke-width="1.6"/>
+  <path d="M 3685 601 C 3685 643, 4030 612, 4030 654" fill="none" stroke="#9aaabd" stroke-width="1.6"/>
+  <path d="M 3685 601 C 3685 643, 4260 612, 4260 654" fill="none" stroke="#9aaabd" stroke-width="1.6"/>
+  <path d="M 3685 601 C 3685 643, 4490 612, 4490 654" fill="none" stroke="#9aaabd" stroke-width="1.6"/>
+  <path d="M 6330 601 C 6330 643, 4720 612, 4720 654" fill="none" stroke="#9aaabd" stroke-width="1.6"/>
+  <path d="M 6330 601 C 6330 643, 4950 612, 4950 654" fill="none" stroke="#9aaabd" stroke-width="1.6"/>
+  <path d="M 6330 601 C 6330 643, 5180 612, 5180 654" fill="none" stroke="#9aaabd" stroke-width="1.6"/>
+  <path d="M 6330 601 C 6330 643, 5410 612, 5410 654" fill="none" stroke="#9aaabd" stroke-width="1.6"/>
+  <path d="M 6330 601 C 6330 643, 5640 612, 5640 654" fill="none" stroke="#9aaabd" stroke-width="1.6"/>
+  <path d="M 6330 601 C 6330 643, 5870 612, 5870 654" fill="none" stroke="#9aaabd" stroke-width="1.6"/>
+  <path d="M 6330 601 C 6330 643, 6905 612, 6905 654" fill="none" stroke="#9aaabd" stroke-width="1.6"/>
+  <path d="M 6330 601 C 6330 643, 7940 612, 7940 654" fill="none" stroke="#9aaabd" stroke-width="1.6"/>
+  <path d="M 6905 746 C 6905 788, 6100 757, 6100 799" fill="none" stroke="#9aaabd" stroke-width="1.6"/>
+  <path d="M 6905 746 C 6905 788, 6330 757, 6330 799" fill="none" stroke="#9aaabd" stroke-width="1.6"/>
+  <path d="M 6905 746 C 6905 788, 6560 757, 6560 799" fill="none" stroke="#9aaabd" stroke-width="1.6"/>
+  <path d="M 6905 746 C 6905 788, 6790 757, 6790 799" fill="none" stroke="#9aaabd" stroke-width="1.6"/>
+  <path d="M 6905 746 C 6905 788, 7020 757, 7020 799" fill="none" stroke="#9aaabd" stroke-width="1.6"/>
+  <path d="M 6905 746 C 6905 788, 7250 757, 7250 799" fill="none" stroke="#9aaabd" stroke-width="1.6"/>
+  <path d="M 6905 746 C 6905 788, 7480 757, 7480 799" fill="none" stroke="#9aaabd" stroke-width="1.6"/>
+  <path d="M 6905 746 C 6905 788, 7710 757, 7710 799" fill="none" stroke="#9aaabd" stroke-width="1.6"/>
+  <rect x="4058" y="68" width="174" height="104" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <text x="4145" y="96" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#10202e">main</text>
+  <text x="4145" y="120" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#52697b">no params</text>
+  <text x="4145" y="146" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#476274">returns multiplyNumbers()</text>
+  <rect x="4040" y="213" width="210" height="104" rx="8" fill="#ffffff" stroke="#f59e0b" stroke-width="2"/>
+  <text x="4145" y="241" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#10202e">multiplyNumbers</text>
+  <text x="4145" y="265" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#52697b">no params</text>
+  <text x="4145" y="291" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#476274">returns karatsuba(1234, 5678)</text>
+  <rect x="4046" y="358" width="198" height="104" rx="8" fill="#ffffff" stroke="#ef4444" stroke-width="2"/>
+  <text x="4145" y="386" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#10202e">karatsuba</text>
+  <text x="4145" y="410" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#52697b">first, second</text>
+  <text x="4145" y="436" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#476274">returns (
+        highProduct * powerOfTen(2 * half)
+        + middleProduct * divisor
+        + lowProduct
+    )</text>
+  <rect x="27" y="503" width="186" height="104" rx="8" fill="#ffffff" stroke="#8b5cf6" stroke-width="2"/>
+  <text x="120" y="531" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#10202e">countDigits</text>
+  <text x="120" y="555" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#52697b">number</text>
+  <text x="120" y="581" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#476274">returns digits</text>
+  <rect x="257" y="503" width="186" height="104" rx="8" fill="#ffffff" stroke="#8b5cf6" stroke-width="2"/>
+  <text x="350" y="531" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#10202e">countDigits</text>
+  <text x="350" y="555" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#52697b">number</text>
+  <text x="350" y="581" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#476274">returns digits</text>
+  <rect x="481" y="503" width="198" height="104" rx="8" fill="#ffffff" stroke="#8b5cf6" stroke-width="2"/>
+  <text x="580" y="531" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#10202e">maximum</text>
+  <text x="580" y="555" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#52697b">first, second</text>
+  <text x="580" y="581" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#476274">returns second</text>
+  <rect x="720" y="503" width="180" height="104" rx="8" fill="#ffffff" stroke="#8b5cf6" stroke-width="2"/>
+  <text x="810" y="531" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#10202e">powerOfTen</text>
+  <text x="810" y="555" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#52697b">exponent</text>
+  <text x="810" y="581" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#476274">returns result</text>
+  <rect x="1746" y="503" width="198" height="104" rx="8" fill="#ffffff" stroke="#8b5cf6" stroke-width="2"/>
+  <text x="1845" y="531" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#10202e">karatsuba</text>
+  <text x="1845" y="555" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#52697b">first, second</text>
+  <text x="1845" y="581" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#476274">returns (
+        highProduct * powerOfTen(2 * half)
+        + middleProduct * divisor
+        + lowProduct
+    )</text>
+  <rect x="947" y="648" width="186" height="104" rx="8" fill="#ffffff" stroke="#0891b2" stroke-width="2"/>
+  <text x="1040" y="676" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#10202e">countDigits</text>
+  <text x="1040" y="700" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#52697b">number</text>
+  <text x="1040" y="726" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#476274">returns digits</text>
+  <rect x="1177" y="648" width="186" height="104" rx="8" fill="#ffffff" stroke="#0891b2" stroke-width="2"/>
+  <text x="1270" y="676" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#10202e">countDigits</text>
+  <text x="1270" y="700" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#52697b">number</text>
+  <text x="1270" y="726" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#476274">returns digits</text>
+  <rect x="1401" y="648" width="198" height="104" rx="8" fill="#ffffff" stroke="#0891b2" stroke-width="2"/>
+  <text x="1500" y="676" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#10202e">maximum</text>
+  <text x="1500" y="700" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#52697b">first, second</text>
+  <text x="1500" y="726" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#476274">returns second</text>
+  <rect x="1640" y="648" width="180" height="104" rx="8" fill="#ffffff" stroke="#0891b2" stroke-width="2"/>
+  <text x="1730" y="676" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#10202e">powerOfTen</text>
+  <text x="1730" y="700" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#52697b">exponent</text>
+  <text x="1730" y="726" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#476274">returns result</text>
+  <rect x="1861" y="648" width="198" height="104" rx="8" fill="#ffffff" stroke="#0891b2" stroke-width="2"/>
+  <text x="1960" y="676" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#10202e">karatsuba</text>
+  <text x="1960" y="700" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#52697b">first, second</text>
+  <text x="1960" y="726" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#476274">returns first * second</text>
+  <rect x="2091" y="648" width="198" height="104" rx="8" fill="#ffffff" stroke="#0891b2" stroke-width="2"/>
+  <text x="2190" y="676" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#10202e">karatsuba</text>
+  <text x="2190" y="700" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#52697b">first, second</text>
+  <text x="2190" y="726" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#476274">returns first * second</text>
+  <rect x="2321" y="648" width="198" height="104" rx="8" fill="#ffffff" stroke="#0891b2" stroke-width="2"/>
+  <text x="2420" y="676" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#10202e">karatsuba</text>
+  <text x="2420" y="700" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#52697b">first, second</text>
+  <text x="2420" y="726" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#476274">returns first * second</text>
+  <rect x="2560" y="648" width="180" height="104" rx="8" fill="#ffffff" stroke="#0891b2" stroke-width="2"/>
+  <text x="2650" y="676" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#10202e">powerOfTen</text>
+  <text x="2650" y="700" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#52697b">exponent</text>
+  <text x="2650" y="726" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#476274">returns result</text>
+  <rect x="3586" y="503" width="198" height="104" rx="8" fill="#ffffff" stroke="#8b5cf6" stroke-width="2"/>
+  <text x="3685" y="531" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#10202e">karatsuba</text>
+  <text x="3685" y="555" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#52697b">first, second</text>
+  <text x="3685" y="581" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#476274">returns (
+        highProduct * powerOfTen(2 * half)
+        + middleProduct * divisor
+        + lowProduct
+    )</text>
+  <rect x="2787" y="648" width="186" height="104" rx="8" fill="#ffffff" stroke="#0891b2" stroke-width="2"/>
+  <text x="2880" y="676" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#10202e">countDigits</text>
+  <text x="2880" y="700" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#52697b">number</text>
+  <text x="2880" y="726" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#476274">returns digits</text>
+  <rect x="3017" y="648" width="186" height="104" rx="8" fill="#ffffff" stroke="#0891b2" stroke-width="2"/>
+  <text x="3110" y="676" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#10202e">countDigits</text>
+  <text x="3110" y="700" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#52697b">number</text>
+  <text x="3110" y="726" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#476274">returns digits</text>
+  <rect x="3241" y="648" width="198" height="104" rx="8" fill="#ffffff" stroke="#0891b2" stroke-width="2"/>
+  <text x="3340" y="676" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#10202e">maximum</text>
+  <text x="3340" y="700" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#52697b">first, second</text>
+  <text x="3340" y="726" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#476274">returns second</text>
+  <rect x="3480" y="648" width="180" height="104" rx="8" fill="#ffffff" stroke="#0891b2" stroke-width="2"/>
+  <text x="3570" y="676" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#10202e">powerOfTen</text>
+  <text x="3570" y="700" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#52697b">exponent</text>
+  <text x="3570" y="726" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#476274">returns result</text>
+  <rect x="3701" y="648" width="198" height="104" rx="8" fill="#ffffff" stroke="#0891b2" stroke-width="2"/>
+  <text x="3800" y="676" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#10202e">karatsuba</text>
+  <text x="3800" y="700" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#52697b">first, second</text>
+  <text x="3800" y="726" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#476274">returns first * second</text>
+  <rect x="3931" y="648" width="198" height="104" rx="8" fill="#ffffff" stroke="#0891b2" stroke-width="2"/>
+  <text x="4030" y="676" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#10202e">karatsuba</text>
+  <text x="4030" y="700" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#52697b">first, second</text>
+  <text x="4030" y="726" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#476274">returns first * second</text>
+  <rect x="4161" y="648" width="198" height="104" rx="8" fill="#ffffff" stroke="#0891b2" stroke-width="2"/>
+  <text x="4260" y="676" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#10202e">karatsuba</text>
+  <text x="4260" y="700" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#52697b">first, second</text>
+  <text x="4260" y="726" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#476274">returns first * second</text>
+  <rect x="4400" y="648" width="180" height="104" rx="8" fill="#ffffff" stroke="#0891b2" stroke-width="2"/>
+  <text x="4490" y="676" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#10202e">powerOfTen</text>
+  <text x="4490" y="700" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#52697b">exponent</text>
+  <text x="4490" y="726" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#476274">returns result</text>
+  <rect x="6231" y="503" width="198" height="104" rx="8" fill="#ffffff" stroke="#8b5cf6" stroke-width="2"/>
+  <text x="6330" y="531" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#10202e">karatsuba</text>
+  <text x="6330" y="555" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#52697b">first, second</text>
+  <text x="6330" y="581" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#476274">returns (
+        highProduct * powerOfTen(2 * half)
+        + middleProduct * divisor
+        + lowProduct
+    )</text>
+  <rect x="4627" y="648" width="186" height="104" rx="8" fill="#ffffff" stroke="#0891b2" stroke-width="2"/>
+  <text x="4720" y="676" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#10202e">countDigits</text>
+  <text x="4720" y="700" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#52697b">number</text>
+  <text x="4720" y="726" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#476274">returns digits</text>
+  <rect x="4857" y="648" width="186" height="104" rx="8" fill="#ffffff" stroke="#0891b2" stroke-width="2"/>
+  <text x="4950" y="676" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#10202e">countDigits</text>
+  <text x="4950" y="700" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#52697b">number</text>
+  <text x="4950" y="726" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#476274">returns digits</text>
+  <rect x="5081" y="648" width="198" height="104" rx="8" fill="#ffffff" stroke="#0891b2" stroke-width="2"/>
+  <text x="5180" y="676" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#10202e">maximum</text>
+  <text x="5180" y="700" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#52697b">first, second</text>
+  <text x="5180" y="726" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#476274">returns second</text>
+  <rect x="5320" y="648" width="180" height="104" rx="8" fill="#ffffff" stroke="#0891b2" stroke-width="2"/>
+  <text x="5410" y="676" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#10202e">powerOfTen</text>
+  <text x="5410" y="700" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#52697b">exponent</text>
+  <text x="5410" y="726" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#476274">returns result</text>
+  <rect x="5541" y="648" width="198" height="104" rx="8" fill="#ffffff" stroke="#0891b2" stroke-width="2"/>
+  <text x="5640" y="676" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#10202e">karatsuba</text>
+  <text x="5640" y="700" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#52697b">first, second</text>
+  <text x="5640" y="726" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#476274">returns first * second</text>
+  <rect x="5771" y="648" width="198" height="104" rx="8" fill="#ffffff" stroke="#0891b2" stroke-width="2"/>
+  <text x="5870" y="676" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#10202e">karatsuba</text>
+  <text x="5870" y="700" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#52697b">first, second</text>
+  <text x="5870" y="726" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#476274">returns first * second</text>
+  <rect x="6806" y="648" width="198" height="104" rx="8" fill="#ffffff" stroke="#0891b2" stroke-width="2"/>
+  <text x="6905" y="676" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#10202e">karatsuba</text>
+  <text x="6905" y="700" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#52697b">first, second</text>
+  <text x="6905" y="726" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#476274">returns (
+        highProduct * powerOfTen(2 * half)
+        + middleProduct * divisor
+        + lowProduct
+    )</text>
+  <rect x="6007" y="793" width="186" height="104" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="2"/>
+  <text x="6100" y="821" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#10202e">countDigits</text>
+  <text x="6100" y="845" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#52697b">number</text>
+  <text x="6100" y="871" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#476274">returns digits</text>
+  <rect x="6237" y="793" width="186" height="104" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="2"/>
+  <text x="6330" y="821" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#10202e">countDigits</text>
+  <text x="6330" y="845" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#52697b">number</text>
+  <text x="6330" y="871" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#476274">returns digits</text>
+  <rect x="6461" y="793" width="198" height="104" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="2"/>
+  <text x="6560" y="821" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#10202e">maximum</text>
+  <text x="6560" y="845" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#52697b">first, second</text>
+  <text x="6560" y="871" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#476274">returns second</text>
+  <rect x="6700" y="793" width="180" height="104" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="2"/>
+  <text x="6790" y="821" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#10202e">powerOfTen</text>
+  <text x="6790" y="845" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#52697b">exponent</text>
+  <text x="6790" y="871" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#476274">returns result</text>
+  <rect x="6921" y="793" width="198" height="104" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="2"/>
+  <text x="7020" y="821" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#10202e">karatsuba</text>
+  <text x="7020" y="845" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#52697b">first, second</text>
+  <text x="7020" y="871" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#476274">returns first * second</text>
+  <rect x="7151" y="793" width="198" height="104" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="2"/>
+  <text x="7250" y="821" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#10202e">karatsuba</text>
+  <text x="7250" y="845" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#52697b">first, second</text>
+  <text x="7250" y="871" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#476274">returns first * second</text>
+  <rect x="7381" y="793" width="198" height="104" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="2"/>
+  <text x="7480" y="821" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#10202e">karatsuba</text>
+  <text x="7480" y="845" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#52697b">first, second</text>
+  <text x="7480" y="871" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#476274">returns first * second</text>
+  <rect x="7620" y="793" width="180" height="104" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="2"/>
+  <text x="7710" y="821" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#10202e">powerOfTen</text>
+  <text x="7710" y="845" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#52697b">exponent</text>
+  <text x="7710" y="871" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#476274">returns result</text>
+  <rect x="7850" y="648" width="180" height="104" rx="8" fill="#ffffff" stroke="#0891b2" stroke-width="2"/>
+  <text x="7940" y="676" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#10202e">powerOfTen</text>
+  <text x="7940" y="700" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#52697b">exponent</text>
+  <text x="7940" y="726" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#476274">returns result</text>
+  <rect x="8080" y="503" width="180" height="104" rx="8" fill="#ffffff" stroke="#8b5cf6" stroke-width="2"/>
+  <text x="8170" y="531" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#10202e">powerOfTen</text>
+  <text x="8170" y="555" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#52697b">exponent</text>
+  <text x="8170" y="581" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#476274">returns result</text>
+</svg>

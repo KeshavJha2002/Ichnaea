@@ -46,7 +46,7 @@ export async function submitCode(input: unknown): Promise<SubmitCodeResponse> {
     job_id: job.signedPublicJobId,
     status: "ready_s1",
     status_url: `/v1/jobs/${job.signedPublicJobId}`,
-    events_url: `/v1/jobs/${job.signedPublicJobId}/events`,
+    result_url: `/v1/jobs/${job.signedPublicJobId}/result`,
     expires_at: job.expiresAt.toISOString(),
   };
 }

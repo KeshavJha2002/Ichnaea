@@ -1,0 +1,264 @@
+{"sequence":1,"event":"call_enter","callId":1,"parentCallId":0,"depth":0,"function":"main"}
+{"sequence":2,"event":"function_call","callerCallId":1,"callee":"findBestScore","expression":"findBestScore(leafValues)"}
+{"sequence":3,"event":"call_arg","callerCallId":1,"callee":"findBestScore","index":0,"expression":"leafValues","value":[3,5,6,9,1,2,0,-1]}
+{"sequence":4,"event":"call_enter","callId":2,"parentCallId":1,"depth":1,"function":"findBestScore"}
+{"sequence":5,"event":"function_param","callId":2,"function":"findBestScore","name":"leafValues","value":[3,5,6,9,1,2,0,-1]}
+{"sequence":6,"event":"function_call","callerCallId":2,"callee":"minimax","expression":"minimax(\n        leafValues,\n        0,\n        maximumDepth,\n        0,\n        true,\n        numeric_limits<int>::min(),\n        numeric_limits<int>::max()\n    )"}
+{"sequence":7,"event":"call_arg","callerCallId":2,"callee":"minimax","index":0,"expression":"leafValues","value":[3,5,6,9,1,2,0,-1]}
+{"sequence":8,"event":"call_arg","callerCallId":2,"callee":"minimax","index":1,"expression":"0","value":0}
+{"sequence":9,"event":"call_arg","callerCallId":2,"callee":"minimax","index":2,"expression":"maximumDepth","value":3}
+{"sequence":10,"event":"call_arg","callerCallId":2,"callee":"minimax","index":3,"expression":"0","value":0}
+{"sequence":11,"event":"call_arg","callerCallId":2,"callee":"minimax","index":4,"expression":"true","value":true}
+{"sequence":12,"event":"call_arg","callerCallId":2,"callee":"minimax","index":5,"expression":"numeric_limits<int>::min()","value":-2147483648}
+{"sequence":13,"event":"call_arg","callerCallId":2,"callee":"minimax","index":6,"expression":"numeric_limits<int>::max()","value":2147483647}
+{"sequence":14,"event":"call_enter","callId":3,"parentCallId":2,"depth":2,"function":"minimax"}
+{"sequence":15,"event":"function_param","callId":3,"function":"minimax","name":"leafValues","value":[3,5,6,9,1,2,0,-1]}
+{"sequence":16,"event":"function_param","callId":3,"function":"minimax","name":"depth","value":0}
+{"sequence":17,"event":"function_param","callId":3,"function":"minimax","name":"maximumDepth","value":3}
+{"sequence":18,"event":"function_param","callId":3,"function":"minimax","name":"nodeIndex","value":0}
+{"sequence":19,"event":"function_param","callId":3,"function":"minimax","name":"maximizingPlayer","value":true}
+{"sequence":20,"event":"function_param","callId":3,"function":"minimax","name":"alpha","value":-2147483648}
+{"sequence":21,"event":"function_param","callId":3,"function":"minimax","name":"beta","value":2147483647}
+{"sequence":22,"event":"function_call","callerCallId":3,"callee":"minimax","expression":"minimax(\n                leafValues,\n                depth + 1,\n                maximumDepth,\n                childIndex,\n                false,\n                alpha,\n                beta\n            )"}
+{"sequence":23,"event":"call_arg","callerCallId":3,"callee":"minimax","index":0,"expression":"leafValues","value":[3,5,6,9,1,2,0,-1]}
+{"sequence":24,"event":"call_arg","callerCallId":3,"callee":"minimax","index":1,"expression":"depth + 1","value":1}
+{"sequence":25,"event":"call_arg","callerCallId":3,"callee":"minimax","index":2,"expression":"maximumDepth","value":3}
+{"sequence":26,"event":"call_arg","callerCallId":3,"callee":"minimax","index":3,"expression":"childIndex","value":0}
+{"sequence":27,"event":"call_arg","callerCallId":3,"callee":"minimax","index":4,"expression":"false","value":false}
+{"sequence":28,"event":"call_arg","callerCallId":3,"callee":"minimax","index":5,"expression":"alpha","value":-2147483648}
+{"sequence":29,"event":"call_arg","callerCallId":3,"callee":"minimax","index":6,"expression":"beta","value":2147483647}
+{"sequence":30,"event":"call_enter","callId":4,"parentCallId":3,"depth":3,"function":"minimax"}
+{"sequence":31,"event":"function_param","callId":4,"function":"minimax","name":"leafValues","value":[3,5,6,9,1,2,0,-1]}
+{"sequence":32,"event":"function_param","callId":4,"function":"minimax","name":"depth","value":1}
+{"sequence":33,"event":"function_param","callId":4,"function":"minimax","name":"maximumDepth","value":3}
+{"sequence":34,"event":"function_param","callId":4,"function":"minimax","name":"nodeIndex","value":0}
+{"sequence":35,"event":"function_param","callId":4,"function":"minimax","name":"maximizingPlayer","value":false}
+{"sequence":36,"event":"function_param","callId":4,"function":"minimax","name":"alpha","value":-2147483648}
+{"sequence":37,"event":"function_param","callId":4,"function":"minimax","name":"beta","value":2147483647}
+{"sequence":38,"event":"function_call","callerCallId":4,"callee":"minimax","expression":"minimax(\n            leafValues,\n            depth + 1,\n            maximumDepth,\n            childIndex,\n            true,\n            alpha,\n            beta\n        )"}
+{"sequence":39,"event":"call_arg","callerCallId":4,"callee":"minimax","index":0,"expression":"leafValues","value":[3,5,6,9,1,2,0,-1]}
+{"sequence":40,"event":"call_arg","callerCallId":4,"callee":"minimax","index":1,"expression":"depth + 1","value":2}
+{"sequence":41,"event":"call_arg","callerCallId":4,"callee":"minimax","index":2,"expression":"maximumDepth","value":3}
+{"sequence":42,"event":"call_arg","callerCallId":4,"callee":"minimax","index":3,"expression":"childIndex","value":0}
+{"sequence":43,"event":"call_arg","callerCallId":4,"callee":"minimax","index":4,"expression":"true","value":true}
+{"sequence":44,"event":"call_arg","callerCallId":4,"callee":"minimax","index":5,"expression":"alpha","value":-2147483648}
+{"sequence":45,"event":"call_arg","callerCallId":4,"callee":"minimax","index":6,"expression":"beta","value":2147483647}
+{"sequence":46,"event":"call_enter","callId":5,"parentCallId":4,"depth":4,"function":"minimax"}
+{"sequence":47,"event":"function_param","callId":5,"function":"minimax","name":"leafValues","value":[3,5,6,9,1,2,0,-1]}
+{"sequence":48,"event":"function_param","callId":5,"function":"minimax","name":"depth","value":2}
+{"sequence":49,"event":"function_param","callId":5,"function":"minimax","name":"maximumDepth","value":3}
+{"sequence":50,"event":"function_param","callId":5,"function":"minimax","name":"nodeIndex","value":0}
+{"sequence":51,"event":"function_param","callId":5,"function":"minimax","name":"maximizingPlayer","value":true}
+{"sequence":52,"event":"function_param","callId":5,"function":"minimax","name":"alpha","value":-2147483648}
+{"sequence":53,"event":"function_param","callId":5,"function":"minimax","name":"beta","value":2147483647}
+{"sequence":54,"event":"function_call","callerCallId":5,"callee":"minimax","expression":"minimax(\n                leafValues,\n                depth + 1,\n                maximumDepth,\n                childIndex,\n                false,\n                alpha,\n                beta\n            )"}
+{"sequence":55,"event":"call_arg","callerCallId":5,"callee":"minimax","index":0,"expression":"leafValues","value":[3,5,6,9,1,2,0,-1]}
+{"sequence":56,"event":"call_arg","callerCallId":5,"callee":"minimax","index":1,"expression":"depth + 1","value":3}
+{"sequence":57,"event":"call_arg","callerCallId":5,"callee":"minimax","index":2,"expression":"maximumDepth","value":3}
+{"sequence":58,"event":"call_arg","callerCallId":5,"callee":"minimax","index":3,"expression":"childIndex","value":0}
+{"sequence":59,"event":"call_arg","callerCallId":5,"callee":"minimax","index":4,"expression":"false","value":false}
+{"sequence":60,"event":"call_arg","callerCallId":5,"callee":"minimax","index":5,"expression":"alpha","value":-2147483648}
+{"sequence":61,"event":"call_arg","callerCallId":5,"callee":"minimax","index":6,"expression":"beta","value":2147483647}
+{"sequence":62,"event":"call_enter","callId":6,"parentCallId":5,"depth":5,"function":"minimax"}
+{"sequence":63,"event":"function_param","callId":6,"function":"minimax","name":"leafValues","value":[3,5,6,9,1,2,0,-1]}
+{"sequence":64,"event":"function_param","callId":6,"function":"minimax","name":"depth","value":3}
+{"sequence":65,"event":"function_param","callId":6,"function":"minimax","name":"maximumDepth","value":3}
+{"sequence":66,"event":"function_param","callId":6,"function":"minimax","name":"nodeIndex","value":0}
+{"sequence":67,"event":"function_param","callId":6,"function":"minimax","name":"maximizingPlayer","value":false}
+{"sequence":68,"event":"function_param","callId":6,"function":"minimax","name":"alpha","value":-2147483648}
+{"sequence":69,"event":"function_param","callId":6,"function":"minimax","name":"beta","value":2147483647}
+{"sequence":70,"event":"function_call","callerCallId":6,"callee":"evaluateLeaf","expression":"evaluateLeaf(leafValues, nodeIndex)"}
+{"sequence":71,"event":"call_arg","callerCallId":6,"callee":"evaluateLeaf","index":0,"expression":"leafValues","value":[3,5,6,9,1,2,0,-1]}
+{"sequence":72,"event":"call_arg","callerCallId":6,"callee":"evaluateLeaf","index":1,"expression":"nodeIndex","value":0}
+{"sequence":73,"event":"call_enter","callId":7,"parentCallId":6,"depth":6,"function":"evaluateLeaf"}
+{"sequence":74,"event":"function_param","callId":7,"function":"evaluateLeaf","name":"leafValues","value":[3,5,6,9,1,2,0,-1]}
+{"sequence":75,"event":"function_param","callId":7,"function":"evaluateLeaf","name":"leafIndex","value":0}
+{"sequence":76,"event":"return_value","callId":7,"function":"evaluateLeaf","expression":"leafValues[leafIndex]","value":3}
+{"sequence":77,"event":"call_return","callId":7,"parentCallId":6,"function":"evaluateLeaf","reason":"return","value":3}
+{"sequence":78,"event":"function_result","callerCallId":6,"callee":"evaluateLeaf","expression":"evaluateLeaf(leafValues, nodeIndex)","value":3}
+{"sequence":79,"event":"return_value","callId":6,"function":"minimax","expression":"evaluateLeaf(leafValues, nodeIndex)","value":3}
+{"sequence":80,"event":"call_return","callId":6,"parentCallId":5,"function":"minimax","reason":"return","value":3}
+{"sequence":81,"event":"function_result","callerCallId":5,"callee":"minimax","expression":"minimax(\n                leafValues,\n                depth + 1,\n                maximumDepth,\n                childIndex,\n                false,\n                alpha,\n                beta\n            )","value":3}
+{"sequence":82,"event":"function_call","callerCallId":5,"callee":"minimax","expression":"minimax(\n                leafValues,\n                depth + 1,\n                maximumDepth,\n                childIndex,\n                false,\n                alpha,\n                beta\n            )"}
+{"sequence":83,"event":"call_arg","callerCallId":5,"callee":"minimax","index":0,"expression":"leafValues","value":[3,5,6,9,1,2,0,-1]}
+{"sequence":84,"event":"call_arg","callerCallId":5,"callee":"minimax","index":1,"expression":"depth + 1","value":3}
+{"sequence":85,"event":"call_arg","callerCallId":5,"callee":"minimax","index":2,"expression":"maximumDepth","value":3}
+{"sequence":86,"event":"call_arg","callerCallId":5,"callee":"minimax","index":3,"expression":"childIndex","value":1}
+{"sequence":87,"event":"call_arg","callerCallId":5,"callee":"minimax","index":4,"expression":"false","value":false}
+{"sequence":88,"event":"call_arg","callerCallId":5,"callee":"minimax","index":5,"expression":"alpha","value":3}
+{"sequence":89,"event":"call_arg","callerCallId":5,"callee":"minimax","index":6,"expression":"beta","value":2147483647}
+{"sequence":90,"event":"call_enter","callId":8,"parentCallId":5,"depth":5,"function":"minimax"}
+{"sequence":91,"event":"function_param","callId":8,"function":"minimax","name":"leafValues","value":[3,5,6,9,1,2,0,-1]}
+{"sequence":92,"event":"function_param","callId":8,"function":"minimax","name":"depth","value":3}
+{"sequence":93,"event":"function_param","callId":8,"function":"minimax","name":"maximumDepth","value":3}
+{"sequence":94,"event":"function_param","callId":8,"function":"minimax","name":"nodeIndex","value":1}
+{"sequence":95,"event":"function_param","callId":8,"function":"minimax","name":"maximizingPlayer","value":false}
+{"sequence":96,"event":"function_param","callId":8,"function":"minimax","name":"alpha","value":3}
+{"sequence":97,"event":"function_param","callId":8,"function":"minimax","name":"beta","value":2147483647}
+{"sequence":98,"event":"function_call","callerCallId":8,"callee":"evaluateLeaf","expression":"evaluateLeaf(leafValues, nodeIndex)"}
+{"sequence":99,"event":"call_arg","callerCallId":8,"callee":"evaluateLeaf","index":0,"expression":"leafValues","value":[3,5,6,9,1,2,0,-1]}
+{"sequence":100,"event":"call_arg","callerCallId":8,"callee":"evaluateLeaf","index":1,"expression":"nodeIndex","value":1}
+{"sequence":101,"event":"call_enter","callId":9,"parentCallId":8,"depth":6,"function":"evaluateLeaf"}
+{"sequence":102,"event":"function_param","callId":9,"function":"evaluateLeaf","name":"leafValues","value":[3,5,6,9,1,2,0,-1]}
+{"sequence":103,"event":"function_param","callId":9,"function":"evaluateLeaf","name":"leafIndex","value":1}
+{"sequence":104,"event":"return_value","callId":9,"function":"evaluateLeaf","expression":"leafValues[leafIndex]","value":5}
+{"sequence":105,"event":"call_return","callId":9,"parentCallId":8,"function":"evaluateLeaf","reason":"return","value":5}
+{"sequence":106,"event":"function_result","callerCallId":8,"callee":"evaluateLeaf","expression":"evaluateLeaf(leafValues, nodeIndex)","value":5}
+{"sequence":107,"event":"return_value","callId":8,"function":"minimax","expression":"evaluateLeaf(leafValues, nodeIndex)","value":5}
+{"sequence":108,"event":"call_return","callId":8,"parentCallId":5,"function":"minimax","reason":"return","value":5}
+{"sequence":109,"event":"function_result","callerCallId":5,"callee":"minimax","expression":"minimax(\n                leafValues,\n                depth + 1,\n                maximumDepth,\n                childIndex,\n                false,\n                alpha,\n                beta\n            )","value":5}
+{"sequence":110,"event":"return_value","callId":5,"function":"minimax","expression":"bestValue","value":5}
+{"sequence":111,"event":"call_return","callId":5,"parentCallId":4,"function":"minimax","reason":"return","value":5}
+{"sequence":112,"event":"function_result","callerCallId":4,"callee":"minimax","expression":"minimax(\n            leafValues,\n            depth + 1,\n            maximumDepth,\n            childIndex,\n            true,\n            alpha,\n            beta\n        )","value":5}
+{"sequence":113,"event":"function_call","callerCallId":4,"callee":"minimax","expression":"minimax(\n            leafValues,\n            depth + 1,\n            maximumDepth,\n            childIndex,\n            true,\n            alpha,\n            beta\n        )"}
+{"sequence":114,"event":"call_arg","callerCallId":4,"callee":"minimax","index":0,"expression":"leafValues","value":[3,5,6,9,1,2,0,-1]}
+{"sequence":115,"event":"call_arg","callerCallId":4,"callee":"minimax","index":1,"expression":"depth + 1","value":2}
+{"sequence":116,"event":"call_arg","callerCallId":4,"callee":"minimax","index":2,"expression":"maximumDepth","value":3}
+{"sequence":117,"event":"call_arg","callerCallId":4,"callee":"minimax","index":3,"expression":"childIndex","value":1}
+{"sequence":118,"event":"call_arg","callerCallId":4,"callee":"minimax","index":4,"expression":"true","value":true}
+{"sequence":119,"event":"call_arg","callerCallId":4,"callee":"minimax","index":5,"expression":"alpha","value":-2147483648}
+{"sequence":120,"event":"call_arg","callerCallId":4,"callee":"minimax","index":6,"expression":"beta","value":5}
+{"sequence":121,"event":"call_enter","callId":10,"parentCallId":4,"depth":4,"function":"minimax"}
+{"sequence":122,"event":"function_param","callId":10,"function":"minimax","name":"leafValues","value":[3,5,6,9,1,2,0,-1]}
+{"sequence":123,"event":"function_param","callId":10,"function":"minimax","name":"depth","value":2}
+{"sequence":124,"event":"function_param","callId":10,"function":"minimax","name":"maximumDepth","value":3}
+{"sequence":125,"event":"function_param","callId":10,"function":"minimax","name":"nodeIndex","value":1}
+{"sequence":126,"event":"function_param","callId":10,"function":"minimax","name":"maximizingPlayer","value":true}
+{"sequence":127,"event":"function_param","callId":10,"function":"minimax","name":"alpha","value":-2147483648}
+{"sequence":128,"event":"function_param","callId":10,"function":"minimax","name":"beta","value":5}
+{"sequence":129,"event":"function_call","callerCallId":10,"callee":"minimax","expression":"minimax(\n                leafValues,\n                depth + 1,\n                maximumDepth,\n                childIndex,\n                false,\n                alpha,\n                beta\n            )"}
+{"sequence":130,"event":"call_arg","callerCallId":10,"callee":"minimax","index":0,"expression":"leafValues","value":[3,5,6,9,1,2,0,-1]}
+{"sequence":131,"event":"call_arg","callerCallId":10,"callee":"minimax","index":1,"expression":"depth + 1","value":3}
+{"sequence":132,"event":"call_arg","callerCallId":10,"callee":"minimax","index":2,"expression":"maximumDepth","value":3}
+{"sequence":133,"event":"call_arg","callerCallId":10,"callee":"minimax","index":3,"expression":"childIndex","value":2}
+{"sequence":134,"event":"call_arg","callerCallId":10,"callee":"minimax","index":4,"expression":"false","value":false}
+{"sequence":135,"event":"call_arg","callerCallId":10,"callee":"minimax","index":5,"expression":"alpha","value":-2147483648}
+{"sequence":136,"event":"call_arg","callerCallId":10,"callee":"minimax","index":6,"expression":"beta","value":5}
+{"sequence":137,"event":"call_enter","callId":11,"parentCallId":10,"depth":5,"function":"minimax"}
+{"sequence":138,"event":"function_param","callId":11,"function":"minimax","name":"leafValues","value":[3,5,6,9,1,2,0,-1]}
+{"sequence":139,"event":"function_param","callId":11,"function":"minimax","name":"depth","value":3}
+{"sequence":140,"event":"function_param","callId":11,"function":"minimax","name":"maximumDepth","value":3}
+{"sequence":141,"event":"function_param","callId":11,"function":"minimax","name":"nodeIndex","value":2}
+{"sequence":142,"event":"function_param","callId":11,"function":"minimax","name":"maximizingPlayer","value":false}
+{"sequence":143,"event":"function_param","callId":11,"function":"minimax","name":"alpha","value":-2147483648}
+{"sequence":144,"event":"function_param","callId":11,"function":"minimax","name":"beta","value":5}
+{"sequence":145,"event":"function_call","callerCallId":11,"callee":"evaluateLeaf","expression":"evaluateLeaf(leafValues, nodeIndex)"}
+{"sequence":146,"event":"call_arg","callerCallId":11,"callee":"evaluateLeaf","index":0,"expression":"leafValues","value":[3,5,6,9,1,2,0,-1]}
+{"sequence":147,"event":"call_arg","callerCallId":11,"callee":"evaluateLeaf","index":1,"expression":"nodeIndex","value":2}
+{"sequence":148,"event":"call_enter","callId":12,"parentCallId":11,"depth":6,"function":"evaluateLeaf"}
+{"sequence":149,"event":"function_param","callId":12,"function":"evaluateLeaf","name":"leafValues","value":[3,5,6,9,1,2,0,-1]}
+{"sequence":150,"event":"function_param","callId":12,"function":"evaluateLeaf","name":"leafIndex","value":2}
+{"sequence":151,"event":"return_value","callId":12,"function":"evaluateLeaf","expression":"leafValues[leafIndex]","value":6}
+{"sequence":152,"event":"call_return","callId":12,"parentCallId":11,"function":"evaluateLeaf","reason":"return","value":6}
+{"sequence":153,"event":"function_result","callerCallId":11,"callee":"evaluateLeaf","expression":"evaluateLeaf(leafValues, nodeIndex)","value":6}
+{"sequence":154,"event":"return_value","callId":11,"function":"minimax","expression":"evaluateLeaf(leafValues, nodeIndex)","value":6}
+{"sequence":155,"event":"call_return","callId":11,"parentCallId":10,"function":"minimax","reason":"return","value":6}
+{"sequence":156,"event":"function_result","callerCallId":10,"callee":"minimax","expression":"minimax(\n                leafValues,\n                depth + 1,\n                maximumDepth,\n                childIndex,\n                false,\n                alpha,\n                beta\n            )","value":6}
+{"sequence":157,"event":"return_value","callId":10,"function":"minimax","expression":"bestValue","value":6}
+{"sequence":158,"event":"call_return","callId":10,"parentCallId":4,"function":"minimax","reason":"return","value":6}
+{"sequence":159,"event":"function_result","callerCallId":4,"callee":"minimax","expression":"minimax(\n            leafValues,\n            depth + 1,\n            maximumDepth,\n            childIndex,\n            true,\n            alpha,\n            beta\n        )","value":6}
+{"sequence":160,"event":"return_value","callId":4,"function":"minimax","expression":"bestValue","value":5}
+{"sequence":161,"event":"call_return","callId":4,"parentCallId":3,"function":"minimax","reason":"return","value":5}
+{"sequence":162,"event":"function_result","callerCallId":3,"callee":"minimax","expression":"minimax(\n                leafValues,\n                depth + 1,\n                maximumDepth,\n                childIndex,\n                false,\n                alpha,\n                beta\n            )","value":5}
+{"sequence":163,"event":"function_call","callerCallId":3,"callee":"minimax","expression":"minimax(\n                leafValues,\n                depth + 1,\n                maximumDepth,\n                childIndex,\n                false,\n                alpha,\n                beta\n            )"}
+{"sequence":164,"event":"call_arg","callerCallId":3,"callee":"minimax","index":0,"expression":"leafValues","value":[3,5,6,9,1,2,0,-1]}
+{"sequence":165,"event":"call_arg","callerCallId":3,"callee":"minimax","index":1,"expression":"depth + 1","value":1}
+{"sequence":166,"event":"call_arg","callerCallId":3,"callee":"minimax","index":2,"expression":"maximumDepth","value":3}
+{"sequence":167,"event":"call_arg","callerCallId":3,"callee":"minimax","index":3,"expression":"childIndex","value":1}
+{"sequence":168,"event":"call_arg","callerCallId":3,"callee":"minimax","index":4,"expression":"false","value":false}
+{"sequence":169,"event":"call_arg","callerCallId":3,"callee":"minimax","index":5,"expression":"alpha","value":5}
+{"sequence":170,"event":"call_arg","callerCallId":3,"callee":"minimax","index":6,"expression":"beta","value":2147483647}
+{"sequence":171,"event":"call_enter","callId":13,"parentCallId":3,"depth":3,"function":"minimax"}
+{"sequence":172,"event":"function_param","callId":13,"function":"minimax","name":"leafValues","value":[3,5,6,9,1,2,0,-1]}
+{"sequence":173,"event":"function_param","callId":13,"function":"minimax","name":"depth","value":1}
+{"sequence":174,"event":"function_param","callId":13,"function":"minimax","name":"maximumDepth","value":3}
+{"sequence":175,"event":"function_param","callId":13,"function":"minimax","name":"nodeIndex","value":1}
+{"sequence":176,"event":"function_param","callId":13,"function":"minimax","name":"maximizingPlayer","value":false}
+{"sequence":177,"event":"function_param","callId":13,"function":"minimax","name":"alpha","value":5}
+{"sequence":178,"event":"function_param","callId":13,"function":"minimax","name":"beta","value":2147483647}
+{"sequence":179,"event":"function_call","callerCallId":13,"callee":"minimax","expression":"minimax(\n            leafValues,\n            depth + 1,\n            maximumDepth,\n            childIndex,\n            true,\n            alpha,\n            beta\n        )"}
+{"sequence":180,"event":"call_arg","callerCallId":13,"callee":"minimax","index":0,"expression":"leafValues","value":[3,5,6,9,1,2,0,-1]}
+{"sequence":181,"event":"call_arg","callerCallId":13,"callee":"minimax","index":1,"expression":"depth + 1","value":2}
+{"sequence":182,"event":"call_arg","callerCallId":13,"callee":"minimax","index":2,"expression":"maximumDepth","value":3}
+{"sequence":183,"event":"call_arg","callerCallId":13,"callee":"minimax","index":3,"expression":"childIndex","value":2}
+{"sequence":184,"event":"call_arg","callerCallId":13,"callee":"minimax","index":4,"expression":"true","value":true}
+{"sequence":185,"event":"call_arg","callerCallId":13,"callee":"minimax","index":5,"expression":"alpha","value":5}
+{"sequence":186,"event":"call_arg","callerCallId":13,"callee":"minimax","index":6,"expression":"beta","value":2147483647}
+{"sequence":187,"event":"call_enter","callId":14,"parentCallId":13,"depth":4,"function":"minimax"}
+{"sequence":188,"event":"function_param","callId":14,"function":"minimax","name":"leafValues","value":[3,5,6,9,1,2,0,-1]}
+{"sequence":189,"event":"function_param","callId":14,"function":"minimax","name":"depth","value":2}
+{"sequence":190,"event":"function_param","callId":14,"function":"minimax","name":"maximumDepth","value":3}
+{"sequence":191,"event":"function_param","callId":14,"function":"minimax","name":"nodeIndex","value":2}
+{"sequence":192,"event":"function_param","callId":14,"function":"minimax","name":"maximizingPlayer","value":true}
+{"sequence":193,"event":"function_param","callId":14,"function":"minimax","name":"alpha","value":5}
+{"sequence":194,"event":"function_param","callId":14,"function":"minimax","name":"beta","value":2147483647}
+{"sequence":195,"event":"function_call","callerCallId":14,"callee":"minimax","expression":"minimax(\n                leafValues,\n                depth + 1,\n                maximumDepth,\n                childIndex,\n                false,\n                alpha,\n                beta\n            )"}
+{"sequence":196,"event":"call_arg","callerCallId":14,"callee":"minimax","index":0,"expression":"leafValues","value":[3,5,6,9,1,2,0,-1]}
+{"sequence":197,"event":"call_arg","callerCallId":14,"callee":"minimax","index":1,"expression":"depth + 1","value":3}
+{"sequence":198,"event":"call_arg","callerCallId":14,"callee":"minimax","index":2,"expression":"maximumDepth","value":3}
+{"sequence":199,"event":"call_arg","callerCallId":14,"callee":"minimax","index":3,"expression":"childIndex","value":4}
+{"sequence":200,"event":"call_arg","callerCallId":14,"callee":"minimax","index":4,"expression":"false","value":false}
+{"sequence":201,"event":"call_arg","callerCallId":14,"callee":"minimax","index":5,"expression":"alpha","value":5}
+{"sequence":202,"event":"call_arg","callerCallId":14,"callee":"minimax","index":6,"expression":"beta","value":2147483647}
+{"sequence":203,"event":"call_enter","callId":15,"parentCallId":14,"depth":5,"function":"minimax"}
+{"sequence":204,"event":"function_param","callId":15,"function":"minimax","name":"leafValues","value":[3,5,6,9,1,2,0,-1]}
+{"sequence":205,"event":"function_param","callId":15,"function":"minimax","name":"depth","value":3}
+{"sequence":206,"event":"function_param","callId":15,"function":"minimax","name":"maximumDepth","value":3}
+{"sequence":207,"event":"function_param","callId":15,"function":"minimax","name":"nodeIndex","value":4}
+{"sequence":208,"event":"function_param","callId":15,"function":"minimax","name":"maximizingPlayer","value":false}
+{"sequence":209,"event":"function_param","callId":15,"function":"minimax","name":"alpha","value":5}
+{"sequence":210,"event":"function_param","callId":15,"function":"minimax","name":"beta","value":2147483647}
+{"sequence":211,"event":"function_call","callerCallId":15,"callee":"evaluateLeaf","expression":"evaluateLeaf(leafValues, nodeIndex)"}
+{"sequence":212,"event":"call_arg","callerCallId":15,"callee":"evaluateLeaf","index":0,"expression":"leafValues","value":[3,5,6,9,1,2,0,-1]}
+{"sequence":213,"event":"call_arg","callerCallId":15,"callee":"evaluateLeaf","index":1,"expression":"nodeIndex","value":4}
+{"sequence":214,"event":"call_enter","callId":16,"parentCallId":15,"depth":6,"function":"evaluateLeaf"}
+{"sequence":215,"event":"function_param","callId":16,"function":"evaluateLeaf","name":"leafValues","value":[3,5,6,9,1,2,0,-1]}
+{"sequence":216,"event":"function_param","callId":16,"function":"evaluateLeaf","name":"leafIndex","value":4}
+{"sequence":217,"event":"return_value","callId":16,"function":"evaluateLeaf","expression":"leafValues[leafIndex]","value":1}
+{"sequence":218,"event":"call_return","callId":16,"parentCallId":15,"function":"evaluateLeaf","reason":"return","value":1}
+{"sequence":219,"event":"function_result","callerCallId":15,"callee":"evaluateLeaf","expression":"evaluateLeaf(leafValues, nodeIndex)","value":1}
+{"sequence":220,"event":"return_value","callId":15,"function":"minimax","expression":"evaluateLeaf(leafValues, nodeIndex)","value":1}
+{"sequence":221,"event":"call_return","callId":15,"parentCallId":14,"function":"minimax","reason":"return","value":1}
+{"sequence":222,"event":"function_result","callerCallId":14,"callee":"minimax","expression":"minimax(\n                leafValues,\n                depth + 1,\n                maximumDepth,\n                childIndex,\n                false,\n                alpha,\n                beta\n            )","value":1}
+{"sequence":223,"event":"function_call","callerCallId":14,"callee":"minimax","expression":"minimax(\n                leafValues,\n                depth + 1,\n                maximumDepth,\n                childIndex,\n                false,\n                alpha,\n                beta\n            )"}
+{"sequence":224,"event":"call_arg","callerCallId":14,"callee":"minimax","index":0,"expression":"leafValues","value":[3,5,6,9,1,2,0,-1]}
+{"sequence":225,"event":"call_arg","callerCallId":14,"callee":"minimax","index":1,"expression":"depth + 1","value":3}
+{"sequence":226,"event":"call_arg","callerCallId":14,"callee":"minimax","index":2,"expression":"maximumDepth","value":3}
+{"sequence":227,"event":"call_arg","callerCallId":14,"callee":"minimax","index":3,"expression":"childIndex","value":5}
+{"sequence":228,"event":"call_arg","callerCallId":14,"callee":"minimax","index":4,"expression":"false","value":false}
+{"sequence":229,"event":"call_arg","callerCallId":14,"callee":"minimax","index":5,"expression":"alpha","value":5}
+{"sequence":230,"event":"call_arg","callerCallId":14,"callee":"minimax","index":6,"expression":"beta","value":2147483647}
+{"sequence":231,"event":"call_enter","callId":17,"parentCallId":14,"depth":5,"function":"minimax"}
+{"sequence":232,"event":"function_param","callId":17,"function":"minimax","name":"leafValues","value":[3,5,6,9,1,2,0,-1]}
+{"sequence":233,"event":"function_param","callId":17,"function":"minimax","name":"depth","value":3}
+{"sequence":234,"event":"function_param","callId":17,"function":"minimax","name":"maximumDepth","value":3}
+{"sequence":235,"event":"function_param","callId":17,"function":"minimax","name":"nodeIndex","value":5}
+{"sequence":236,"event":"function_param","callId":17,"function":"minimax","name":"maximizingPlayer","value":false}
+{"sequence":237,"event":"function_param","callId":17,"function":"minimax","name":"alpha","value":5}
+{"sequence":238,"event":"function_param","callId":17,"function":"minimax","name":"beta","value":2147483647}
+{"sequence":239,"event":"function_call","callerCallId":17,"callee":"evaluateLeaf","expression":"evaluateLeaf(leafValues, nodeIndex)"}
+{"sequence":240,"event":"call_arg","callerCallId":17,"callee":"evaluateLeaf","index":0,"expression":"leafValues","value":[3,5,6,9,1,2,0,-1]}
+{"sequence":241,"event":"call_arg","callerCallId":17,"callee":"evaluateLeaf","index":1,"expression":"nodeIndex","value":5}
+{"sequence":242,"event":"call_enter","callId":18,"parentCallId":17,"depth":6,"function":"evaluateLeaf"}
+{"sequence":243,"event":"function_param","callId":18,"function":"evaluateLeaf","name":"leafValues","value":[3,5,6,9,1,2,0,-1]}
+{"sequence":244,"event":"function_param","callId":18,"function":"evaluateLeaf","name":"leafIndex","value":5}
+{"sequence":245,"event":"return_value","callId":18,"function":"evaluateLeaf","expression":"leafValues[leafIndex]","value":2}
+{"sequence":246,"event":"call_return","callId":18,"parentCallId":17,"function":"evaluateLeaf","reason":"return","value":2}
+{"sequence":247,"event":"function_result","callerCallId":17,"callee":"evaluateLeaf","expression":"evaluateLeaf(leafValues, nodeIndex)","value":2}
+{"sequence":248,"event":"return_value","callId":17,"function":"minimax","expression":"evaluateLeaf(leafValues, nodeIndex)","value":2}
+{"sequence":249,"event":"call_return","callId":17,"parentCallId":14,"function":"minimax","reason":"return","value":2}
+{"sequence":250,"event":"function_result","callerCallId":14,"callee":"minimax","expression":"minimax(\n                leafValues,\n                depth + 1,\n                maximumDepth,\n                childIndex,\n                false,\n                alpha,\n                beta\n            )","value":2}
+{"sequence":251,"event":"return_value","callId":14,"function":"minimax","expression":"bestValue","value":2}
+{"sequence":252,"event":"call_return","callId":14,"parentCallId":13,"function":"minimax","reason":"return","value":2}
+{"sequence":253,"event":"function_result","callerCallId":13,"callee":"minimax","expression":"minimax(\n            leafValues,\n            depth + 1,\n            maximumDepth,\n            childIndex,\n            true,\n            alpha,\n            beta\n        )","value":2}
+{"sequence":254,"event":"return_value","callId":13,"function":"minimax","expression":"bestValue","value":2}
+{"sequence":255,"event":"call_return","callId":13,"parentCallId":3,"function":"minimax","reason":"return","value":2}
+{"sequence":256,"event":"function_result","callerCallId":3,"callee":"minimax","expression":"minimax(\n                leafValues,\n                depth + 1,\n                maximumDepth,\n                childIndex,\n                false,\n                alpha,\n                beta\n            )","value":2}
+{"sequence":257,"event":"return_value","callId":3,"function":"minimax","expression":"bestValue","value":5}
+{"sequence":258,"event":"call_return","callId":3,"parentCallId":2,"function":"minimax","reason":"return","value":5}
+{"sequence":259,"event":"function_result","callerCallId":2,"callee":"minimax","expression":"minimax(\n        leafValues,\n        0,\n        maximumDepth,\n        0,\n        true,\n        numeric_limits<int>::min(),\n        numeric_limits<int>::max()\n    )","value":5}
+{"sequence":260,"event":"return_value","callId":2,"function":"findBestScore","expression":"minimax(\n        leafValues,\n        0,\n        maximumDepth,\n        0,\n        true,\n        numeric_limits<int>::min(),\n        numeric_limits<int>::max()\n    )","value":5}
+{"sequence":261,"event":"call_return","callId":2,"parentCallId":1,"function":"findBestScore","reason":"return","value":5}
+{"sequence":262,"event":"function_result","callerCallId":1,"callee":"findBestScore","expression":"findBestScore(leafValues)","value":5}
+{"sequence":263,"event":"return_value","callId":1,"function":"main","expression":"bestScore","value":5}
+{"sequence":264,"event":"call_return","callId":1,"parentCallId":0,"function":"main","reason":"return","value":5}

@@ -80,7 +80,7 @@ describe("submitCode", () => {
       job_id: "job_signed.public_signature",
       status: "ready_s1",
       status_url: "/v1/jobs/job_signed.public_signature",
-      events_url: "/v1/jobs/job_signed.public_signature/events",
+      result_url: "/v1/jobs/job_signed.public_signature/result",
       expires_at: "2026-07-27T06:00:00.000Z",
     });
 

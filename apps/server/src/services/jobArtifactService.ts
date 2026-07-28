@@ -61,6 +61,10 @@ function contentTypeForKind(kind: ArtifactKind): string {
     return "application/x-ndjson";
   }
 
+  if (kind === "static_tree_svg") {
+    return "image/svg+xml";
+  }
+
   if (kind === "instrumented_cpp" || kind === "original_cpp" || kind === "normalized_cpp") {
     return "text/x-c++src";
   }

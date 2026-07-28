@@ -2,6 +2,7 @@ export type ArtifactKind =
   | "original_cpp"
   | "normalized_cpp"
   | "static_json"
+  | "static_tree_svg"
   | "trace_jsonl"
   | "instrumented_cpp"
   | "compile_stdout"

@@ -2,7 +2,7 @@ export type SubmitCodeResponse = {
   job_id: string;
   status: string;
   status_url: string;
-  events_url: string;
+  result_url: string;
   expires_at: string;
 };
 
@@ -11,11 +11,51 @@ export type JobStatusResponse = {
   status: string;
 };
 
-export type ArtifactKind = "static_json" | "trace_jsonl";
+export type JobResultResponse =
+  | {
+      job_id: string;
+      status: string;
+      terminal: false;
+    }
+  | {
+      job_id: string;
+      status: "completed";
+      terminal: true;
+      static_json: string;
+      trace_jsonl: string;
+      static_tree_svg: string | null;
+    }
+  | {
+      job_id: string;
+      status: string;
+      terminal: true;
+      error: unknown;
+    };
 
-export type JobEventMessage = {
-  event: string;
-  data: unknown;
+export type DemoSample = {
+  id: string;
+  title: string;
+  description: string;
+  sourcePath: string;
+  staticJsonPath: string;
+  traceJsonlPath: string;
+  staticTreeSvgPath: string;
+  eventCount: number;
+  exitCode: number;
+};
+
+export type DemoManifest = {
+  schemaVersion: 1;
+  generatedAt: string;
+  samples: DemoSample[];
+};
+
+export type DemoSampleArtifacts = {
+  sample: DemoSample;
+  source: string;
+  static_json: string;
+  trace_jsonl: string;
+  static_tree_svg: string;
 };
 
 type ApiErrorResponse = {
@@ -52,45 +92,31 @@ export async function fetchJobStatus(signedJobId: string): Promise<JobStatusResp
   return readJsonResponse<JobStatusResponse>(response);
 }
 
-export async function fetchArtifact(signedJobId: string, kind: ArtifactKind): Promise<string> {
-  const response = await fetch(`/v1/jobs/${encodeURIComponent(signedJobId)}/artifacts/${kind}`);
-  if (!response.ok) {
-    throw new Error(await readErrorMessage(response));
-  }
-
-  return response.text();
+export async function fetchJobResult(signedJobId: string): Promise<JobResultResponse> {
+  const response = await fetch(`/v1/jobs/${encodeURIComponent(signedJobId)}/result`);
+  return readJsonResponse<JobResultResponse>(response);
 }
 
-export function subscribeToJobEvents(
-  signedJobId: string,
-  onMessage: (message: JobEventMessage) => void,
-  onError: (message: string) => void
-): EventSource {
-  const source = new EventSource(`/v1/jobs/${encodeURIComponent(signedJobId)}/events`);
-  const eventNames = [
-    "connected",
-    "job_status_changed",
-    "stage_one_completed",
-    "stage_one_failed",
-    "stage_two_failed",
-    "execution_completed",
-    "stream_error"
-  ];
+export async function fetchDemoManifest(): Promise<DemoManifest> {
+  const response = await fetch("/demo-samples/manifest.json");
+  return readJsonResponse<DemoManifest>(response);
+}
 
-  for (const eventName of eventNames) {
-    source.addEventListener(eventName, (event) => {
-      onMessage({
-        event: eventName,
-        data: parseEventData((event as MessageEvent).data)
-      });
-    });
-  }
+export async function fetchDemoSampleArtifacts(sample: DemoSample): Promise<DemoSampleArtifacts> {
+  const [source, staticJson, traceJsonl, staticTreeSvg] = await Promise.all([
+    fetchText(sample.sourcePath),
+    fetchText(sample.staticJsonPath),
+    fetchText(sample.traceJsonlPath),
+    fetchText(sample.staticTreeSvgPath),
+  ]);
 
-  source.onerror = () => {
-    onError("The job event stream disconnected.");
+  return {
+    sample,
+    source,
+    static_json: staticJson,
+    trace_jsonl: traceJsonl,
+    static_tree_svg: staticTreeSvg,
   };
-
-  return source;
 }
 
 async function readJsonResponse<T>(response: Response): Promise<T> {
@@ -99,6 +125,15 @@ async function readJsonResponse<T>(response: Response): Promise<T> {
   }
 
   return response.json() as Promise<T>;
+}
+
+async function fetchText(url: string): Promise<string> {
+  const response = await fetch(url);
+  if (!response.ok) {
+    throw new Error(await readErrorMessage(response));
+  }
+
+  return response.text();
 }
 
 async function readErrorMessage(response: Response): Promise<string> {
@@ -110,12 +145,4 @@ async function readErrorMessage(response: Response): Promise<string> {
   }
 
   return payload?.error?.message ?? `Request failed with status ${response.status}`;
-}
-
-function parseEventData(source: string): unknown {
-  try {
-    return JSON.parse(source);
-  } catch {
-    return source;
-  }
 }

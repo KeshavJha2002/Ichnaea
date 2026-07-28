@@ -1,0 +1,325 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="7510" height="1170" viewBox="0 0 7510 1170">
+  <rect width="100%" height="100%" fill="#fbfcfe"/>
+  <text x="3755" y="38" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="28" font-weight="800" fill="#10202e">Balanced BST</text>
+  <text x="3755" y="66" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700" fill="#52697b">Function calls and parameters from a precomputed trace</text>
+  <path d="M 3685 166 C 3685 208, 3685 177, 3685 219" fill="none" stroke="#9aaabd" stroke-width="1.6"/>
+  <path d="M 3685 311 C 3685 353, 1845 322, 1845 364" fill="none" stroke="#9aaabd" stroke-width="1.6"/>
+  <path d="M 3685 311 C 3685 353, 5525 322, 5525 364" fill="none" stroke="#9aaabd" stroke-width="1.6"/>
+  <path d="M 1845 456 C 1845 498, 925 467, 925 509" fill="none" stroke="#9aaabd" stroke-width="1.6"/>
+  <path d="M 1845 456 C 1845 498, 2765 467, 2765 509" fill="none" stroke="#9aaabd" stroke-width="1.6"/>
+  <path d="M 925 601 C 925 643, 465 612, 465 654" fill="none" stroke="#9aaabd" stroke-width="1.6"/>
+  <path d="M 925 601 C 925 643, 1385 612, 1385 654" fill="none" stroke="#9aaabd" stroke-width="1.6"/>
+  <path d="M 465 746 C 465 788, 235 757, 235 799" fill="none" stroke="#9aaabd" stroke-width="1.6"/>
+  <path d="M 465 746 C 465 788, 695 757, 695 799" fill="none" stroke="#9aaabd" stroke-width="1.6"/>
+  <path d="M 235 891 C 235 933, 120 902, 120 944" fill="none" stroke="#9aaabd" stroke-width="1.6"/>
+  <path d="M 235 891 C 235 933, 350 902, 350 944" fill="none" stroke="#9aaabd" stroke-width="1.6"/>
+  <path d="M 695 891 C 695 933, 580 902, 580 944" fill="none" stroke="#9aaabd" stroke-width="1.6"/>
+  <path d="M 695 891 C 695 933, 810 902, 810 944" fill="none" stroke="#9aaabd" stroke-width="1.6"/>
+  <path d="M 1385 746 C 1385 788, 1155 757, 1155 799" fill="none" stroke="#9aaabd" stroke-width="1.6"/>
+  <path d="M 1385 746 C 1385 788, 1615 757, 1615 799" fill="none" stroke="#9aaabd" stroke-width="1.6"/>
+  <path d="M 1155 891 C 1155 933, 1040 902, 1040 944" fill="none" stroke="#9aaabd" stroke-width="1.6"/>
+  <path d="M 1155 891 C 1155 933, 1270 902, 1270 944" fill="none" stroke="#9aaabd" stroke-width="1.6"/>
+  <path d="M 1615 891 C 1615 933, 1500 902, 1500 944" fill="none" stroke="#9aaabd" stroke-width="1.6"/>
+  <path d="M 1615 891 C 1615 933, 1730 902, 1730 944" fill="none" stroke="#9aaabd" stroke-width="1.6"/>
+  <path d="M 2765 601 C 2765 643, 2305 612, 2305 654" fill="none" stroke="#9aaabd" stroke-width="1.6"/>
+  <path d="M 2765 601 C 2765 643, 3225 612, 3225 654" fill="none" stroke="#9aaabd" stroke-width="1.6"/>
+  <path d="M 2305 746 C 2305 788, 2075 757, 2075 799" fill="none" stroke="#9aaabd" stroke-width="1.6"/>
+  <path d="M 2305 746 C 2305 788, 2535 757, 2535 799" fill="none" stroke="#9aaabd" stroke-width="1.6"/>
+  <path d="M 2075 891 C 2075 933, 1960 902, 1960 944" fill="none" stroke="#9aaabd" stroke-width="1.6"/>
+  <path d="M 2075 891 C 2075 933, 2190 902, 2190 944" fill="none" stroke="#9aaabd" stroke-width="1.6"/>
+  <path d="M 2535 891 C 2535 933, 2420 902, 2420 944" fill="none" stroke="#9aaabd" stroke-width="1.6"/>
+  <path d="M 2535 891 C 2535 933, 2650 902, 2650 944" fill="none" stroke="#9aaabd" stroke-width="1.6"/>
+  <path d="M 3225 746 C 3225 788, 2995 757, 2995 799" fill="none" stroke="#9aaabd" stroke-width="1.6"/>
+  <path d="M 3225 746 C 3225 788, 3455 757, 3455 799" fill="none" stroke="#9aaabd" stroke-width="1.6"/>
+  <path d="M 2995 891 C 2995 933, 2880 902, 2880 944" fill="none" stroke="#9aaabd" stroke-width="1.6"/>
+  <path d="M 2995 891 C 2995 933, 3110 902, 3110 944" fill="none" stroke="#9aaabd" stroke-width="1.6"/>
+  <path d="M 3455 891 C 3455 933, 3340 902, 3340 944" fill="none" stroke="#9aaabd" stroke-width="1.6"/>
+  <path d="M 3455 891 C 3455 933, 3570 902, 3570 944" fill="none" stroke="#9aaabd" stroke-width="1.6"/>
+  <path d="M 5525 456 C 5525 498, 4605 467, 4605 509" fill="none" stroke="#9aaabd" stroke-width="1.6"/>
+  <path d="M 5525 456 C 5525 498, 6445 467, 6445 509" fill="none" stroke="#9aaabd" stroke-width="1.6"/>
+  <path d="M 4605 601 C 4605 643, 4145 612, 4145 654" fill="none" stroke="#9aaabd" stroke-width="1.6"/>
+  <path d="M 4605 601 C 4605 643, 5065 612, 5065 654" fill="none" stroke="#9aaabd" stroke-width="1.6"/>
+  <path d="M 4145 746 C 4145 788, 3915 757, 3915 799" fill="none" stroke="#9aaabd" stroke-width="1.6"/>
+  <path d="M 4145 746 C 4145 788, 4375 757, 4375 799" fill="none" stroke="#9aaabd" stroke-width="1.6"/>
+  <path d="M 3915 891 C 3915 933, 3800 902, 3800 944" fill="none" stroke="#9aaabd" stroke-width="1.6"/>
+  <path d="M 3915 891 C 3915 933, 4030 902, 4030 944" fill="none" stroke="#9aaabd" stroke-width="1.6"/>
+  <path d="M 4375 891 C 4375 933, 4260 902, 4260 944" fill="none" stroke="#9aaabd" stroke-width="1.6"/>
+  <path d="M 4375 891 C 4375 933, 4490 902, 4490 944" fill="none" stroke="#9aaabd" stroke-width="1.6"/>
+  <path d="M 5065 746 C 5065 788, 4835 757, 4835 799" fill="none" stroke="#9aaabd" stroke-width="1.6"/>
+  <path d="M 5065 746 C 5065 788, 5295 757, 5295 799" fill="none" stroke="#9aaabd" stroke-width="1.6"/>
+  <path d="M 4835 891 C 4835 933, 4720 902, 4720 944" fill="none" stroke="#9aaabd" stroke-width="1.6"/>
+  <path d="M 4835 891 C 4835 933, 4950 902, 4950 944" fill="none" stroke="#9aaabd" stroke-width="1.6"/>
+  <path d="M 5295 891 C 5295 933, 5180 902, 5180 944" fill="none" stroke="#9aaabd" stroke-width="1.6"/>
+  <path d="M 5295 891 C 5295 933, 5410 902, 5410 944" fill="none" stroke="#9aaabd" stroke-width="1.6"/>
+  <path d="M 6445 601 C 6445 643, 5985 612, 5985 654" fill="none" stroke="#9aaabd" stroke-width="1.6"/>
+  <path d="M 6445 601 C 6445 643, 6905 612, 6905 654" fill="none" stroke="#9aaabd" stroke-width="1.6"/>
+  <path d="M 5985 746 C 5985 788, 5755 757, 5755 799" fill="none" stroke="#9aaabd" stroke-width="1.6"/>
+  <path d="M 5985 746 C 5985 788, 6215 757, 6215 799" fill="none" stroke="#9aaabd" stroke-width="1.6"/>
+  <path d="M 5755 891 C 5755 933, 5640 902, 5640 944" fill="none" stroke="#9aaabd" stroke-width="1.6"/>
+  <path d="M 5755 891 C 5755 933, 5870 902, 5870 944" fill="none" stroke="#9aaabd" stroke-width="1.6"/>
+  <path d="M 6215 891 C 6215 933, 6100 902, 6100 944" fill="none" stroke="#9aaabd" stroke-width="1.6"/>
+  <path d="M 6215 891 C 6215 933, 6330 902, 6330 944" fill="none" stroke="#9aaabd" stroke-width="1.6"/>
+  <path d="M 6905 746 C 6905 788, 6675 757, 6675 799" fill="none" stroke="#9aaabd" stroke-width="1.6"/>
+  <path d="M 6905 746 C 6905 788, 7135 757, 7135 799" fill="none" stroke="#9aaabd" stroke-width="1.6"/>
+  <path d="M 6675 891 C 6675 933, 6560 902, 6560 944" fill="none" stroke="#9aaabd" stroke-width="1.6"/>
+  <path d="M 6675 891 C 6675 933, 6790 902, 6790 944" fill="none" stroke="#9aaabd" stroke-width="1.6"/>
+  <path d="M 7135 891 C 7135 933, 7020 902, 7020 944" fill="none" stroke="#9aaabd" stroke-width="1.6"/>
+  <path d="M 7135 891 C 7135 933, 7250 902, 7250 944" fill="none" stroke="#9aaabd" stroke-width="1.6"/>
+  <rect x="3598" y="68" width="174" height="104" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <text x="3685" y="96" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#10202e">main</text>
+  <text x="3685" y="120" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#52697b">no params</text>
+  <text x="3685" y="146" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#476274">returns runBSTExample()</text>
+  <rect x="3586" y="213" width="198" height="104" rx="8" fill="#ffffff" stroke="#f59e0b" stroke-width="2"/>
+  <text x="3685" y="241" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#10202e">runBSTExample</text>
+  <text x="3685" y="265" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#52697b">no params</text>
+  <text x="3685" y="291" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#476274">returns sumTree(root)</text>
+  <rect x="1728" y="358" width="234" height="104" rx="8" fill="#ffffff" stroke="#ef4444" stroke-width="2"/>
+  <text x="1845" y="386" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#10202e">buildBalancedBST</text>
+  <text x="1845" y="410" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#52697b">values, left, right</text>
+  <text x="1845" y="436" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#476274">returns root</text>
+  <rect x="808" y="503" width="234" height="104" rx="8" fill="#ffffff" stroke="#8b5cf6" stroke-width="2"/>
+  <text x="925" y="531" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#10202e">buildBalancedBST</text>
+  <text x="925" y="555" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#52697b">values, left, right</text>
+  <text x="925" y="581" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#476274">returns root</text>
+  <rect x="348" y="648" width="234" height="104" rx="8" fill="#ffffff" stroke="#0891b2" stroke-width="2"/>
+  <text x="465" y="676" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#10202e">buildBalancedBST</text>
+  <text x="465" y="700" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#52697b">values, left, right</text>
+  <text x="465" y="726" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#476274">returns root</text>
+  <rect x="118" y="793" width="234" height="104" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="2"/>
+  <text x="235" y="821" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#10202e">buildBalancedBST</text>
+  <text x="235" y="845" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#52697b">values, left, right</text>
+  <text x="235" y="871" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#476274">returns root</text>
+  <rect x="3" y="938" width="234" height="104" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <text x="120" y="966" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#10202e">buildBalancedBST</text>
+  <text x="120" y="990" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#52697b">values, left, right</text>
+  <text x="120" y="1016" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#476274">returns nullptr</text>
+  <rect x="233" y="938" width="234" height="104" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <text x="350" y="966" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#10202e">buildBalancedBST</text>
+  <text x="350" y="990" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#52697b">values, left, right</text>
+  <text x="350" y="1016" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#476274">returns nullptr</text>
+  <rect x="578" y="793" width="234" height="104" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="2"/>
+  <text x="695" y="821" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#10202e">buildBalancedBST</text>
+  <text x="695" y="845" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#52697b">values, left, right</text>
+  <text x="695" y="871" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#476274">returns root</text>
+  <rect x="463" y="938" width="234" height="104" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <text x="580" y="966" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#10202e">buildBalancedBST</text>
+  <text x="580" y="990" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#52697b">values, left, right</text>
+  <text x="580" y="1016" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#476274">returns nullptr</text>
+  <rect x="693" y="938" width="234" height="104" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <text x="810" y="966" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#10202e">buildBalancedBST</text>
+  <text x="810" y="990" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#52697b">values, left, right</text>
+  <text x="810" y="1016" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#476274">returns nullptr</text>
+  <rect x="1268" y="648" width="234" height="104" rx="8" fill="#ffffff" stroke="#0891b2" stroke-width="2"/>
+  <text x="1385" y="676" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#10202e">buildBalancedBST</text>
+  <text x="1385" y="700" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#52697b">values, left, right</text>
+  <text x="1385" y="726" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#476274">returns root</text>
+  <rect x="1038" y="793" width="234" height="104" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="2"/>
+  <text x="1155" y="821" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#10202e">buildBalancedBST</text>
+  <text x="1155" y="845" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#52697b">values, left, right</text>
+  <text x="1155" y="871" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#476274">returns root</text>
+  <rect x="923" y="938" width="234" height="104" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <text x="1040" y="966" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#10202e">buildBalancedBST</text>
+  <text x="1040" y="990" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#52697b">values, left, right</text>
+  <text x="1040" y="1016" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#476274">returns nullptr</text>
+  <rect x="1153" y="938" width="234" height="104" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <text x="1270" y="966" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#10202e">buildBalancedBST</text>
+  <text x="1270" y="990" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#52697b">values, left, right</text>
+  <text x="1270" y="1016" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#476274">returns nullptr</text>
+  <rect x="1498" y="793" width="234" height="104" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="2"/>
+  <text x="1615" y="821" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#10202e">buildBalancedBST</text>
+  <text x="1615" y="845" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#52697b">values, left, right</text>
+  <text x="1615" y="871" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#476274">returns root</text>
+  <rect x="1383" y="938" width="234" height="104" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <text x="1500" y="966" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#10202e">buildBalancedBST</text>
+  <text x="1500" y="990" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#52697b">values, left, right</text>
+  <text x="1500" y="1016" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#476274">returns nullptr</text>
+  <rect x="1613" y="938" width="234" height="104" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <text x="1730" y="966" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#10202e">buildBalancedBST</text>
+  <text x="1730" y="990" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#52697b">values, left, right</text>
+  <text x="1730" y="1016" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#476274">returns nullptr</text>
+  <rect x="2648" y="503" width="234" height="104" rx="8" fill="#ffffff" stroke="#8b5cf6" stroke-width="2"/>
+  <text x="2765" y="531" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#10202e">buildBalancedBST</text>
+  <text x="2765" y="555" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#52697b">values, left, right</text>
+  <text x="2765" y="581" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#476274">returns root</text>
+  <rect x="2188" y="648" width="234" height="104" rx="8" fill="#ffffff" stroke="#0891b2" stroke-width="2"/>
+  <text x="2305" y="676" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#10202e">buildBalancedBST</text>
+  <text x="2305" y="700" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#52697b">values, left, right</text>
+  <text x="2305" y="726" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#476274">returns root</text>
+  <rect x="1958" y="793" width="234" height="104" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="2"/>
+  <text x="2075" y="821" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#10202e">buildBalancedBST</text>
+  <text x="2075" y="845" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#52697b">values, left, right</text>
+  <text x="2075" y="871" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#476274">returns root</text>
+  <rect x="1843" y="938" width="234" height="104" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <text x="1960" y="966" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#10202e">buildBalancedBST</text>
+  <text x="1960" y="990" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#52697b">values, left, right</text>
+  <text x="1960" y="1016" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#476274">returns nullptr</text>
+  <rect x="2073" y="938" width="234" height="104" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <text x="2190" y="966" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#10202e">buildBalancedBST</text>
+  <text x="2190" y="990" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#52697b">values, left, right</text>
+  <text x="2190" y="1016" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#476274">returns nullptr</text>
+  <rect x="2418" y="793" width="234" height="104" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="2"/>
+  <text x="2535" y="821" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#10202e">buildBalancedBST</text>
+  <text x="2535" y="845" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#52697b">values, left, right</text>
+  <text x="2535" y="871" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#476274">returns root</text>
+  <rect x="2303" y="938" width="234" height="104" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <text x="2420" y="966" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#10202e">buildBalancedBST</text>
+  <text x="2420" y="990" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#52697b">values, left, right</text>
+  <text x="2420" y="1016" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#476274">returns nullptr</text>
+  <rect x="2533" y="938" width="234" height="104" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <text x="2650" y="966" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#10202e">buildBalancedBST</text>
+  <text x="2650" y="990" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#52697b">values, left, right</text>
+  <text x="2650" y="1016" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#476274">returns nullptr</text>
+  <rect x="3108" y="648" width="234" height="104" rx="8" fill="#ffffff" stroke="#0891b2" stroke-width="2"/>
+  <text x="3225" y="676" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#10202e">buildBalancedBST</text>
+  <text x="3225" y="700" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#52697b">values, left, right</text>
+  <text x="3225" y="726" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#476274">returns root</text>
+  <rect x="2878" y="793" width="234" height="104" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="2"/>
+  <text x="2995" y="821" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#10202e">buildBalancedBST</text>
+  <text x="2995" y="845" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#52697b">values, left, right</text>
+  <text x="2995" y="871" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#476274">returns root</text>
+  <rect x="2763" y="938" width="234" height="104" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <text x="2880" y="966" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#10202e">buildBalancedBST</text>
+  <text x="2880" y="990" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#52697b">values, left, right</text>
+  <text x="2880" y="1016" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#476274">returns nullptr</text>
+  <rect x="2993" y="938" width="234" height="104" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <text x="3110" y="966" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#10202e">buildBalancedBST</text>
+  <text x="3110" y="990" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#52697b">values, left, right</text>
+  <text x="3110" y="1016" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#476274">returns nullptr</text>
+  <rect x="3338" y="793" width="234" height="104" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="2"/>
+  <text x="3455" y="821" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#10202e">buildBalancedBST</text>
+  <text x="3455" y="845" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#52697b">values, left, right</text>
+  <text x="3455" y="871" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#476274">returns root</text>
+  <rect x="3223" y="938" width="234" height="104" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <text x="3340" y="966" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#10202e">buildBalancedBST</text>
+  <text x="3340" y="990" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#52697b">values, left, right</text>
+  <text x="3340" y="1016" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#476274">returns nullptr</text>
+  <rect x="3453" y="938" width="234" height="104" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <text x="3570" y="966" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#10202e">buildBalancedBST</text>
+  <text x="3570" y="990" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#52697b">values, left, right</text>
+  <text x="3570" y="1016" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#476274">returns nullptr</text>
+  <rect x="5444" y="358" width="162" height="104" rx="8" fill="#ffffff" stroke="#ef4444" stroke-width="2"/>
+  <text x="5525" y="386" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#10202e">sumTree</text>
+  <text x="5525" y="410" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#52697b">root</text>
+  <text x="5525" y="436" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#476274">returns root-&gt;value + sumTree(root-&gt;left) + sumTree(root-&gt;right)</text>
+  <rect x="4524" y="503" width="162" height="104" rx="8" fill="#ffffff" stroke="#8b5cf6" stroke-width="2"/>
+  <text x="4605" y="531" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#10202e">sumTree</text>
+  <text x="4605" y="555" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#52697b">root</text>
+  <text x="4605" y="581" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#476274">returns root-&gt;value + sumTree(root-&gt;left) + sumTree(root-&gt;right)</text>
+  <rect x="4064" y="648" width="162" height="104" rx="8" fill="#ffffff" stroke="#0891b2" stroke-width="2"/>
+  <text x="4145" y="676" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#10202e">sumTree</text>
+  <text x="4145" y="700" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#52697b">root</text>
+  <text x="4145" y="726" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#476274">returns root-&gt;value + sumTree(root-&gt;left) + sumTree(root-&gt;right)</text>
+  <rect x="3834" y="793" width="162" height="104" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="2"/>
+  <text x="3915" y="821" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#10202e">sumTree</text>
+  <text x="3915" y="845" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#52697b">root</text>
+  <text x="3915" y="871" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#476274">returns root-&gt;value + sumTree(root-&gt;left) + sumTree(root-&gt;right)</text>
+  <rect x="3719" y="938" width="162" height="104" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <text x="3800" y="966" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#10202e">sumTree</text>
+  <text x="3800" y="990" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#52697b">root</text>
+  <text x="3800" y="1016" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#476274">returns 0</text>
+  <rect x="3949" y="938" width="162" height="104" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <text x="4030" y="966" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#10202e">sumTree</text>
+  <text x="4030" y="990" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#52697b">root</text>
+  <text x="4030" y="1016" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#476274">returns 0</text>
+  <rect x="4294" y="793" width="162" height="104" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="2"/>
+  <text x="4375" y="821" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#10202e">sumTree</text>
+  <text x="4375" y="845" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#52697b">root</text>
+  <text x="4375" y="871" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#476274">returns root-&gt;value + sumTree(root-&gt;left) + sumTree(root-&gt;right)</text>
+  <rect x="4179" y="938" width="162" height="104" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <text x="4260" y="966" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#10202e">sumTree</text>
+  <text x="4260" y="990" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#52697b">root</text>
+  <text x="4260" y="1016" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#476274">returns 0</text>
+  <rect x="4409" y="938" width="162" height="104" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <text x="4490" y="966" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#10202e">sumTree</text>
+  <text x="4490" y="990" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#52697b">root</text>
+  <text x="4490" y="1016" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#476274">returns 0</text>
+  <rect x="4984" y="648" width="162" height="104" rx="8" fill="#ffffff" stroke="#0891b2" stroke-width="2"/>
+  <text x="5065" y="676" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#10202e">sumTree</text>
+  <text x="5065" y="700" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#52697b">root</text>
+  <text x="5065" y="726" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#476274">returns root-&gt;value + sumTree(root-&gt;left) + sumTree(root-&gt;right)</text>
+  <rect x="4754" y="793" width="162" height="104" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="2"/>
+  <text x="4835" y="821" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#10202e">sumTree</text>
+  <text x="4835" y="845" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#52697b">root</text>
+  <text x="4835" y="871" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#476274">returns root-&gt;value + sumTree(root-&gt;left) + sumTree(root-&gt;right)</text>
+  <rect x="4639" y="938" width="162" height="104" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <text x="4720" y="966" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#10202e">sumTree</text>
+  <text x="4720" y="990" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#52697b">root</text>
+  <text x="4720" y="1016" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#476274">returns 0</text>
+  <rect x="4869" y="938" width="162" height="104" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <text x="4950" y="966" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#10202e">sumTree</text>
+  <text x="4950" y="990" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#52697b">root</text>
+  <text x="4950" y="1016" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#476274">returns 0</text>
+  <rect x="5214" y="793" width="162" height="104" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="2"/>
+  <text x="5295" y="821" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#10202e">sumTree</text>
+  <text x="5295" y="845" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#52697b">root</text>
+  <text x="5295" y="871" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#476274">returns root-&gt;value + sumTree(root-&gt;left) + sumTree(root-&gt;right)</text>
+  <rect x="5099" y="938" width="162" height="104" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <text x="5180" y="966" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#10202e">sumTree</text>
+  <text x="5180" y="990" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#52697b">root</text>
+  <text x="5180" y="1016" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#476274">returns 0</text>
+  <rect x="5329" y="938" width="162" height="104" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <text x="5410" y="966" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#10202e">sumTree</text>
+  <text x="5410" y="990" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#52697b">root</text>
+  <text x="5410" y="1016" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#476274">returns 0</text>
+  <rect x="6364" y="503" width="162" height="104" rx="8" fill="#ffffff" stroke="#8b5cf6" stroke-width="2"/>
+  <text x="6445" y="531" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#10202e">sumTree</text>
+  <text x="6445" y="555" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#52697b">root</text>
+  <text x="6445" y="581" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#476274">returns root-&gt;value + sumTree(root-&gt;left) + sumTree(root-&gt;right)</text>
+  <rect x="5904" y="648" width="162" height="104" rx="8" fill="#ffffff" stroke="#0891b2" stroke-width="2"/>
+  <text x="5985" y="676" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#10202e">sumTree</text>
+  <text x="5985" y="700" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#52697b">root</text>
+  <text x="5985" y="726" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#476274">returns root-&gt;value + sumTree(root-&gt;left) + sumTree(root-&gt;right)</text>
+  <rect x="5674" y="793" width="162" height="104" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="2"/>
+  <text x="5755" y="821" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#10202e">sumTree</text>
+  <text x="5755" y="845" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#52697b">root</text>
+  <text x="5755" y="871" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#476274">returns root-&gt;value + sumTree(root-&gt;left) + sumTree(root-&gt;right)</text>
+  <rect x="5559" y="938" width="162" height="104" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <text x="5640" y="966" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#10202e">sumTree</text>
+  <text x="5640" y="990" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#52697b">root</text>
+  <text x="5640" y="1016" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#476274">returns 0</text>
+  <rect x="5789" y="938" width="162" height="104" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <text x="5870" y="966" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#10202e">sumTree</text>
+  <text x="5870" y="990" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#52697b">root</text>
+  <text x="5870" y="1016" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#476274">returns 0</text>
+  <rect x="6134" y="793" width="162" height="104" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="2"/>
+  <text x="6215" y="821" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#10202e">sumTree</text>
+  <text x="6215" y="845" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#52697b">root</text>
+  <text x="6215" y="871" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#476274">returns root-&gt;value + sumTree(root-&gt;left) + sumTree(root-&gt;right)</text>
+  <rect x="6019" y="938" width="162" height="104" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <text x="6100" y="966" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#10202e">sumTree</text>
+  <text x="6100" y="990" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#52697b">root</text>
+  <text x="6100" y="1016" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#476274">returns 0</text>
+  <rect x="6249" y="938" width="162" height="104" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <text x="6330" y="966" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#10202e">sumTree</text>
+  <text x="6330" y="990" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#52697b">root</text>
+  <text x="6330" y="1016" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#476274">returns 0</text>
+  <rect x="6824" y="648" width="162" height="104" rx="8" fill="#ffffff" stroke="#0891b2" stroke-width="2"/>
+  <text x="6905" y="676" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#10202e">sumTree</text>
+  <text x="6905" y="700" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#52697b">root</text>
+  <text x="6905" y="726" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#476274">returns root-&gt;value + sumTree(root-&gt;left) + sumTree(root-&gt;right)</text>
+  <rect x="6594" y="793" width="162" height="104" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="2"/>
+  <text x="6675" y="821" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#10202e">sumTree</text>
+  <text x="6675" y="845" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#52697b">root</text>
+  <text x="6675" y="871" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#476274">returns root-&gt;value + sumTree(root-&gt;left) + sumTree(root-&gt;right)</text>
+  <rect x="6479" y="938" width="162" height="104" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <text x="6560" y="966" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#10202e">sumTree</text>
+  <text x="6560" y="990" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#52697b">root</text>
+  <text x="6560" y="1016" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#476274">returns 0</text>
+  <rect x="6709" y="938" width="162" height="104" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <text x="6790" y="966" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#10202e">sumTree</text>
+  <text x="6790" y="990" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#52697b">root</text>
+  <text x="6790" y="1016" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#476274">returns 0</text>
+  <rect x="7054" y="793" width="162" height="104" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="2"/>
+  <text x="7135" y="821" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#10202e">sumTree</text>
+  <text x="7135" y="845" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#52697b">root</text>
+  <text x="7135" y="871" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#476274">returns root-&gt;value + sumTree(root-&gt;left) + sumTree(root-&gt;right)</text>
+  <rect x="6939" y="938" width="162" height="104" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <text x="7020" y="966" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#10202e">sumTree</text>
+  <text x="7020" y="990" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#52697b">root</text>
+  <text x="7020" y="1016" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#476274">returns 0</text>
+  <rect x="7169" y="938" width="162" height="104" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <text x="7250" y="966" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#10202e">sumTree</text>
+  <text x="7250" y="990" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#52697b">root</text>
+  <text x="7250" y="1016" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#476274">returns 0</text>
+</svg>

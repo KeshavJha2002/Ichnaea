@@ -1,4 +1,5 @@
 import { validateCppSourcePolicy } from "../security/cppSourcePolicy.js";
+import { normalizeCppSource } from "../security/cppSourceNormalizer.js";
 
 export type SubmitCodeRequest = {
   language: "cpp";
@@ -23,15 +24,17 @@ export function parseSubmitCodeRequest(input: unknown): SubmitCodeRequest {
     throw new Error("code must be a non-empty string");
   }
 
-  if (Buffer.byteLength(candidate.code, "utf8") > MAX_CODE_BYTES) {
+  const normalizedCode = normalizeCppSource(candidate.code);
+
+  if (Buffer.byteLength(normalizedCode, "utf8") > MAX_CODE_BYTES) {
     throw new Error("code exceeds the 256KB MVP limit");
   }
 
-  validateCppSourcePolicy(candidate.code);
+  validateCppSourcePolicy(normalizedCode);
 
   return {
     language: "cpp",
-    code: candidate.code,
+    code: normalizedCode,
     input: candidate.input ?? null,
   };
 }

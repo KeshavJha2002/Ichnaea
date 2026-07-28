@@ -2,7 +2,7 @@ export type SubmitCodeResponse = {
   job_id: string;
   status: "ready_s1";
   status_url: string;
-  events_url: string;
+  result_url: string;
   expires_at: string;
 };
 

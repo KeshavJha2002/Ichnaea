@@ -304,6 +304,7 @@ describe("runStage", () => {
       artifacts: {
         output: "91f98928-bc3e-4235-a6df-57ff3b4f533e/s2/traced-run",
         static_json: "91f98928-bc3e-4235-a6df-57ff3b4f533e/s2/static.json",
+        static_tree_svg: "91f98928-bc3e-4235-a6df-57ff3b4f533e/s2/static-tree.svg",
         trace_jsonl: "91f98928-bc3e-4235-a6df-57ff3b4f533e/s2/traced-run/stderr.txt",
         instrumented_cpp: "91f98928-bc3e-4235-a6df-57ff3b4f533e/s2/traced.cpp",
         runtime_stdout: "91f98928-bc3e-4235-a6df-57ff3b4f533e/s2/traced-run/stdout.txt",
@@ -325,6 +326,7 @@ describe("runStage", () => {
       artifacts: {
         output: "91f98928-bc3e-4235-a6df-57ff3b4f533e/s2/traced-run",
         static_json: "91f98928-bc3e-4235-a6df-57ff3b4f533e/s2/static.json",
+        static_tree_svg: "91f98928-bc3e-4235-a6df-57ff3b4f533e/s2/static-tree.svg",
         trace_jsonl: "91f98928-bc3e-4235-a6df-57ff3b4f533e/s2/traced-run/stderr.txt",
         instrumented_cpp: "91f98928-bc3e-4235-a6df-57ff3b4f533e/s2/traced.cpp",
         runtime_stdout: "91f98928-bc3e-4235-a6df-57ff3b4f533e/s2/traced-run/stdout.txt",
@@ -358,6 +360,11 @@ describe("runStage", () => {
               kind: "trace_jsonl",
               objectId: "91f98928-bc3e-4235-a6df-57ff3b4f533e/s2/traced-run/stderr.txt",
               contentType: "application/x-ndjson",
+            },
+            {
+              kind: "static_tree_svg",
+              objectId: "91f98928-bc3e-4235-a6df-57ff3b4f533e/s2/static-tree.svg",
+              contentType: "image/svg+xml",
             },
             {
               kind: "instrumented_cpp",

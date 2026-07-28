@@ -20,6 +20,14 @@
 
 class __TraceWriter {
 public:
+    __TraceWriter() {
+        std::cerr << std::nounitbuf;
+    }
+
+    ~__TraceWriter() {
+        std::cerr.flush();
+    }
+
     struct Scope {
         __TraceWriter* writer = nullptr;
         long long call_id = 0;

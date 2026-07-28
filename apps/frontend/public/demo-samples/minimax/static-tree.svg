@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="1170" viewBox="0 0 1300 1170">
+  <rect width="100%" height="100%" fill="#fbfcfe"/>
+  <text x="650" y="38" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="28" font-weight="800" fill="#10202e">Minimax Tree</text>
+  <text x="650" y="66" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700" fill="#52697b">Function calls and parameters from a precomputed trace</text>
+  <path d="M 666.25 166 C 666.25 208, 666.25 177, 666.25 219" fill="none" stroke="#9aaabd" stroke-width="1.6"/>
+  <path d="M 666.25 311 C 666.25 353, 666.25 322, 666.25 364" fill="none" stroke="#9aaabd" stroke-width="1.6"/>
+  <path d="M 666.25 456 C 666.25 498, 407.5 467, 407.5 509" fill="none" stroke="#9aaabd" stroke-width="1.6"/>
+  <path d="M 666.25 456 C 666.25 498, 925 467, 925 509" fill="none" stroke="#9aaabd" stroke-width="1.6"/>
+  <path d="M 407.5 601 C 407.5 643, 235 612, 235 654" fill="none" stroke="#9aaabd" stroke-width="1.6"/>
+  <path d="M 407.5 601 C 407.5 643, 580 612, 580 654" fill="none" stroke="#9aaabd" stroke-width="1.6"/>
+  <path d="M 235 746 C 235 788, 120 757, 120 799" fill="none" stroke="#9aaabd" stroke-width="1.6"/>
+  <path d="M 235 746 C 235 788, 350 757, 350 799" fill="none" stroke="#9aaabd" stroke-width="1.6"/>
+  <path d="M 120 891 C 120 933, 120 902, 120 944" fill="none" stroke="#9aaabd" stroke-width="1.6"/>
+  <path d="M 350 891 C 350 933, 350 902, 350 944" fill="none" stroke="#9aaabd" stroke-width="1.6"/>
+  <path d="M 580 746 C 580 788, 580 757, 580 799" fill="none" stroke="#9aaabd" stroke-width="1.6"/>
+  <path d="M 580 891 C 580 933, 580 902, 580 944" fill="none" stroke="#9aaabd" stroke-width="1.6"/>
+  <path d="M 925 601 C 925 643, 925 612, 925 654" fill="none" stroke="#9aaabd" stroke-width="1.6"/>
+  <path d="M 925 746 C 925 788, 810 757, 810 799" fill="none" stroke="#9aaabd" stroke-width="1.6"/>
+  <path d="M 925 746 C 925 788, 1040 757, 1040 799" fill="none" stroke="#9aaabd" stroke-width="1.6"/>
+  <path d="M 810 891 C 810 933, 810 902, 810 944" fill="none" stroke="#9aaabd" stroke-width="1.6"/>
+  <path d="M 1040 891 C 1040 933, 1040 902, 1040 944" fill="none" stroke="#9aaabd" stroke-width="1.6"/>
+  <rect x="579.25" y="68" width="174" height="104" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <text x="666.25" y="96" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#10202e">main</text>
+  <text x="666.25" y="120" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#52697b">no params</text>
+  <text x="666.25" y="146" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#476274">returns bestScore</text>
+  <rect x="567.25" y="213" width="198" height="104" rx="8" fill="#ffffff" stroke="#f59e0b" stroke-width="2"/>
+  <text x="666.25" y="241" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#10202e">findBestScore</text>
+  <text x="666.25" y="265" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#52697b">leafValues</text>
+  <text x="666.25" y="291" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#476274">returns minimax(
+        leafValues,
+        0,
+        maximumDepth,
+        0,
+        true,
+        numeric_limits&lt;int&gt;::min(),
+        numeric_limits&lt;int&gt;::max()
+    )</text>
+  <rect x="536.25" y="358" width="260" height="104" rx="8" fill="#ffffff" stroke="#ef4444" stroke-width="2"/>
+  <text x="666.25" y="386" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#10202e">minimax</text>
+  <text x="666.25" y="410" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#52697b">leafValues, depth, maximumDepth, nodeIndex, maximizingPlayer, alpha, beta</text>
+  <text x="666.25" y="436" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#476274">returns bestValue</text>
+  <rect x="277.5" y="503" width="260" height="104" rx="8" fill="#ffffff" stroke="#8b5cf6" stroke-width="2"/>
+  <text x="407.5" y="531" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#10202e">minimax</text>
+  <text x="407.5" y="555" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#52697b">leafValues, depth, maximumDepth, nodeIndex, maximizingPlayer, alpha, beta</text>
+  <text x="407.5" y="581" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#476274">returns bestValue</text>
+  <rect x="105" y="648" width="260" height="104" rx="8" fill="#ffffff" stroke="#0891b2" stroke-width="2"/>
+  <text x="235" y="676" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#10202e">minimax</text>
+  <text x="235" y="700" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#52697b">leafValues, depth, maximumDepth, nodeIndex, maximizingPlayer, alpha, beta</text>
+  <text x="235" y="726" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#476274">returns bestValue</text>
+  <rect x="-10" y="793" width="260" height="104" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="2"/>
+  <text x="120" y="821" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#10202e">minimax</text>
+  <text x="120" y="845" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#52697b">leafValues, depth, maximumDepth, nodeIndex, maximizingPlayer, alpha, beta</text>
+  <text x="120" y="871" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#476274">returns evaluateLeaf(leafValues, nodeIndex)</text>
+  <rect x="-3" y="938" width="246" height="104" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <text x="120" y="966" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#10202e">evaluateLeaf</text>
+  <text x="120" y="990" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#52697b">leafValues, leafIndex</text>
+  <text x="120" y="1016" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#476274">returns leafValues[leafIndex]</text>
+  <rect x="220" y="793" width="260" height="104" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="2"/>
+  <text x="350" y="821" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#10202e">minimax</text>
+  <text x="350" y="845" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#52697b">leafValues, depth, maximumDepth, nodeIndex, maximizingPlayer, alpha, beta</text>
+  <text x="350" y="871" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#476274">returns evaluateLeaf(leafValues, nodeIndex)</text>
+  <rect x="227" y="938" width="246" height="104" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <text x="350" y="966" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#10202e">evaluateLeaf</text>
+  <text x="350" y="990" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#52697b">leafValues, leafIndex</text>
+  <text x="350" y="1016" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#476274">returns leafValues[leafIndex]</text>
+  <rect x="450" y="648" width="260" height="104" rx="8" fill="#ffffff" stroke="#0891b2" stroke-width="2"/>
+  <text x="580" y="676" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#10202e">minimax</text>
+  <text x="580" y="700" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#52697b">leafValues, depth, maximumDepth, nodeIndex, maximizingPlayer, alpha, beta</text>
+  <text x="580" y="726" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#476274">returns bestValue</text>
+  <rect x="450" y="793" width="260" height="104" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="2"/>
+  <text x="580" y="821" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#10202e">minimax</text>
+  <text x="580" y="845" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#52697b">leafValues, depth, maximumDepth, nodeIndex, maximizingPlayer, alpha, beta</text>
+  <text x="580" y="871" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#476274">returns evaluateLeaf(leafValues, nodeIndex)</text>
+  <rect x="457" y="938" width="246" height="104" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <text x="580" y="966" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#10202e">evaluateLeaf</text>
+  <text x="580" y="990" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#52697b">leafValues, leafIndex</text>
+  <text x="580" y="1016" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#476274">returns leafValues[leafIndex]</text>
+  <rect x="795" y="503" width="260" height="104" rx="8" fill="#ffffff" stroke="#8b5cf6" stroke-width="2"/>
+  <text x="925" y="531" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#10202e">minimax</text>
+  <text x="925" y="555" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#52697b">leafValues, depth, maximumDepth, nodeIndex, maximizingPlayer, alpha, beta</text>
+  <text x="925" y="581" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#476274">returns bestValue</text>
+  <rect x="795" y="648" width="260" height="104" rx="8" fill="#ffffff" stroke="#0891b2" stroke-width="2"/>
+  <text x="925" y="676" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#10202e">minimax</text>
+  <text x="925" y="700" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#52697b">leafValues, depth, maximumDepth, nodeIndex, maximizingPlayer, alpha, beta</text>
+  <text x="925" y="726" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#476274">returns bestValue</text>
+  <rect x="680" y="793" width="260" height="104" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="2"/>
+  <text x="810" y="821" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#10202e">minimax</text>
+  <text x="810" y="845" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#52697b">leafValues, depth, maximumDepth, nodeIndex, maximizingPlayer, alpha, beta</text>
+  <text x="810" y="871" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#476274">returns evaluateLeaf(leafValues, nodeIndex)</text>
+  <rect x="687" y="938" width="246" height="104" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <text x="810" y="966" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#10202e">evaluateLeaf</text>
+  <text x="810" y="990" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#52697b">leafValues, leafIndex</text>
+  <text x="810" y="1016" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#476274">returns leafValues[leafIndex]</text>
+  <rect x="910" y="793" width="260" height="104" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="2"/>
+  <text x="1040" y="821" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#10202e">minimax</text>
+  <text x="1040" y="845" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#52697b">leafValues, depth, maximumDepth, nodeIndex, maximizingPlayer, alpha, beta</text>
+  <text x="1040" y="871" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#476274">returns evaluateLeaf(leafValues, nodeIndex)</text>
+  <rect x="917" y="938" width="246" height="104" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <text x="1040" y="966" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#10202e">evaluateLeaf</text>
+  <text x="1040" y="990" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#52697b">leafValues, leafIndex</text>
+  <text x="1040" y="1016" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#476274">returns leafValues[leafIndex]</text>
+</svg>

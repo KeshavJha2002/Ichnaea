@@ -328,6 +328,14 @@ function createStageTwoArtifactManifest(
     });
   }
 
+  if (artifacts.static_tree_svg) {
+    manifest.artifacts.push({
+      kind: "static_tree_svg",
+      objectId: artifacts.static_tree_svg,
+      contentType: "image/svg+xml",
+    });
+  }
+
   if (artifacts.instrumented_cpp) {
     manifest.artifacts.push({
       kind: "instrumented_cpp",

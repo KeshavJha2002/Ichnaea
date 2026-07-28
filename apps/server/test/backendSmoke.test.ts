@@ -52,12 +52,12 @@ describe.skipIf(!shouldRun)("backend submit smoke", () => {
         job_id: string;
         status: string;
         status_url: string;
-        events_url: string;
+        result_url: string;
       };
 
       expect(body.status).toBe("ready_s1");
       expect(body.status_url).toBe(`/v1/jobs/${body.job_id}`);
-      expect(body.events_url).toBe(`/v1/jobs/${body.job_id}/events`);
+      expect(body.result_url).toBe(`/v1/jobs/${body.job_id}/result`);
 
       const job = await getJobBySignedPublicId(pool, body.job_id);
       expect(job).toMatchObject({

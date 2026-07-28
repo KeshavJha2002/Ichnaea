@@ -9,6 +9,7 @@ import { resolveRuntimeObjectPath, runUserCode } from "../runtime/sandboxExecuti
 
 type ArtifactKind =
   | "static_json"
+  | "static_tree_svg"
   | "trace_jsonl"
   | "instrumented_cpp"
   | "runtime_stdout";
@@ -31,6 +32,8 @@ type StageTwoPaths = {
   astDump: string;
   staticJsonObjectId: string;
   staticJson: string;
+  staticTreeSvgObjectId: string;
+  staticTreeSvg: string;
   traceRuntimeHeader: string;
   tracedCppObjectId: string;
   tracedCpp: string;
@@ -63,9 +66,15 @@ export async function runStageTwo(context: StageContext): Promise<StageResult> {
       sourcePath: paths.tracedCpp,
       inputPath: paths.inputCppStdin,
       outputObjectId: paths.outputObjectId,
-      timeoutSeconds: Number(process.env.STAGE_TWO_TIMEOUT_SECONDS ?? 4),
+      timeoutSeconds: Number(process.env.STAGE_TWO_TIMEOUT_SECONDS ?? 40),
       compileTimeoutSeconds: Number(process.env.CPP_COMPILE_TIMEOUT_SECONDS ?? 60),
     });
+    const executionFailure = classifyStageTwoExecutionFailure(execution);
+    if (executionFailure) {
+      return executionFailure;
+    }
+
+    await writeStaticTreeSvg(paths, execution.stderrObjectId);
     const artifacts = await buildArtifactMap(paths, execution);
 
     return {
@@ -81,6 +90,34 @@ export async function runStageTwo(context: StageContext): Promise<StageResult> {
       error: error instanceof Error ? error.message : "unknown stage two error",
     };
   }
+}
+
+export function classifyStageTwoExecutionFailure(
+  result: {
+    phase: "compile" | "run";
+    exitCode: number;
+    timedOut: boolean;
+  },
+): StageResult | null {
+  if (result.timedOut) {
+    return {
+      ok: false,
+      status: "timed_out",
+      retryable: false,
+      error: "stage two traced execution timed out",
+    };
+  }
+
+  if (result.phase === "compile" && result.exitCode !== 0) {
+    return {
+      ok: false,
+      status: "code_error_s2",
+      retryable: false,
+      error: "stage two traced code failed during compile",
+    };
+  }
+
+  return null;
 }
 
 function resolveStageTwoPaths(
@@ -103,6 +140,8 @@ function resolveStageTwoPaths(
     astDump: path.join(jobDir, "ast.dump.txt"),
     staticJsonObjectId: `${stageTwoObjectPrefix}/static.json`,
     staticJson: path.join(jobDir, "static.json"),
+    staticTreeSvgObjectId: `${stageTwoObjectPrefix}/static-tree.svg`,
+    staticTreeSvg: path.join(jobDir, "static-tree.svg"),
     traceRuntimeHeader: path.join(jobDir, "trace_runtime.hpp"),
     tracedCppObjectId: `${stageTwoObjectPrefix}/traced.cpp`,
     tracedCpp: path.join(jobDir, "traced.cpp"),
@@ -211,6 +250,12 @@ async function buildArtifactMap(
       paths.tracedCpp,
       "text/x-c++src",
     ),
+    await artifactRef(
+      "static_tree_svg",
+      paths.staticTreeSvgObjectId,
+      paths.staticTreeSvg,
+      "image/svg+xml",
+    ),
   ];
 
   if (execution.stderrObjectId) {
@@ -226,6 +271,175 @@ async function buildArtifactMap(
   }
 
   return Object.fromEntries(refs.map((ref) => [ref.kind, ref.objectId]));
+}
+
+async function writeStaticTreeSvg(paths: StageTwoPaths, traceObjectId?: string): Promise<void> {
+  if (!traceObjectId) {
+    return;
+  }
+
+  const traceSource = await readFile(resolveRuntimeObjectPath(traceObjectId), "utf8");
+  const events = parseTraceEvents(traceSource);
+  const svg = renderCallTreeSvg(events);
+  await writeFile(paths.staticTreeSvg, svg, "utf8");
+}
+
+type TraceEvent = {
+  sequence: number;
+  event: string;
+  [key: string]: unknown;
+};
+
+type TreeNode = {
+  callId: number;
+  parentCallId: number;
+  depth: number;
+  label: string;
+  params: string[];
+  returnExpression?: string;
+  children: TreeNode[];
+  x: number;
+  y: number;
+};
+
+function parseTraceEvents(source: string): TraceEvent[] {
+  return source
+    .split(/\r?\n/u)
+    .map((line) => line.trim())
+    .filter(Boolean)
+    .map((line) => JSON.parse(line) as TraceEvent)
+    .filter((event) => typeof event.sequence === "number" && typeof event.event === "string")
+    .sort((a, b) => a.sequence - b.sequence);
+}
+
+function renderCallTreeSvg(events: TraceEvent[]): string {
+  const nodesById = new Map<number, TreeNode>();
+
+  for (const event of events) {
+    if (event.event !== "call_enter" || typeof event.callId !== "number") {
+      continue;
+    }
+
+    nodesById.set(event.callId, {
+      callId: event.callId,
+      parentCallId: typeof event.parentCallId === "number" ? event.parentCallId : 0,
+      depth: typeof event.depth === "number" ? event.depth : 0,
+      label: functionLabel(event),
+      params: [],
+      children: [],
+      x: 0,
+      y: 0,
+    });
+  }
+
+  for (const event of events) {
+    if (event.event === "function_param" && typeof event.callId === "number") {
+      const node = nodesById.get(event.callId);
+      if (node) {
+        const name = typeof event.name === "string" ? event.name : "param";
+        node.params.push(`${name}`);
+      }
+    }
+
+    if (event.event === "return_value" && typeof event.callId === "number") {
+      const node = nodesById.get(event.callId);
+      if (node && typeof event.expression === "string") {
+        node.returnExpression = event.expression;
+      }
+    }
+  }
+
+  const roots: TreeNode[] = [];
+  for (const node of nodesById.values()) {
+    const parent = nodesById.get(node.parentCallId);
+    if (parent) {
+      parent.children.push(node);
+    } else {
+      roots.push(node);
+    }
+  }
+
+  for (const node of nodesById.values()) {
+    node.children.sort((a, b) => a.callId - b.callId);
+  }
+
+  const visibleRoots = roots.sort((a, b) => a.callId - b.callId);
+  const leafCursor = { value: 0 };
+  for (const root of visibleRoots) {
+    layoutTree(root, leafCursor);
+  }
+
+  const nodes = [...nodesById.values()];
+  const maxX = Math.max(1, ...nodes.map((node) => node.x));
+  const maxY = Math.max(1, ...nodes.map((node) => node.y));
+  const width = Math.max(900, maxX + 260);
+  const height = Math.max(520, maxY + 190);
+  const edges = nodes.flatMap((node) => node.children.map((child) => ({ parent: node, child })));
+  const palette = ["#2563eb", "#f59e0b", "#ef4444", "#8b5cf6", "#0891b2", "#16a34a"];
+
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">
+  <rect width="100%" height="100%" fill="#fbfcfe"/>
+  <text x="${width / 2}" y="38" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="28" font-weight="800" fill="#10202e">Formula-only recursion tree</text>
+  <text x="${width / 2}" y="66" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700" fill="#52697b">Function calls and parameters from the execution trace</text>
+  ${edges.map(({ parent, child }) => renderEdge(parent, child)).join("\n  ")}
+  ${nodes.map((node) => renderNode(node, palette[node.depth % palette.length]!)).join("\n  ")}
+</svg>
+`;
+}
+
+function layoutTree(node: TreeNode, leafCursor: { value: number }): void {
+  const horizontalGap = 230;
+  const verticalGap = 145;
+  const originX = 120;
+  const originY = 120;
+
+  if (node.children.length === 0) {
+    node.x = originX + leafCursor.value * horizontalGap;
+    leafCursor.value += 1;
+  } else {
+    for (const child of node.children) {
+      layoutTree(child, leafCursor);
+    }
+    node.x = (node.children[0]!.x + node.children[node.children.length - 1]!.x) / 2;
+  }
+
+  node.y = originY + node.depth * verticalGap;
+}
+
+function renderEdge(parent: TreeNode, child: TreeNode): string {
+  return `<path d="M ${parent.x} ${parent.y + 46} C ${parent.x} ${parent.y + 88}, ${child.x} ${child.y - 88}, ${child.x} ${child.y - 46}" fill="none" stroke="#9aaabd" stroke-width="1.6"/>`;
+}
+
+function renderNode(node: TreeNode, color: string): string {
+  const width = Math.max(150, Math.min(240, 120 + Math.max(node.label.length, ...node.params.map((param) => param.length)) * 6));
+  const height = node.returnExpression ? 104 : node.params.length > 0 ? 92 : 70;
+  const x = node.x - width / 2;
+  const y = node.y - height / 2;
+  const params = node.params.length > 0 ? node.params.join(", ") : "no params";
+  const returnLine = node.returnExpression ? `<text x="${node.x}" y="${y + 78}" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#476274">returns ${escapeXml(node.returnExpression)}</text>` : "";
+
+  return `<rect x="${x}" y="${y}" width="${width}" height="${height}" rx="8" fill="#ffffff" stroke="${color}" stroke-width="2"/>
+  <text x="${node.x}" y="${y + 28}" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#10202e">${escapeXml(node.label)}</text>
+  <text x="${node.x}" y="${y + 52}" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#52697b">${escapeXml(params)}</text>
+  ${returnLine}`;
+}
+
+function functionLabel(event: TraceEvent): string {
+  const name = typeof event.function === "string" ? event.function : `call ${event.callId}`;
+  if (name.startsWith("lambda@")) {
+    return "lambda";
+  }
+
+  return name;
+}
+
+function escapeXml(value: string): string {
+  return value
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;");
 }
 
 async function artifactRef(

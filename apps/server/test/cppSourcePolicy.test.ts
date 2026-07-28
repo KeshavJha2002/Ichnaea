@@ -1,11 +1,12 @@
 import { describe, expect, it } from "vitest";
 
 import { validateCppSourcePolicy } from "../src/security/cppSourcePolicy.js";
+import { normalizeCppSource } from "../src/security/cppSourceNormalizer.js";
 
 describe("validateCppSourcePolicy", () => {
   it("allows a restricted CP-style C++ source file", () => {
     expect(() =>
-      validateCppSourcePolicy(`
+      validateCppSourcePolicy(normalizeCppSource(`
         #include <bits/stdc++.h>
         using namespace std;
 
@@ -23,7 +24,7 @@ describe("validateCppSourcePolicy", () => {
           cout << helper(0, 5, nums) << "\\n";
           return 0;
         }
-      `),
+      `)),
     ).not.toThrow();
   });
 

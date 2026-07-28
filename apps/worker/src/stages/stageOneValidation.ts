@@ -29,15 +29,6 @@ export async function runStageOne(context: StageContext): Promise<StageResult> {
     };
   }
 
-  if (result.phase === "run" && result.exitCode >= 128) {
-    return {
-      ok: false,
-      status: "code_error_s1",
-      retryable: false,
-      error: "stage one validation process was terminated by a signal",
-    };
-  }
-
   return {
     ok: true,
     nextStatus: "ready_s2",

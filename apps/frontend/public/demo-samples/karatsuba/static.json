@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "demo": true,
+  "sampleId": "karatsuba",
+  "title": "Karatsuba Multiplication",
+  "language": "cpp",
+  "generatedAt": "2026-07-28T09:12:03.480Z",
+  "source": {
+    "objectId": "demo-samples/karatsuba/source.cpp",
+    "byteLength": 1423,
+    "sha256": "075598d077611b5b4813252abf4f598696a53da5efcd67e291d00e25bf7a0b69"
+  },
+  "trace": {
+    "objectId": "demo-samples/karatsuba/trace.jsonl",
+    "eventCount": 337,
+    "byteLength": 40334,
+    "sha256": "5f9ca25676d165c7dd68d853d96cf9ae1c9854346db7a3ece0603e18155373d5"
+  },
+  "ast": {
+    "byteLength": 19677,
+    "sha256": "91a9e9cd67be3be1dd428c5b1d7d0dcdb06de50dd3ba088942ec84f4f69363a4",
+    "stored": false
+  },
+  "output": {
+    "exitCode": 188,
+    "stdout": ""
+  }
+}

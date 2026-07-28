@@ -1,0 +1,566 @@
+{"sequence":1,"event":"call_enter","callId":1,"parentCallId":0,"depth":0,"function":"main"}
+{"sequence":2,"event":"function_call","callerCallId":1,"callee":"runBSTExample","expression":"runBSTExample()"}
+{"sequence":3,"event":"call_enter","callId":2,"parentCallId":1,"depth":1,"function":"runBSTExample"}
+{"sequence":4,"event":"function_call","callerCallId":2,"callee":"buildBalancedBST","expression":"buildBalancedBST(values, 0, (int)values.size() - 1)"}
+{"sequence":5,"event":"call_arg","callerCallId":2,"callee":"buildBalancedBST","index":0,"expression":"values","value":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]}
+{"sequence":6,"event":"call_arg","callerCallId":2,"callee":"buildBalancedBST","index":1,"expression":"0","value":0}
+{"sequence":7,"event":"call_arg","callerCallId":2,"callee":"buildBalancedBST","index":2,"expression":"(int)values.size() - 1","value":14}
+{"sequence":8,"event":"call_enter","callId":3,"parentCallId":2,"depth":2,"function":"buildBalancedBST"}
+{"sequence":9,"event":"function_param","callId":3,"function":"buildBalancedBST","name":"values","value":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]}
+{"sequence":10,"event":"function_param","callId":3,"function":"buildBalancedBST","name":"left","value":0}
+{"sequence":11,"event":"function_param","callId":3,"function":"buildBalancedBST","name":"right","value":14}
+{"sequence":12,"event":"function_call","callerCallId":3,"callee":"buildBalancedBST","expression":"buildBalancedBST(values, left, mid - 1)"}
+{"sequence":13,"event":"call_arg","callerCallId":3,"callee":"buildBalancedBST","index":0,"expression":"values","value":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]}
+{"sequence":14,"event":"call_arg","callerCallId":3,"callee":"buildBalancedBST","index":1,"expression":"left","value":0}
+{"sequence":15,"event":"call_arg","callerCallId":3,"callee":"buildBalancedBST","index":2,"expression":"mid - 1","value":6}
+{"sequence":16,"event":"call_enter","callId":4,"parentCallId":3,"depth":3,"function":"buildBalancedBST"}
+{"sequence":17,"event":"function_param","callId":4,"function":"buildBalancedBST","name":"values","value":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]}
+{"sequence":18,"event":"function_param","callId":4,"function":"buildBalancedBST","name":"left","value":0}
+{"sequence":19,"event":"function_param","callId":4,"function":"buildBalancedBST","name":"right","value":6}
+{"sequence":20,"event":"function_call","callerCallId":4,"callee":"buildBalancedBST","expression":"buildBalancedBST(values, left, mid - 1)"}
+{"sequence":21,"event":"call_arg","callerCallId":4,"callee":"buildBalancedBST","index":0,"expression":"values","value":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]}
+{"sequence":22,"event":"call_arg","callerCallId":4,"callee":"buildBalancedBST","index":1,"expression":"left","value":0}
+{"sequence":23,"event":"call_arg","callerCallId":4,"callee":"buildBalancedBST","index":2,"expression":"mid - 1","value":2}
+{"sequence":24,"event":"call_enter","callId":5,"parentCallId":4,"depth":4,"function":"buildBalancedBST"}
+{"sequence":25,"event":"function_param","callId":5,"function":"buildBalancedBST","name":"values","value":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]}
+{"sequence":26,"event":"function_param","callId":5,"function":"buildBalancedBST","name":"left","value":0}
+{"sequence":27,"event":"function_param","callId":5,"function":"buildBalancedBST","name":"right","value":2}
+{"sequence":28,"event":"function_call","callerCallId":5,"callee":"buildBalancedBST","expression":"buildBalancedBST(values, left, mid - 1)"}
+{"sequence":29,"event":"call_arg","callerCallId":5,"callee":"buildBalancedBST","index":0,"expression":"values","value":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]}
+{"sequence":30,"event":"call_arg","callerCallId":5,"callee":"buildBalancedBST","index":1,"expression":"left","value":0}
+{"sequence":31,"event":"call_arg","callerCallId":5,"callee":"buildBalancedBST","index":2,"expression":"mid - 1","value":0}
+{"sequence":32,"event":"call_enter","callId":6,"parentCallId":5,"depth":5,"function":"buildBalancedBST"}
+{"sequence":33,"event":"function_param","callId":6,"function":"buildBalancedBST","name":"values","value":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]}
+{"sequence":34,"event":"function_param","callId":6,"function":"buildBalancedBST","name":"left","value":0}
+{"sequence":35,"event":"function_param","callId":6,"function":"buildBalancedBST","name":"right","value":0}
+{"sequence":36,"event":"function_call","callerCallId":6,"callee":"buildBalancedBST","expression":"buildBalancedBST(values, left, mid - 1)"}
+{"sequence":37,"event":"call_arg","callerCallId":6,"callee":"buildBalancedBST","index":0,"expression":"values","value":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]}
+{"sequence":38,"event":"call_arg","callerCallId":6,"callee":"buildBalancedBST","index":1,"expression":"left","value":0}
+{"sequence":39,"event":"call_arg","callerCallId":6,"callee":"buildBalancedBST","index":2,"expression":"mid - 1","value":-1}
+{"sequence":40,"event":"call_enter","callId":7,"parentCallId":6,"depth":6,"function":"buildBalancedBST"}
+{"sequence":41,"event":"function_param","callId":7,"function":"buildBalancedBST","name":"values","value":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]}
+{"sequence":42,"event":"function_param","callId":7,"function":"buildBalancedBST","name":"left","value":0}
+{"sequence":43,"event":"function_param","callId":7,"function":"buildBalancedBST","name":"right","value":-1}
+{"sequence":44,"event":"return_value","callId":7,"function":"buildBalancedBST","expression":"nullptr","value":"nullptr"}
+{"sequence":45,"event":"call_return","callId":7,"parentCallId":6,"function":"buildBalancedBST","reason":"return","value":"nullptr"}
+{"sequence":46,"event":"function_result","callerCallId":6,"callee":"buildBalancedBST","expression":"buildBalancedBST(values, left, mid - 1)","value":"0"}
+{"sequence":47,"event":"function_call","callerCallId":6,"callee":"buildBalancedBST","expression":"buildBalancedBST(values, mid + 1, right)"}
+{"sequence":48,"event":"call_arg","callerCallId":6,"callee":"buildBalancedBST","index":0,"expression":"values","value":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]}
+{"sequence":49,"event":"call_arg","callerCallId":6,"callee":"buildBalancedBST","index":1,"expression":"mid + 1","value":1}
+{"sequence":50,"event":"call_arg","callerCallId":6,"callee":"buildBalancedBST","index":2,"expression":"right","value":0}
+{"sequence":51,"event":"call_enter","callId":8,"parentCallId":6,"depth":6,"function":"buildBalancedBST"}
+{"sequence":52,"event":"function_param","callId":8,"function":"buildBalancedBST","name":"values","value":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]}
+{"sequence":53,"event":"function_param","callId":8,"function":"buildBalancedBST","name":"left","value":1}
+{"sequence":54,"event":"function_param","callId":8,"function":"buildBalancedBST","name":"right","value":0}
+{"sequence":55,"event":"return_value","callId":8,"function":"buildBalancedBST","expression":"nullptr","value":"nullptr"}
+{"sequence":56,"event":"call_return","callId":8,"parentCallId":6,"function":"buildBalancedBST","reason":"return","value":"nullptr"}
+{"sequence":57,"event":"function_result","callerCallId":6,"callee":"buildBalancedBST","expression":"buildBalancedBST(values, mid + 1, right)","value":"0"}
+{"sequence":58,"event":"return_value","callId":6,"function":"buildBalancedBST","expression":"root","value":"0x567fdd9a07a0"}
+{"sequence":59,"event":"call_return","callId":6,"parentCallId":5,"function":"buildBalancedBST","reason":"return","value":"0x567fdd9a07a0"}
+{"sequence":60,"event":"function_result","callerCallId":5,"callee":"buildBalancedBST","expression":"buildBalancedBST(values, left, mid - 1)","value":"0x567fdd9a07a0"}
+{"sequence":61,"event":"function_call","callerCallId":5,"callee":"buildBalancedBST","expression":"buildBalancedBST(values, mid + 1, right)"}
+{"sequence":62,"event":"call_arg","callerCallId":5,"callee":"buildBalancedBST","index":0,"expression":"values","value":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]}
+{"sequence":63,"event":"call_arg","callerCallId":5,"callee":"buildBalancedBST","index":1,"expression":"mid + 1","value":2}
+{"sequence":64,"event":"call_arg","callerCallId":5,"callee":"buildBalancedBST","index":2,"expression":"right","value":2}
+{"sequence":65,"event":"call_enter","callId":9,"parentCallId":5,"depth":5,"function":"buildBalancedBST"}
+{"sequence":66,"event":"function_param","callId":9,"function":"buildBalancedBST","name":"values","value":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]}
+{"sequence":67,"event":"function_param","callId":9,"function":"buildBalancedBST","name":"left","value":2}
+{"sequence":68,"event":"function_param","callId":9,"function":"buildBalancedBST","name":"right","value":2}
+{"sequence":69,"event":"function_call","callerCallId":9,"callee":"buildBalancedBST","expression":"buildBalancedBST(values, left, mid - 1)"}
+{"sequence":70,"event":"call_arg","callerCallId":9,"callee":"buildBalancedBST","index":0,"expression":"values","value":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]}
+{"sequence":71,"event":"call_arg","callerCallId":9,"callee":"buildBalancedBST","index":1,"expression":"left","value":2}
+{"sequence":72,"event":"call_arg","callerCallId":9,"callee":"buildBalancedBST","index":2,"expression":"mid - 1","value":1}
+{"sequence":73,"event":"call_enter","callId":10,"parentCallId":9,"depth":6,"function":"buildBalancedBST"}
+{"sequence":74,"event":"function_param","callId":10,"function":"buildBalancedBST","name":"values","value":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]}
+{"sequence":75,"event":"function_param","callId":10,"function":"buildBalancedBST","name":"left","value":2}
+{"sequence":76,"event":"function_param","callId":10,"function":"buildBalancedBST","name":"right","value":1}
+{"sequence":77,"event":"return_value","callId":10,"function":"buildBalancedBST","expression":"nullptr","value":"nullptr"}
+{"sequence":78,"event":"call_return","callId":10,"parentCallId":9,"function":"buildBalancedBST","reason":"return","value":"nullptr"}
+{"sequence":79,"event":"function_result","callerCallId":9,"callee":"buildBalancedBST","expression":"buildBalancedBST(values, left, mid - 1)","value":"0"}
+{"sequence":80,"event":"function_call","callerCallId":9,"callee":"buildBalancedBST","expression":"buildBalancedBST(values, mid + 1, right)"}
+{"sequence":81,"event":"call_arg","callerCallId":9,"callee":"buildBalancedBST","index":0,"expression":"values","value":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]}
+{"sequence":82,"event":"call_arg","callerCallId":9,"callee":"buildBalancedBST","index":1,"expression":"mid + 1","value":3}
+{"sequence":83,"event":"call_arg","callerCallId":9,"callee":"buildBalancedBST","index":2,"expression":"right","value":2}
+{"sequence":84,"event":"call_enter","callId":11,"parentCallId":9,"depth":6,"function":"buildBalancedBST"}
+{"sequence":85,"event":"function_param","callId":11,"function":"buildBalancedBST","name":"values","value":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]}
+{"sequence":86,"event":"function_param","callId":11,"function":"buildBalancedBST","name":"left","value":3}
+{"sequence":87,"event":"function_param","callId":11,"function":"buildBalancedBST","name":"right","value":2}
+{"sequence":88,"event":"return_value","callId":11,"function":"buildBalancedBST","expression":"nullptr","value":"nullptr"}
+{"sequence":89,"event":"call_return","callId":11,"parentCallId":9,"function":"buildBalancedBST","reason":"return","value":"nullptr"}
+{"sequence":90,"event":"function_result","callerCallId":9,"callee":"buildBalancedBST","expression":"buildBalancedBST(values, mid + 1, right)","value":"0"}
+{"sequence":91,"event":"return_value","callId":9,"function":"buildBalancedBST","expression":"root","value":"0x567fdd9a07c0"}
+{"sequence":92,"event":"call_return","callId":9,"parentCallId":5,"function":"buildBalancedBST","reason":"return","value":"0x567fdd9a07c0"}
+{"sequence":93,"event":"function_result","callerCallId":5,"callee":"buildBalancedBST","expression":"buildBalancedBST(values, mid + 1, right)","value":"0x567fdd9a07c0"}
+{"sequence":94,"event":"return_value","callId":5,"function":"buildBalancedBST","expression":"root","value":"0x567fdd9a0740"}
+{"sequence":95,"event":"call_return","callId":5,"parentCallId":4,"function":"buildBalancedBST","reason":"return","value":"0x567fdd9a0740"}
+{"sequence":96,"event":"function_result","callerCallId":4,"callee":"buildBalancedBST","expression":"buildBalancedBST(values, left, mid - 1)","value":"0x567fdd9a0740"}
+{"sequence":97,"event":"function_call","callerCallId":4,"callee":"buildBalancedBST","expression":"buildBalancedBST(values, mid + 1, right)"}
+{"sequence":98,"event":"call_arg","callerCallId":4,"callee":"buildBalancedBST","index":0,"expression":"values","value":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]}
+{"sequence":99,"event":"call_arg","callerCallId":4,"callee":"buildBalancedBST","index":1,"expression":"mid + 1","value":4}
+{"sequence":100,"event":"call_arg","callerCallId":4,"callee":"buildBalancedBST","index":2,"expression":"right","value":6}
+{"sequence":101,"event":"call_enter","callId":12,"parentCallId":4,"depth":4,"function":"buildBalancedBST"}
+{"sequence":102,"event":"function_param","callId":12,"function":"buildBalancedBST","name":"values","value":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]}
+{"sequence":103,"event":"function_param","callId":12,"function":"buildBalancedBST","name":"left","value":4}
+{"sequence":104,"event":"function_param","callId":12,"function":"buildBalancedBST","name":"right","value":6}
+{"sequence":105,"event":"function_call","callerCallId":12,"callee":"buildBalancedBST","expression":"buildBalancedBST(values, left, mid - 1)"}
+{"sequence":106,"event":"call_arg","callerCallId":12,"callee":"buildBalancedBST","index":0,"expression":"values","value":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]}
+{"sequence":107,"event":"call_arg","callerCallId":12,"callee":"buildBalancedBST","index":1,"expression":"left","value":4}
+{"sequence":108,"event":"call_arg","callerCallId":12,"callee":"buildBalancedBST","index":2,"expression":"mid - 1","value":4}
+{"sequence":109,"event":"call_enter","callId":13,"parentCallId":12,"depth":5,"function":"buildBalancedBST"}
+{"sequence":110,"event":"function_param","callId":13,"function":"buildBalancedBST","name":"values","value":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]}
+{"sequence":111,"event":"function_param","callId":13,"function":"buildBalancedBST","name":"left","value":4}
+{"sequence":112,"event":"function_param","callId":13,"function":"buildBalancedBST","name":"right","value":4}
+{"sequence":113,"event":"function_call","callerCallId":13,"callee":"buildBalancedBST","expression":"buildBalancedBST(values, left, mid - 1)"}
+{"sequence":114,"event":"call_arg","callerCallId":13,"callee":"buildBalancedBST","index":0,"expression":"values","value":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]}
+{"sequence":115,"event":"call_arg","callerCallId":13,"callee":"buildBalancedBST","index":1,"expression":"left","value":4}
+{"sequence":116,"event":"call_arg","callerCallId":13,"callee":"buildBalancedBST","index":2,"expression":"mid - 1","value":3}
+{"sequence":117,"event":"call_enter","callId":14,"parentCallId":13,"depth":6,"function":"buildBalancedBST"}
+{"sequence":118,"event":"function_param","callId":14,"function":"buildBalancedBST","name":"values","value":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]}
+{"sequence":119,"event":"function_param","callId":14,"function":"buildBalancedBST","name":"left","value":4}
+{"sequence":120,"event":"function_param","callId":14,"function":"buildBalancedBST","name":"right","value":3}
+{"sequence":121,"event":"return_value","callId":14,"function":"buildBalancedBST","expression":"nullptr","value":"nullptr"}
+{"sequence":122,"event":"call_return","callId":14,"parentCallId":13,"function":"buildBalancedBST","reason":"return","value":"nullptr"}
+{"sequence":123,"event":"function_result","callerCallId":13,"callee":"buildBalancedBST","expression":"buildBalancedBST(values, left, mid - 1)","value":"0"}
+{"sequence":124,"event":"function_call","callerCallId":13,"callee":"buildBalancedBST","expression":"buildBalancedBST(values, mid + 1, right)"}
+{"sequence":125,"event":"call_arg","callerCallId":13,"callee":"buildBalancedBST","index":0,"expression":"values","value":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]}
+{"sequence":126,"event":"call_arg","callerCallId":13,"callee":"buildBalancedBST","index":1,"expression":"mid + 1","value":5}
+{"sequence":127,"event":"call_arg","callerCallId":13,"callee":"buildBalancedBST","index":2,"expression":"right","value":4}
+{"sequence":128,"event":"call_enter","callId":15,"parentCallId":13,"depth":6,"function":"buildBalancedBST"}
+{"sequence":129,"event":"function_param","callId":15,"function":"buildBalancedBST","name":"values","value":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]}
+{"sequence":130,"event":"function_param","callId":15,"function":"buildBalancedBST","name":"left","value":5}
+{"sequence":131,"event":"function_param","callId":15,"function":"buildBalancedBST","name":"right","value":4}
+{"sequence":132,"event":"return_value","callId":15,"function":"buildBalancedBST","expression":"nullptr","value":"nullptr"}
+{"sequence":133,"event":"call_return","callId":15,"parentCallId":13,"function":"buildBalancedBST","reason":"return","value":"nullptr"}
+{"sequence":134,"event":"function_result","callerCallId":13,"callee":"buildBalancedBST","expression":"buildBalancedBST(values, mid + 1, right)","value":"0"}
+{"sequence":135,"event":"return_value","callId":13,"function":"buildBalancedBST","expression":"root","value":"0x567fdd9a0800"}
+{"sequence":136,"event":"call_return","callId":13,"parentCallId":12,"function":"buildBalancedBST","reason":"return","value":"0x567fdd9a0800"}
+{"sequence":137,"event":"function_result","callerCallId":12,"callee":"buildBalancedBST","expression":"buildBalancedBST(values, left, mid - 1)","value":"0x567fdd9a0800"}
+{"sequence":138,"event":"function_call","callerCallId":12,"callee":"buildBalancedBST","expression":"buildBalancedBST(values, mid + 1, right)"}
+{"sequence":139,"event":"call_arg","callerCallId":12,"callee":"buildBalancedBST","index":0,"expression":"values","value":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]}
+{"sequence":140,"event":"call_arg","callerCallId":12,"callee":"buildBalancedBST","index":1,"expression":"mid + 1","value":6}
+{"sequence":141,"event":"call_arg","callerCallId":12,"callee":"buildBalancedBST","index":2,"expression":"right","value":6}
+{"sequence":142,"event":"call_enter","callId":16,"parentCallId":12,"depth":5,"function":"buildBalancedBST"}
+{"sequence":143,"event":"function_param","callId":16,"function":"buildBalancedBST","name":"values","value":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]}
+{"sequence":144,"event":"function_param","callId":16,"function":"buildBalancedBST","name":"left","value":6}
+{"sequence":145,"event":"function_param","callId":16,"function":"buildBalancedBST","name":"right","value":6}
+{"sequence":146,"event":"function_call","callerCallId":16,"callee":"buildBalancedBST","expression":"buildBalancedBST(values, left, mid - 1)"}
+{"sequence":147,"event":"call_arg","callerCallId":16,"callee":"buildBalancedBST","index":0,"expression":"values","value":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]}
+{"sequence":148,"event":"call_arg","callerCallId":16,"callee":"buildBalancedBST","index":1,"expression":"left","value":6}
+{"sequence":149,"event":"call_arg","callerCallId":16,"callee":"buildBalancedBST","index":2,"expression":"mid - 1","value":5}
+{"sequence":150,"event":"call_enter","callId":17,"parentCallId":16,"depth":6,"function":"buildBalancedBST"}
+{"sequence":151,"event":"function_param","callId":17,"function":"buildBalancedBST","name":"values","value":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]}
+{"sequence":152,"event":"function_param","callId":17,"function":"buildBalancedBST","name":"left","value":6}
+{"sequence":153,"event":"function_param","callId":17,"function":"buildBalancedBST","name":"right","value":5}
+{"sequence":154,"event":"return_value","callId":17,"function":"buildBalancedBST","expression":"nullptr","value":"nullptr"}
+{"sequence":155,"event":"call_return","callId":17,"parentCallId":16,"function":"buildBalancedBST","reason":"return","value":"nullptr"}
+{"sequence":156,"event":"function_result","callerCallId":16,"callee":"buildBalancedBST","expression":"buildBalancedBST(values, left, mid - 1)","value":"0"}
+{"sequence":157,"event":"function_call","callerCallId":16,"callee":"buildBalancedBST","expression":"buildBalancedBST(values, mid + 1, right)"}
+{"sequence":158,"event":"call_arg","callerCallId":16,"callee":"buildBalancedBST","index":0,"expression":"values","value":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]}
+{"sequence":159,"event":"call_arg","callerCallId":16,"callee":"buildBalancedBST","index":1,"expression":"mid + 1","value":7}
+{"sequence":160,"event":"call_arg","callerCallId":16,"callee":"buildBalancedBST","index":2,"expression":"right","value":6}
+{"sequence":161,"event":"call_enter","callId":18,"parentCallId":16,"depth":6,"function":"buildBalancedBST"}
+{"sequence":162,"event":"function_param","callId":18,"function":"buildBalancedBST","name":"values","value":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]}
+{"sequence":163,"event":"function_param","callId":18,"function":"buildBalancedBST","name":"left","value":7}
+{"sequence":164,"event":"function_param","callId":18,"function":"buildBalancedBST","name":"right","value":6}
+{"sequence":165,"event":"return_value","callId":18,"function":"buildBalancedBST","expression":"nullptr","value":"nullptr"}
+{"sequence":166,"event":"call_return","callId":18,"parentCallId":16,"function":"buildBalancedBST","reason":"return","value":"nullptr"}
+{"sequence":167,"event":"function_result","callerCallId":16,"callee":"buildBalancedBST","expression":"buildBalancedBST(values, mid + 1, right)","value":"0"}
+{"sequence":168,"event":"return_value","callId":16,"function":"buildBalancedBST","expression":"root","value":"0x567fdd9a0820"}
+{"sequence":169,"event":"call_return","callId":16,"parentCallId":12,"function":"buildBalancedBST","reason":"return","value":"0x567fdd9a0820"}
+{"sequence":170,"event":"function_result","callerCallId":12,"callee":"buildBalancedBST","expression":"buildBalancedBST(values, mid + 1, right)","value":"0x567fdd9a0820"}
+{"sequence":171,"event":"return_value","callId":12,"function":"buildBalancedBST","expression":"root","value":"0x567fdd9a0760"}
+{"sequence":172,"event":"call_return","callId":12,"parentCallId":4,"function":"buildBalancedBST","reason":"return","value":"0x567fdd9a0760"}
+{"sequence":173,"event":"function_result","callerCallId":4,"callee":"buildBalancedBST","expression":"buildBalancedBST(values, mid + 1, right)","value":"0x567fdd9a0760"}
+{"sequence":174,"event":"return_value","callId":4,"function":"buildBalancedBST","expression":"root","value":"0x567fdd9a0550"}
+{"sequence":175,"event":"call_return","callId":4,"parentCallId":3,"function":"buildBalancedBST","reason":"return","value":"0x567fdd9a0550"}
+{"sequence":176,"event":"function_result","callerCallId":3,"callee":"buildBalancedBST","expression":"buildBalancedBST(values, left, mid - 1)","value":"0x567fdd9a0550"}
+{"sequence":177,"event":"function_call","callerCallId":3,"callee":"buildBalancedBST","expression":"buildBalancedBST(values, mid + 1, right)"}
+{"sequence":178,"event":"call_arg","callerCallId":3,"callee":"buildBalancedBST","index":0,"expression":"values","value":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]}
+{"sequence":179,"event":"call_arg","callerCallId":3,"callee":"buildBalancedBST","index":1,"expression":"mid + 1","value":8}
+{"sequence":180,"event":"call_arg","callerCallId":3,"callee":"buildBalancedBST","index":2,"expression":"right","value":14}
+{"sequence":181,"event":"call_enter","callId":19,"parentCallId":3,"depth":3,"function":"buildBalancedBST"}
+{"sequence":182,"event":"function_param","callId":19,"function":"buildBalancedBST","name":"values","value":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]}
+{"sequence":183,"event":"function_param","callId":19,"function":"buildBalancedBST","name":"left","value":8}
+{"sequence":184,"event":"function_param","callId":19,"function":"buildBalancedBST","name":"right","value":14}
+{"sequence":185,"event":"function_call","callerCallId":19,"callee":"buildBalancedBST","expression":"buildBalancedBST(values, left, mid - 1)"}
+{"sequence":186,"event":"call_arg","callerCallId":19,"callee":"buildBalancedBST","index":0,"expression":"values","value":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]}
+{"sequence":187,"event":"call_arg","callerCallId":19,"callee":"buildBalancedBST","index":1,"expression":"left","value":8}
+{"sequence":188,"event":"call_arg","callerCallId":19,"callee":"buildBalancedBST","index":2,"expression":"mid - 1","value":10}
+{"sequence":189,"event":"call_enter","callId":20,"parentCallId":19,"depth":4,"function":"buildBalancedBST"}
+{"sequence":190,"event":"function_param","callId":20,"function":"buildBalancedBST","name":"values","value":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]}
+{"sequence":191,"event":"function_param","callId":20,"function":"buildBalancedBST","name":"left","value":8}
+{"sequence":192,"event":"function_param","callId":20,"function":"buildBalancedBST","name":"right","value":10}
+{"sequence":193,"event":"function_call","callerCallId":20,"callee":"buildBalancedBST","expression":"buildBalancedBST(values, left, mid - 1)"}
+{"sequence":194,"event":"call_arg","callerCallId":20,"callee":"buildBalancedBST","index":0,"expression":"values","value":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]}
+{"sequence":195,"event":"call_arg","callerCallId":20,"callee":"buildBalancedBST","index":1,"expression":"left","value":8}
+{"sequence":196,"event":"call_arg","callerCallId":20,"callee":"buildBalancedBST","index":2,"expression":"mid - 1","value":8}
+{"sequence":197,"event":"call_enter","callId":21,"parentCallId":20,"depth":5,"function":"buildBalancedBST"}
+{"sequence":198,"event":"function_param","callId":21,"function":"buildBalancedBST","name":"values","value":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]}
+{"sequence":199,"event":"function_param","callId":21,"function":"buildBalancedBST","name":"left","value":8}
+{"sequence":200,"event":"function_param","callId":21,"function":"buildBalancedBST","name":"right","value":8}
+{"sequence":201,"event":"function_call","callerCallId":21,"callee":"buildBalancedBST","expression":"buildBalancedBST(values, left, mid - 1)"}
+{"sequence":202,"event":"call_arg","callerCallId":21,"callee":"buildBalancedBST","index":0,"expression":"values","value":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]}
+{"sequence":203,"event":"call_arg","callerCallId":21,"callee":"buildBalancedBST","index":1,"expression":"left","value":8}
+{"sequence":204,"event":"call_arg","callerCallId":21,"callee":"buildBalancedBST","index":2,"expression":"mid - 1","value":7}
+{"sequence":205,"event":"call_enter","callId":22,"parentCallId":21,"depth":6,"function":"buildBalancedBST"}
+{"sequence":206,"event":"function_param","callId":22,"function":"buildBalancedBST","name":"values","value":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]}
+{"sequence":207,"event":"function_param","callId":22,"function":"buildBalancedBST","name":"left","value":8}
+{"sequence":208,"event":"function_param","callId":22,"function":"buildBalancedBST","name":"right","value":7}
+{"sequence":209,"event":"return_value","callId":22,"function":"buildBalancedBST","expression":"nullptr","value":"nullptr"}
+{"sequence":210,"event":"call_return","callId":22,"parentCallId":21,"function":"buildBalancedBST","reason":"return","value":"nullptr"}
+{"sequence":211,"event":"function_result","callerCallId":21,"callee":"buildBalancedBST","expression":"buildBalancedBST(values, left, mid - 1)","value":"0"}
+{"sequence":212,"event":"function_call","callerCallId":21,"callee":"buildBalancedBST","expression":"buildBalancedBST(values, mid + 1, right)"}
+{"sequence":213,"event":"call_arg","callerCallId":21,"callee":"buildBalancedBST","index":0,"expression":"values","value":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]}
+{"sequence":214,"event":"call_arg","callerCallId":21,"callee":"buildBalancedBST","index":1,"expression":"mid + 1","value":9}
+{"sequence":215,"event":"call_arg","callerCallId":21,"callee":"buildBalancedBST","index":2,"expression":"right","value":8}
+{"sequence":216,"event":"call_enter","callId":23,"parentCallId":21,"depth":6,"function":"buildBalancedBST"}
+{"sequence":217,"event":"function_param","callId":23,"function":"buildBalancedBST","name":"values","value":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]}
+{"sequence":218,"event":"function_param","callId":23,"function":"buildBalancedBST","name":"left","value":9}
+{"sequence":219,"event":"function_param","callId":23,"function":"buildBalancedBST","name":"right","value":8}
+{"sequence":220,"event":"return_value","callId":23,"function":"buildBalancedBST","expression":"nullptr","value":"nullptr"}
+{"sequence":221,"event":"call_return","callId":23,"parentCallId":21,"function":"buildBalancedBST","reason":"return","value":"nullptr"}
+{"sequence":222,"event":"function_result","callerCallId":21,"callee":"buildBalancedBST","expression":"buildBalancedBST(values, mid + 1, right)","value":"0"}
+{"sequence":223,"event":"return_value","callId":21,"function":"buildBalancedBST","expression":"root","value":"0x567fdd9a0880"}
+{"sequence":224,"event":"call_return","callId":21,"parentCallId":20,"function":"buildBalancedBST","reason":"return","value":"0x567fdd9a0880"}
+{"sequence":225,"event":"function_result","callerCallId":20,"callee":"buildBalancedBST","expression":"buildBalancedBST(values, left, mid - 1)","value":"0x567fdd9a0880"}
+{"sequence":226,"event":"function_call","callerCallId":20,"callee":"buildBalancedBST","expression":"buildBalancedBST(values, mid + 1, right)"}
+{"sequence":227,"event":"call_arg","callerCallId":20,"callee":"buildBalancedBST","index":0,"expression":"values","value":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]}
+{"sequence":228,"event":"call_arg","callerCallId":20,"callee":"buildBalancedBST","index":1,"expression":"mid + 1","value":10}
+{"sequence":229,"event":"call_arg","callerCallId":20,"callee":"buildBalancedBST","index":2,"expression":"right","value":10}
+{"sequence":230,"event":"call_enter","callId":24,"parentCallId":20,"depth":5,"function":"buildBalancedBST"}
+{"sequence":231,"event":"function_param","callId":24,"function":"buildBalancedBST","name":"values","value":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]}
+{"sequence":232,"event":"function_param","callId":24,"function":"buildBalancedBST","name":"left","value":10}
+{"sequence":233,"event":"function_param","callId":24,"function":"buildBalancedBST","name":"right","value":10}
+{"sequence":234,"event":"function_call","callerCallId":24,"callee":"buildBalancedBST","expression":"buildBalancedBST(values, left, mid - 1)"}
+{"sequence":235,"event":"call_arg","callerCallId":24,"callee":"buildBalancedBST","index":0,"expression":"values","value":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]}
+{"sequence":236,"event":"call_arg","callerCallId":24,"callee":"buildBalancedBST","index":1,"expression":"left","value":10}
+{"sequence":237,"event":"call_arg","callerCallId":24,"callee":"buildBalancedBST","index":2,"expression":"mid - 1","value":9}
+{"sequence":238,"event":"call_enter","callId":25,"parentCallId":24,"depth":6,"function":"buildBalancedBST"}
+{"sequence":239,"event":"function_param","callId":25,"function":"buildBalancedBST","name":"values","value":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]}
+{"sequence":240,"event":"function_param","callId":25,"function":"buildBalancedBST","name":"left","value":10}
+{"sequence":241,"event":"function_param","callId":25,"function":"buildBalancedBST","name":"right","value":9}
+{"sequence":242,"event":"return_value","callId":25,"function":"buildBalancedBST","expression":"nullptr","value":"nullptr"}
+{"sequence":243,"event":"call_return","callId":25,"parentCallId":24,"function":"buildBalancedBST","reason":"return","value":"nullptr"}
+{"sequence":244,"event":"function_result","callerCallId":24,"callee":"buildBalancedBST","expression":"buildBalancedBST(values, left, mid - 1)","value":"0"}
+{"sequence":245,"event":"function_call","callerCallId":24,"callee":"buildBalancedBST","expression":"buildBalancedBST(values, mid + 1, right)"}
+{"sequence":246,"event":"call_arg","callerCallId":24,"callee":"buildBalancedBST","index":0,"expression":"values","value":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]}
+{"sequence":247,"event":"call_arg","callerCallId":24,"callee":"buildBalancedBST","index":1,"expression":"mid + 1","value":11}
+{"sequence":248,"event":"call_arg","callerCallId":24,"callee":"buildBalancedBST","index":2,"expression":"right","value":10}
+{"sequence":249,"event":"call_enter","callId":26,"parentCallId":24,"depth":6,"function":"buildBalancedBST"}
+{"sequence":250,"event":"function_param","callId":26,"function":"buildBalancedBST","name":"values","value":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]}
+{"sequence":251,"event":"function_param","callId":26,"function":"buildBalancedBST","name":"left","value":11}
+{"sequence":252,"event":"function_param","callId":26,"function":"buildBalancedBST","name":"right","value":10}
+{"sequence":253,"event":"return_value","callId":26,"function":"buildBalancedBST","expression":"nullptr","value":"nullptr"}
+{"sequence":254,"event":"call_return","callId":26,"parentCallId":24,"function":"buildBalancedBST","reason":"return","value":"nullptr"}
+{"sequence":255,"event":"function_result","callerCallId":24,"callee":"buildBalancedBST","expression":"buildBalancedBST(values, mid + 1, right)","value":"0"}
+{"sequence":256,"event":"return_value","callId":24,"function":"buildBalancedBST","expression":"root","value":"0x567fdd9a08a0"}
+{"sequence":257,"event":"call_return","callId":24,"parentCallId":20,"function":"buildBalancedBST","reason":"return","value":"0x567fdd9a08a0"}
+{"sequence":258,"event":"function_result","callerCallId":20,"callee":"buildBalancedBST","expression":"buildBalancedBST(values, mid + 1, right)","value":"0x567fdd9a08a0"}
+{"sequence":259,"event":"return_value","callId":20,"function":"buildBalancedBST","expression":"root","value":"0x567fdd9a0840"}
+{"sequence":260,"event":"call_return","callId":20,"parentCallId":19,"function":"buildBalancedBST","reason":"return","value":"0x567fdd9a0840"}
+{"sequence":261,"event":"function_result","callerCallId":19,"callee":"buildBalancedBST","expression":"buildBalancedBST(values, left, mid - 1)","value":"0x567fdd9a0840"}
+{"sequence":262,"event":"function_call","callerCallId":19,"callee":"buildBalancedBST","expression":"buildBalancedBST(values, mid + 1, right)"}
+{"sequence":263,"event":"call_arg","callerCallId":19,"callee":"buildBalancedBST","index":0,"expression":"values","value":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]}
+{"sequence":264,"event":"call_arg","callerCallId":19,"callee":"buildBalancedBST","index":1,"expression":"mid + 1","value":12}
+{"sequence":265,"event":"call_arg","callerCallId":19,"callee":"buildBalancedBST","index":2,"expression":"right","value":14}
+{"sequence":266,"event":"call_enter","callId":27,"parentCallId":19,"depth":4,"function":"buildBalancedBST"}
+{"sequence":267,"event":"function_param","callId":27,"function":"buildBalancedBST","name":"values","value":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]}
+{"sequence":268,"event":"function_param","callId":27,"function":"buildBalancedBST","name":"left","value":12}
+{"sequence":269,"event":"function_param","callId":27,"function":"buildBalancedBST","name":"right","value":14}
+{"sequence":270,"event":"function_call","callerCallId":27,"callee":"buildBalancedBST","expression":"buildBalancedBST(values, left, mid - 1)"}
+{"sequence":271,"event":"call_arg","callerCallId":27,"callee":"buildBalancedBST","index":0,"expression":"values","value":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]}
+{"sequence":272,"event":"call_arg","callerCallId":27,"callee":"buildBalancedBST","index":1,"expression":"left","value":12}
+{"sequence":273,"event":"call_arg","callerCallId":27,"callee":"buildBalancedBST","index":2,"expression":"mid - 1","value":12}
+{"sequence":274,"event":"call_enter","callId":28,"parentCallId":27,"depth":5,"function":"buildBalancedBST"}
+{"sequence":275,"event":"function_param","callId":28,"function":"buildBalancedBST","name":"values","value":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]}
+{"sequence":276,"event":"function_param","callId":28,"function":"buildBalancedBST","name":"left","value":12}
+{"sequence":277,"event":"function_param","callId":28,"function":"buildBalancedBST","name":"right","value":12}
+{"sequence":278,"event":"function_call","callerCallId":28,"callee":"buildBalancedBST","expression":"buildBalancedBST(values, left, mid - 1)"}
+{"sequence":279,"event":"call_arg","callerCallId":28,"callee":"buildBalancedBST","index":0,"expression":"values","value":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]}
+{"sequence":280,"event":"call_arg","callerCallId":28,"callee":"buildBalancedBST","index":1,"expression":"left","value":12}
+{"sequence":281,"event":"call_arg","callerCallId":28,"callee":"buildBalancedBST","index":2,"expression":"mid - 1","value":11}
+{"sequence":282,"event":"call_enter","callId":29,"parentCallId":28,"depth":6,"function":"buildBalancedBST"}
+{"sequence":283,"event":"function_param","callId":29,"function":"buildBalancedBST","name":"values","value":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]}
+{"sequence":284,"event":"function_param","callId":29,"function":"buildBalancedBST","name":"left","value":12}
+{"sequence":285,"event":"function_param","callId":29,"function":"buildBalancedBST","name":"right","value":11}
+{"sequence":286,"event":"return_value","callId":29,"function":"buildBalancedBST","expression":"nullptr","value":"nullptr"}
+{"sequence":287,"event":"call_return","callId":29,"parentCallId":28,"function":"buildBalancedBST","reason":"return","value":"nullptr"}
+{"sequence":288,"event":"function_result","callerCallId":28,"callee":"buildBalancedBST","expression":"buildBalancedBST(values, left, mid - 1)","value":"0"}
+{"sequence":289,"event":"function_call","callerCallId":28,"callee":"buildBalancedBST","expression":"buildBalancedBST(values, mid + 1, right)"}
+{"sequence":290,"event":"call_arg","callerCallId":28,"callee":"buildBalancedBST","index":0,"expression":"values","value":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]}
+{"sequence":291,"event":"call_arg","callerCallId":28,"callee":"buildBalancedBST","index":1,"expression":"mid + 1","value":13}
+{"sequence":292,"event":"call_arg","callerCallId":28,"callee":"buildBalancedBST","index":2,"expression":"right","value":12}
+{"sequence":293,"event":"call_enter","callId":30,"parentCallId":28,"depth":6,"function":"buildBalancedBST"}
+{"sequence":294,"event":"function_param","callId":30,"function":"buildBalancedBST","name":"values","value":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]}
+{"sequence":295,"event":"function_param","callId":30,"function":"buildBalancedBST","name":"left","value":13}
+{"sequence":296,"event":"function_param","callId":30,"function":"buildBalancedBST","name":"right","value":12}
+{"sequence":297,"event":"return_value","callId":30,"function":"buildBalancedBST","expression":"nullptr","value":"nullptr"}
+{"sequence":298,"event":"call_return","callId":30,"parentCallId":28,"function":"buildBalancedBST","reason":"return","value":"nullptr"}
+{"sequence":299,"event":"function_result","callerCallId":28,"callee":"buildBalancedBST","expression":"buildBalancedBST(values, mid + 1, right)","value":"0"}
+{"sequence":300,"event":"return_value","callId":28,"function":"buildBalancedBST","expression":"root","value":"0x567fdd9a08e0"}
+{"sequence":301,"event":"call_return","callId":28,"parentCallId":27,"function":"buildBalancedBST","reason":"return","value":"0x567fdd9a08e0"}
+{"sequence":302,"event":"function_result","callerCallId":27,"callee":"buildBalancedBST","expression":"buildBalancedBST(values, left, mid - 1)","value":"0x567fdd9a08e0"}
+{"sequence":303,"event":"function_call","callerCallId":27,"callee":"buildBalancedBST","expression":"buildBalancedBST(values, mid + 1, right)"}
+{"sequence":304,"event":"call_arg","callerCallId":27,"callee":"buildBalancedBST","index":0,"expression":"values","value":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]}
+{"sequence":305,"event":"call_arg","callerCallId":27,"callee":"buildBalancedBST","index":1,"expression":"mid + 1","value":14}
+{"sequence":306,"event":"call_arg","callerCallId":27,"callee":"buildBalancedBST","index":2,"expression":"right","value":14}
+{"sequence":307,"event":"call_enter","callId":31,"parentCallId":27,"depth":5,"function":"buildBalancedBST"}
+{"sequence":308,"event":"function_param","callId":31,"function":"buildBalancedBST","name":"values","value":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]}
+{"sequence":309,"event":"function_param","callId":31,"function":"buildBalancedBST","name":"left","value":14}
+{"sequence":310,"event":"function_param","callId":31,"function":"buildBalancedBST","name":"right","value":14}
+{"sequence":311,"event":"function_call","callerCallId":31,"callee":"buildBalancedBST","expression":"buildBalancedBST(values, left, mid - 1)"}
+{"sequence":312,"event":"call_arg","callerCallId":31,"callee":"buildBalancedBST","index":0,"expression":"values","value":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]}
+{"sequence":313,"event":"call_arg","callerCallId":31,"callee":"buildBalancedBST","index":1,"expression":"left","value":14}
+{"sequence":314,"event":"call_arg","callerCallId":31,"callee":"buildBalancedBST","index":2,"expression":"mid - 1","value":13}
+{"sequence":315,"event":"call_enter","callId":32,"parentCallId":31,"depth":6,"function":"buildBalancedBST"}
+{"sequence":316,"event":"function_param","callId":32,"function":"buildBalancedBST","name":"values","value":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]}
+{"sequence":317,"event":"function_param","callId":32,"function":"buildBalancedBST","name":"left","value":14}
+{"sequence":318,"event":"function_param","callId":32,"function":"buildBalancedBST","name":"right","value":13}
+{"sequence":319,"event":"return_value","callId":32,"function":"buildBalancedBST","expression":"nullptr","value":"nullptr"}
+{"sequence":320,"event":"call_return","callId":32,"parentCallId":31,"function":"buildBalancedBST","reason":"return","value":"nullptr"}
+{"sequence":321,"event":"function_result","callerCallId":31,"callee":"buildBalancedBST","expression":"buildBalancedBST(values, left, mid - 1)","value":"0"}
+{"sequence":322,"event":"function_call","callerCallId":31,"callee":"buildBalancedBST","expression":"buildBalancedBST(values, mid + 1, right)"}
+{"sequence":323,"event":"call_arg","callerCallId":31,"callee":"buildBalancedBST","index":0,"expression":"values","value":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]}
+{"sequence":324,"event":"call_arg","callerCallId":31,"callee":"buildBalancedBST","index":1,"expression":"mid + 1","value":15}
+{"sequence":325,"event":"call_arg","callerCallId":31,"callee":"buildBalancedBST","index":2,"expression":"right","value":14}
+{"sequence":326,"event":"call_enter","callId":33,"parentCallId":31,"depth":6,"function":"buildBalancedBST"}
+{"sequence":327,"event":"function_param","callId":33,"function":"buildBalancedBST","name":"values","value":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]}
+{"sequence":328,"event":"function_param","callId":33,"function":"buildBalancedBST","name":"left","value":15}
+{"sequence":329,"event":"function_param","callId":33,"function":"buildBalancedBST","name":"right","value":14}
+{"sequence":330,"event":"return_value","callId":33,"function":"buildBalancedBST","expression":"nullptr","value":"nullptr"}
+{"sequence":331,"event":"call_return","callId":33,"parentCallId":31,"function":"buildBalancedBST","reason":"return","value":"nullptr"}
+{"sequence":332,"event":"function_result","callerCallId":31,"callee":"buildBalancedBST","expression":"buildBalancedBST(values, mid + 1, right)","value":"0"}
+{"sequence":333,"event":"return_value","callId":31,"function":"buildBalancedBST","expression":"root","value":"0x567fdd9a0900"}
+{"sequence":334,"event":"call_return","callId":31,"parentCallId":27,"function":"buildBalancedBST","reason":"return","value":"0x567fdd9a0900"}
+{"sequence":335,"event":"function_result","callerCallId":27,"callee":"buildBalancedBST","expression":"buildBalancedBST(values, mid + 1, right)","value":"0x567fdd9a0900"}
+{"sequence":336,"event":"return_value","callId":27,"function":"buildBalancedBST","expression":"root","value":"0x567fdd9a0860"}
+{"sequence":337,"event":"call_return","callId":27,"parentCallId":19,"function":"buildBalancedBST","reason":"return","value":"0x567fdd9a0860"}
+{"sequence":338,"event":"function_result","callerCallId":19,"callee":"buildBalancedBST","expression":"buildBalancedBST(values, mid + 1, right)","value":"0x567fdd9a0860"}
+{"sequence":339,"event":"return_value","callId":19,"function":"buildBalancedBST","expression":"root","value":"0x567fdd9a0720"}
+{"sequence":340,"event":"call_return","callId":19,"parentCallId":3,"function":"buildBalancedBST","reason":"return","value":"0x567fdd9a0720"}
+{"sequence":341,"event":"function_result","callerCallId":3,"callee":"buildBalancedBST","expression":"buildBalancedBST(values, mid + 1, right)","value":"0x567fdd9a0720"}
+{"sequence":342,"event":"return_value","callId":3,"function":"buildBalancedBST","expression":"root","value":"0x567fdd9a04c0"}
+{"sequence":343,"event":"call_return","callId":3,"parentCallId":2,"function":"buildBalancedBST","reason":"return","value":"0x567fdd9a04c0"}
+{"sequence":344,"event":"function_result","callerCallId":2,"callee":"buildBalancedBST","expression":"buildBalancedBST(values, 0, (int)values.size() - 1)","value":"0x567fdd9a04c0"}
+{"sequence":345,"event":"function_call","callerCallId":2,"callee":"sumTree","expression":"sumTree(root)"}
+{"sequence":346,"event":"call_arg","callerCallId":2,"callee":"sumTree","index":0,"expression":"root","value":"0x567fdd9a04c0"}
+{"sequence":347,"event":"call_enter","callId":34,"parentCallId":2,"depth":2,"function":"sumTree"}
+{"sequence":348,"event":"function_param","callId":34,"function":"sumTree","name":"root","value":"0x567fdd9a04c0"}
+{"sequence":349,"event":"function_call","callerCallId":34,"callee":"sumTree","expression":"sumTree(root->left)"}
+{"sequence":350,"event":"call_arg","callerCallId":34,"callee":"sumTree","index":0,"expression":"root->left","value":"0x567fdd9a0550"}
+{"sequence":351,"event":"call_enter","callId":35,"parentCallId":34,"depth":3,"function":"sumTree"}
+{"sequence":352,"event":"function_param","callId":35,"function":"sumTree","name":"root","value":"0x567fdd9a0550"}
+{"sequence":353,"event":"function_call","callerCallId":35,"callee":"sumTree","expression":"sumTree(root->left)"}
+{"sequence":354,"event":"call_arg","callerCallId":35,"callee":"sumTree","index":0,"expression":"root->left","value":"0x567fdd9a0740"}
+{"sequence":355,"event":"call_enter","callId":36,"parentCallId":35,"depth":4,"function":"sumTree"}
+{"sequence":356,"event":"function_param","callId":36,"function":"sumTree","name":"root","value":"0x567fdd9a0740"}
+{"sequence":357,"event":"function_call","callerCallId":36,"callee":"sumTree","expression":"sumTree(root->left)"}
+{"sequence":358,"event":"call_arg","callerCallId":36,"callee":"sumTree","index":0,"expression":"root->left","value":"0x567fdd9a07a0"}
+{"sequence":359,"event":"call_enter","callId":37,"parentCallId":36,"depth":5,"function":"sumTree"}
+{"sequence":360,"event":"function_param","callId":37,"function":"sumTree","name":"root","value":"0x567fdd9a07a0"}
+{"sequence":361,"event":"function_call","callerCallId":37,"callee":"sumTree","expression":"sumTree(root->left)"}
+{"sequence":362,"event":"call_arg","callerCallId":37,"callee":"sumTree","index":0,"expression":"root->left","value":"0"}
+{"sequence":363,"event":"call_enter","callId":38,"parentCallId":37,"depth":6,"function":"sumTree"}
+{"sequence":364,"event":"function_param","callId":38,"function":"sumTree","name":"root","value":"0"}
+{"sequence":365,"event":"return_value","callId":38,"function":"sumTree","expression":"0","value":0}
+{"sequence":366,"event":"call_return","callId":38,"parentCallId":37,"function":"sumTree","reason":"return","value":0}
+{"sequence":367,"event":"function_result","callerCallId":37,"callee":"sumTree","expression":"sumTree(root->left)","value":0}
+{"sequence":368,"event":"function_call","callerCallId":37,"callee":"sumTree","expression":"sumTree(root->right)"}
+{"sequence":369,"event":"call_arg","callerCallId":37,"callee":"sumTree","index":0,"expression":"root->right","value":"0"}
+{"sequence":370,"event":"call_enter","callId":39,"parentCallId":37,"depth":6,"function":"sumTree"}
+{"sequence":371,"event":"function_param","callId":39,"function":"sumTree","name":"root","value":"0"}
+{"sequence":372,"event":"return_value","callId":39,"function":"sumTree","expression":"0","value":0}
+{"sequence":373,"event":"call_return","callId":39,"parentCallId":37,"function":"sumTree","reason":"return","value":0}
+{"sequence":374,"event":"function_result","callerCallId":37,"callee":"sumTree","expression":"sumTree(root->right)","value":0}
+{"sequence":375,"event":"return_value","callId":37,"function":"sumTree","expression":"root->value + sumTree(root->left) + sumTree(root->right)","value":1}
+{"sequence":376,"event":"call_return","callId":37,"parentCallId":36,"function":"sumTree","reason":"return","value":1}
+{"sequence":377,"event":"function_result","callerCallId":36,"callee":"sumTree","expression":"sumTree(root->left)","value":1}
+{"sequence":378,"event":"function_call","callerCallId":36,"callee":"sumTree","expression":"sumTree(root->right)"}
+{"sequence":379,"event":"call_arg","callerCallId":36,"callee":"sumTree","index":0,"expression":"root->right","value":"0x567fdd9a07c0"}
+{"sequence":380,"event":"call_enter","callId":40,"parentCallId":36,"depth":5,"function":"sumTree"}
+{"sequence":381,"event":"function_param","callId":40,"function":"sumTree","name":"root","value":"0x567fdd9a07c0"}
+{"sequence":382,"event":"function_call","callerCallId":40,"callee":"sumTree","expression":"sumTree(root->left)"}
+{"sequence":383,"event":"call_arg","callerCallId":40,"callee":"sumTree","index":0,"expression":"root->left","value":"0"}
+{"sequence":384,"event":"call_enter","callId":41,"parentCallId":40,"depth":6,"function":"sumTree"}
+{"sequence":385,"event":"function_param","callId":41,"function":"sumTree","name":"root","value":"0"}
+{"sequence":386,"event":"return_value","callId":41,"function":"sumTree","expression":"0","value":0}
+{"sequence":387,"event":"call_return","callId":41,"parentCallId":40,"function":"sumTree","reason":"return","value":0}
+{"sequence":388,"event":"function_result","callerCallId":40,"callee":"sumTree","expression":"sumTree(root->left)","value":0}
+{"sequence":389,"event":"function_call","callerCallId":40,"callee":"sumTree","expression":"sumTree(root->right)"}
+{"sequence":390,"event":"call_arg","callerCallId":40,"callee":"sumTree","index":0,"expression":"root->right","value":"0"}
+{"sequence":391,"event":"call_enter","callId":42,"parentCallId":40,"depth":6,"function":"sumTree"}
+{"sequence":392,"event":"function_param","callId":42,"function":"sumTree","name":"root","value":"0"}
+{"sequence":393,"event":"return_value","callId":42,"function":"sumTree","expression":"0","value":0}
+{"sequence":394,"event":"call_return","callId":42,"parentCallId":40,"function":"sumTree","reason":"return","value":0}
+{"sequence":395,"event":"function_result","callerCallId":40,"callee":"sumTree","expression":"sumTree(root->right)","value":0}
+{"sequence":396,"event":"return_value","callId":40,"function":"sumTree","expression":"root->value + sumTree(root->left) + sumTree(root->right)","value":3}
+{"sequence":397,"event":"call_return","callId":40,"parentCallId":36,"function":"sumTree","reason":"return","value":3}
+{"sequence":398,"event":"function_result","callerCallId":36,"callee":"sumTree","expression":"sumTree(root->right)","value":3}
+{"sequence":399,"event":"return_value","callId":36,"function":"sumTree","expression":"root->value + sumTree(root->left) + sumTree(root->right)","value":6}
+{"sequence":400,"event":"call_return","callId":36,"parentCallId":35,"function":"sumTree","reason":"return","value":6}
+{"sequence":401,"event":"function_result","callerCallId":35,"callee":"sumTree","expression":"sumTree(root->left)","value":6}
+{"sequence":402,"event":"function_call","callerCallId":35,"callee":"sumTree","expression":"sumTree(root->right)"}
+{"sequence":403,"event":"call_arg","callerCallId":35,"callee":"sumTree","index":0,"expression":"root->right","value":"0x567fdd9a0760"}
+{"sequence":404,"event":"call_enter","callId":43,"parentCallId":35,"depth":4,"function":"sumTree"}
+{"sequence":405,"event":"function_param","callId":43,"function":"sumTree","name":"root","value":"0x567fdd9a0760"}
+{"sequence":406,"event":"function_call","callerCallId":43,"callee":"sumTree","expression":"sumTree(root->left)"}
+{"sequence":407,"event":"call_arg","callerCallId":43,"callee":"sumTree","index":0,"expression":"root->left","value":"0x567fdd9a0800"}
+{"sequence":408,"event":"call_enter","callId":44,"parentCallId":43,"depth":5,"function":"sumTree"}
+{"sequence":409,"event":"function_param","callId":44,"function":"sumTree","name":"root","value":"0x567fdd9a0800"}
+{"sequence":410,"event":"function_call","callerCallId":44,"callee":"sumTree","expression":"sumTree(root->left)"}
+{"sequence":411,"event":"call_arg","callerCallId":44,"callee":"sumTree","index":0,"expression":"root->left","value":"0"}
+{"sequence":412,"event":"call_enter","callId":45,"parentCallId":44,"depth":6,"function":"sumTree"}
+{"sequence":413,"event":"function_param","callId":45,"function":"sumTree","name":"root","value":"0"}
+{"sequence":414,"event":"return_value","callId":45,"function":"sumTree","expression":"0","value":0}
+{"sequence":415,"event":"call_return","callId":45,"parentCallId":44,"function":"sumTree","reason":"return","value":0}
+{"sequence":416,"event":"function_result","callerCallId":44,"callee":"sumTree","expression":"sumTree(root->left)","value":0}
+{"sequence":417,"event":"function_call","callerCallId":44,"callee":"sumTree","expression":"sumTree(root->right)"}
+{"sequence":418,"event":"call_arg","callerCallId":44,"callee":"sumTree","index":0,"expression":"root->right","value":"0"}
+{"sequence":419,"event":"call_enter","callId":46,"parentCallId":44,"depth":6,"function":"sumTree"}
+{"sequence":420,"event":"function_param","callId":46,"function":"sumTree","name":"root","value":"0"}
+{"sequence":421,"event":"return_value","callId":46,"function":"sumTree","expression":"0","value":0}
+{"sequence":422,"event":"call_return","callId":46,"parentCallId":44,"function":"sumTree","reason":"return","value":0}
+{"sequence":423,"event":"function_result","callerCallId":44,"callee":"sumTree","expression":"sumTree(root->right)","value":0}
+{"sequence":424,"event":"return_value","callId":44,"function":"sumTree","expression":"root->value + sumTree(root->left) + sumTree(root->right)","value":5}
+{"sequence":425,"event":"call_return","callId":44,"parentCallId":43,"function":"sumTree","reason":"return","value":5}
+{"sequence":426,"event":"function_result","callerCallId":43,"callee":"sumTree","expression":"sumTree(root->left)","value":5}
+{"sequence":427,"event":"function_call","callerCallId":43,"callee":"sumTree","expression":"sumTree(root->right)"}
+{"sequence":428,"event":"call_arg","callerCallId":43,"callee":"sumTree","index":0,"expression":"root->right","value":"0x567fdd9a0820"}
+{"sequence":429,"event":"call_enter","callId":47,"parentCallId":43,"depth":5,"function":"sumTree"}
+{"sequence":430,"event":"function_param","callId":47,"function":"sumTree","name":"root","value":"0x567fdd9a0820"}
+{"sequence":431,"event":"function_call","callerCallId":47,"callee":"sumTree","expression":"sumTree(root->left)"}
+{"sequence":432,"event":"call_arg","callerCallId":47,"callee":"sumTree","index":0,"expression":"root->left","value":"0"}
+{"sequence":433,"event":"call_enter","callId":48,"parentCallId":47,"depth":6,"function":"sumTree"}
+{"sequence":434,"event":"function_param","callId":48,"function":"sumTree","name":"root","value":"0"}
+{"sequence":435,"event":"return_value","callId":48,"function":"sumTree","expression":"0","value":0}
+{"sequence":436,"event":"call_return","callId":48,"parentCallId":47,"function":"sumTree","reason":"return","value":0}
+{"sequence":437,"event":"function_result","callerCallId":47,"callee":"sumTree","expression":"sumTree(root->left)","value":0}
+{"sequence":438,"event":"function_call","callerCallId":47,"callee":"sumTree","expression":"sumTree(root->right)"}
+{"sequence":439,"event":"call_arg","callerCallId":47,"callee":"sumTree","index":0,"expression":"root->right","value":"0"}
+{"sequence":440,"event":"call_enter","callId":49,"parentCallId":47,"depth":6,"function":"sumTree"}
+{"sequence":441,"event":"function_param","callId":49,"function":"sumTree","name":"root","value":"0"}
+{"sequence":442,"event":"return_value","callId":49,"function":"sumTree","expression":"0","value":0}
+{"sequence":443,"event":"call_return","callId":49,"parentCallId":47,"function":"sumTree","reason":"return","value":0}
+{"sequence":444,"event":"function_result","callerCallId":47,"callee":"sumTree","expression":"sumTree(root->right)","value":0}
+{"sequence":445,"event":"return_value","callId":47,"function":"sumTree","expression":"root->value + sumTree(root->left) + sumTree(root->right)","value":7}
+{"sequence":446,"event":"call_return","callId":47,"parentCallId":43,"function":"sumTree","reason":"return","value":7}
+{"sequence":447,"event":"function_result","callerCallId":43,"callee":"sumTree","expression":"sumTree(root->right)","value":7}
+{"sequence":448,"event":"return_value","callId":43,"function":"sumTree","expression":"root->value + sumTree(root->left) + sumTree(root->right)","value":18}
+{"sequence":449,"event":"call_return","callId":43,"parentCallId":35,"function":"sumTree","reason":"return","value":18}
+{"sequence":450,"event":"function_result","callerCallId":35,"callee":"sumTree","expression":"sumTree(root->right)","value":18}
+{"sequence":451,"event":"return_value","callId":35,"function":"sumTree","expression":"root->value + sumTree(root->left) + sumTree(root->right)","value":28}
+{"sequence":452,"event":"call_return","callId":35,"parentCallId":34,"function":"sumTree","reason":"return","value":28}
+{"sequence":453,"event":"function_result","callerCallId":34,"callee":"sumTree","expression":"sumTree(root->left)","value":28}
+{"sequence":454,"event":"function_call","callerCallId":34,"callee":"sumTree","expression":"sumTree(root->right)"}
+{"sequence":455,"event":"call_arg","callerCallId":34,"callee":"sumTree","index":0,"expression":"root->right","value":"0x567fdd9a0720"}
+{"sequence":456,"event":"call_enter","callId":50,"parentCallId":34,"depth":3,"function":"sumTree"}
+{"sequence":457,"event":"function_param","callId":50,"function":"sumTree","name":"root","value":"0x567fdd9a0720"}
+{"sequence":458,"event":"function_call","callerCallId":50,"callee":"sumTree","expression":"sumTree(root->left)"}
+{"sequence":459,"event":"call_arg","callerCallId":50,"callee":"sumTree","index":0,"expression":"root->left","value":"0x567fdd9a0840"}
+{"sequence":460,"event":"call_enter","callId":51,"parentCallId":50,"depth":4,"function":"sumTree"}
+{"sequence":461,"event":"function_param","callId":51,"function":"sumTree","name":"root","value":"0x567fdd9a0840"}
+{"sequence":462,"event":"function_call","callerCallId":51,"callee":"sumTree","expression":"sumTree(root->left)"}
+{"sequence":463,"event":"call_arg","callerCallId":51,"callee":"sumTree","index":0,"expression":"root->left","value":"0x567fdd9a0880"}
+{"sequence":464,"event":"call_enter","callId":52,"parentCallId":51,"depth":5,"function":"sumTree"}
+{"sequence":465,"event":"function_param","callId":52,"function":"sumTree","name":"root","value":"0x567fdd9a0880"}
+{"sequence":466,"event":"function_call","callerCallId":52,"callee":"sumTree","expression":"sumTree(root->left)"}
+{"sequence":467,"event":"call_arg","callerCallId":52,"callee":"sumTree","index":0,"expression":"root->left","value":"0"}
+{"sequence":468,"event":"call_enter","callId":53,"parentCallId":52,"depth":6,"function":"sumTree"}
+{"sequence":469,"event":"function_param","callId":53,"function":"sumTree","name":"root","value":"0"}
+{"sequence":470,"event":"return_value","callId":53,"function":"sumTree","expression":"0","value":0}
+{"sequence":471,"event":"call_return","callId":53,"parentCallId":52,"function":"sumTree","reason":"return","value":0}
+{"sequence":472,"event":"function_result","callerCallId":52,"callee":"sumTree","expression":"sumTree(root->left)","value":0}
+{"sequence":473,"event":"function_call","callerCallId":52,"callee":"sumTree","expression":"sumTree(root->right)"}
+{"sequence":474,"event":"call_arg","callerCallId":52,"callee":"sumTree","index":0,"expression":"root->right","value":"0"}
+{"sequence":475,"event":"call_enter","callId":54,"parentCallId":52,"depth":6,"function":"sumTree"}
+{"sequence":476,"event":"function_param","callId":54,"function":"sumTree","name":"root","value":"0"}
+{"sequence":477,"event":"return_value","callId":54,"function":"sumTree","expression":"0","value":0}
+{"sequence":478,"event":"call_return","callId":54,"parentCallId":52,"function":"sumTree","reason":"return","value":0}
+{"sequence":479,"event":"function_result","callerCallId":52,"callee":"sumTree","expression":"sumTree(root->right)","value":0}
+{"sequence":480,"event":"return_value","callId":52,"function":"sumTree","expression":"root->value + sumTree(root->left) + sumTree(root->right)","value":9}
+{"sequence":481,"event":"call_return","callId":52,"parentCallId":51,"function":"sumTree","reason":"return","value":9}
+{"sequence":482,"event":"function_result","callerCallId":51,"callee":"sumTree","expression":"sumTree(root->left)","value":9}
+{"sequence":483,"event":"function_call","callerCallId":51,"callee":"sumTree","expression":"sumTree(root->right)"}
+{"sequence":484,"event":"call_arg","callerCallId":51,"callee":"sumTree","index":0,"expression":"root->right","value":"0x567fdd9a08a0"}
+{"sequence":485,"event":"call_enter","callId":55,"parentCallId":51,"depth":5,"function":"sumTree"}
+{"sequence":486,"event":"function_param","callId":55,"function":"sumTree","name":"root","value":"0x567fdd9a08a0"}
+{"sequence":487,"event":"function_call","callerCallId":55,"callee":"sumTree","expression":"sumTree(root->left)"}
+{"sequence":488,"event":"call_arg","callerCallId":55,"callee":"sumTree","index":0,"expression":"root->left","value":"0"}
+{"sequence":489,"event":"call_enter","callId":56,"parentCallId":55,"depth":6,"function":"sumTree"}
+{"sequence":490,"event":"function_param","callId":56,"function":"sumTree","name":"root","value":"0"}
+{"sequence":491,"event":"return_value","callId":56,"function":"sumTree","expression":"0","value":0}
+{"sequence":492,"event":"call_return","callId":56,"parentCallId":55,"function":"sumTree","reason":"return","value":0}
+{"sequence":493,"event":"function_result","callerCallId":55,"callee":"sumTree","expression":"sumTree(root->left)","value":0}
+{"sequence":494,"event":"function_call","callerCallId":55,"callee":"sumTree","expression":"sumTree(root->right)"}
+{"sequence":495,"event":"call_arg","callerCallId":55,"callee":"sumTree","index":0,"expression":"root->right","value":"0"}
+{"sequence":496,"event":"call_enter","callId":57,"parentCallId":55,"depth":6,"function":"sumTree"}
+{"sequence":497,"event":"function_param","callId":57,"function":"sumTree","name":"root","value":"0"}
+{"sequence":498,"event":"return_value","callId":57,"function":"sumTree","expression":"0","value":0}
+{"sequence":499,"event":"call_return","callId":57,"parentCallId":55,"function":"sumTree","reason":"return","value":0}
+{"sequence":500,"event":"function_result","callerCallId":55,"callee":"sumTree","expression":"sumTree(root->right)","value":0}
+{"sequence":501,"event":"return_value","callId":55,"function":"sumTree","expression":"root->value + sumTree(root->left) + sumTree(root->right)","value":11}
+{"sequence":502,"event":"call_return","callId":55,"parentCallId":51,"function":"sumTree","reason":"return","value":11}
+{"sequence":503,"event":"function_result","callerCallId":51,"callee":"sumTree","expression":"sumTree(root->right)","value":11}
+{"sequence":504,"event":"return_value","callId":51,"function":"sumTree","expression":"root->value + sumTree(root->left) + sumTree(root->right)","value":30}
+{"sequence":505,"event":"call_return","callId":51,"parentCallId":50,"function":"sumTree","reason":"return","value":30}
+{"sequence":506,"event":"function_result","callerCallId":50,"callee":"sumTree","expression":"sumTree(root->left)","value":30}
+{"sequence":507,"event":"function_call","callerCallId":50,"callee":"sumTree","expression":"sumTree(root->right)"}
+{"sequence":508,"event":"call_arg","callerCallId":50,"callee":"sumTree","index":0,"expression":"root->right","value":"0x567fdd9a0860"}
+{"sequence":509,"event":"call_enter","callId":58,"parentCallId":50,"depth":4,"function":"sumTree"}
+{"sequence":510,"event":"function_param","callId":58,"function":"sumTree","name":"root","value":"0x567fdd9a0860"}
+{"sequence":511,"event":"function_call","callerCallId":58,"callee":"sumTree","expression":"sumTree(root->left)"}
+{"sequence":512,"event":"call_arg","callerCallId":58,"callee":"sumTree","index":0,"expression":"root->left","value":"0x567fdd9a08e0"}
+{"sequence":513,"event":"call_enter","callId":59,"parentCallId":58,"depth":5,"function":"sumTree"}
+{"sequence":514,"event":"function_param","callId":59,"function":"sumTree","name":"root","value":"0x567fdd9a08e0"}
+{"sequence":515,"event":"function_call","callerCallId":59,"callee":"sumTree","expression":"sumTree(root->left)"}
+{"sequence":516,"event":"call_arg","callerCallId":59,"callee":"sumTree","index":0,"expression":"root->left","value":"0"}
+{"sequence":517,"event":"call_enter","callId":60,"parentCallId":59,"depth":6,"function":"sumTree"}
+{"sequence":518,"event":"function_param","callId":60,"function":"sumTree","name":"root","value":"0"}
+{"sequence":519,"event":"return_value","callId":60,"function":"sumTree","expression":"0","value":0}
+{"sequence":520,"event":"call_return","callId":60,"parentCallId":59,"function":"sumTree","reason":"return","value":0}
+{"sequence":521,"event":"function_result","callerCallId":59,"callee":"sumTree","expression":"sumTree(root->left)","value":0}
+{"sequence":522,"event":"function_call","callerCallId":59,"callee":"sumTree","expression":"sumTree(root->right)"}
+{"sequence":523,"event":"call_arg","callerCallId":59,"callee":"sumTree","index":0,"expression":"root->right","value":"0"}
+{"sequence":524,"event":"call_enter","callId":61,"parentCallId":59,"depth":6,"function":"sumTree"}
+{"sequence":525,"event":"function_param","callId":61,"function":"sumTree","name":"root","value":"0"}
+{"sequence":526,"event":"return_value","callId":61,"function":"sumTree","expression":"0","value":0}
+{"sequence":527,"event":"call_return","callId":61,"parentCallId":59,"function":"sumTree","reason":"return","value":0}
+{"sequence":528,"event":"function_result","callerCallId":59,"callee":"sumTree","expression":"sumTree(root->right)","value":0}
+{"sequence":529,"event":"return_value","callId":59,"function":"sumTree","expression":"root->value + sumTree(root->left) + sumTree(root->right)","value":13}
+{"sequence":530,"event":"call_return","callId":59,"parentCallId":58,"function":"sumTree","reason":"return","value":13}
+{"sequence":531,"event":"function_result","callerCallId":58,"callee":"sumTree","expression":"sumTree(root->left)","value":13}
+{"sequence":532,"event":"function_call","callerCallId":58,"callee":"sumTree","expression":"sumTree(root->right)"}
+{"sequence":533,"event":"call_arg","callerCallId":58,"callee":"sumTree","index":0,"expression":"root->right","value":"0x567fdd9a0900"}
+{"sequence":534,"event":"call_enter","callId":62,"parentCallId":58,"depth":5,"function":"sumTree"}
+{"sequence":535,"event":"function_param","callId":62,"function":"sumTree","name":"root","value":"0x567fdd9a0900"}
+{"sequence":536,"event":"function_call","callerCallId":62,"callee":"sumTree","expression":"sumTree(root->left)"}
+{"sequence":537,"event":"call_arg","callerCallId":62,"callee":"sumTree","index":0,"expression":"root->left","value":"0"}
+{"sequence":538,"event":"call_enter","callId":63,"parentCallId":62,"depth":6,"function":"sumTree"}
+{"sequence":539,"event":"function_param","callId":63,"function":"sumTree","name":"root","value":"0"}
+{"sequence":540,"event":"return_value","callId":63,"function":"sumTree","expression":"0","value":0}
+{"sequence":541,"event":"call_return","callId":63,"parentCallId":62,"function":"sumTree","reason":"return","value":0}
+{"sequence":542,"event":"function_result","callerCallId":62,"callee":"sumTree","expression":"sumTree(root->left)","value":0}
+{"sequence":543,"event":"function_call","callerCallId":62,"callee":"sumTree","expression":"sumTree(root->right)"}
+{"sequence":544,"event":"call_arg","callerCallId":62,"callee":"sumTree","index":0,"expression":"root->right","value":"0"}
+{"sequence":545,"event":"call_enter","callId":64,"parentCallId":62,"depth":6,"function":"sumTree"}
+{"sequence":546,"event":"function_param","callId":64,"function":"sumTree","name":"root","value":"0"}
+{"sequence":547,"event":"return_value","callId":64,"function":"sumTree","expression":"0","value":0}
+{"sequence":548,"event":"call_return","callId":64,"parentCallId":62,"function":"sumTree","reason":"return","value":0}
+{"sequence":549,"event":"function_result","callerCallId":62,"callee":"sumTree","expression":"sumTree(root->right)","value":0}
+{"sequence":550,"event":"return_value","callId":62,"function":"sumTree","expression":"root->value + sumTree(root->left) + sumTree(root->right)","value":15}
+{"sequence":551,"event":"call_return","callId":62,"parentCallId":58,"function":"sumTree","reason":"return","value":15}
+{"sequence":552,"event":"function_result","callerCallId":58,"callee":"sumTree","expression":"sumTree(root->right)","value":15}
+{"sequence":553,"event":"return_value","callId":58,"function":"sumTree","expression":"root->value + sumTree(root->left) + sumTree(root->right)","value":42}
+{"sequence":554,"event":"call_return","callId":58,"parentCallId":50,"function":"sumTree","reason":"return","value":42}
+{"sequence":555,"event":"function_result","callerCallId":50,"callee":"sumTree","expression":"sumTree(root->right)","value":42}
+{"sequence":556,"event":"return_value","callId":50,"function":"sumTree","expression":"root->value + sumTree(root->left) + sumTree(root->right)","value":84}
+{"sequence":557,"event":"call_return","callId":50,"parentCallId":34,"function":"sumTree","reason":"return","value":84}
+{"sequence":558,"event":"function_result","callerCallId":34,"callee":"sumTree","expression":"sumTree(root->right)","value":84}
+{"sequence":559,"event":"return_value","callId":34,"function":"sumTree","expression":"root->value + sumTree(root->left) + sumTree(root->right)","value":120}
+{"sequence":560,"event":"call_return","callId":34,"parentCallId":2,"function":"sumTree","reason":"return","value":120}
+{"sequence":561,"event":"function_result","callerCallId":2,"callee":"sumTree","expression":"sumTree(root)","value":120}
+{"sequence":562,"event":"return_value","callId":2,"function":"runBSTExample","expression":"sumTree(root)","value":120}
+{"sequence":563,"event":"call_return","callId":2,"parentCallId":1,"function":"runBSTExample","reason":"return","value":120}
+{"sequence":564,"event":"function_result","callerCallId":1,"callee":"runBSTExample","expression":"runBSTExample()","value":120}
+{"sequence":565,"event":"return_value","callId":1,"function":"main","expression":"runBSTExample()","value":120}
+{"sequence":566,"event":"call_return","callId":1,"parentCallId":0,"function":"main","reason":"return","value":120}

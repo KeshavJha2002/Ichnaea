@@ -1,0 +1,337 @@
+{"sequence":1,"event":"call_enter","callId":1,"parentCallId":0,"depth":0,"function":"main"}
+{"sequence":2,"event":"function_call","callerCallId":1,"callee":"multiplyNumbers","expression":"multiplyNumbers()"}
+{"sequence":3,"event":"call_enter","callId":2,"parentCallId":1,"depth":1,"function":"multiplyNumbers"}
+{"sequence":4,"event":"function_call","callerCallId":2,"callee":"karatsuba","expression":"karatsuba(1234, 5678)"}
+{"sequence":5,"event":"call_arg","callerCallId":2,"callee":"karatsuba","index":0,"expression":"1234","value":1234}
+{"sequence":6,"event":"call_arg","callerCallId":2,"callee":"karatsuba","index":1,"expression":"5678","value":5678}
+{"sequence":7,"event":"call_enter","callId":3,"parentCallId":2,"depth":2,"function":"karatsuba"}
+{"sequence":8,"event":"function_param","callId":3,"function":"karatsuba","name":"first","value":1234}
+{"sequence":9,"event":"function_param","callId":3,"function":"karatsuba","name":"second","value":5678}
+{"sequence":10,"event":"function_call","callerCallId":3,"callee":"maximum","expression":"maximum(\n        countDigits(first),\n        countDigits(second)\n    )"}
+{"sequence":11,"event":"function_call","callerCallId":3,"callee":"countDigits","expression":"countDigits(first)"}
+{"sequence":12,"event":"call_arg","callerCallId":3,"callee":"countDigits","index":0,"expression":"first","value":1234}
+{"sequence":13,"event":"call_enter","callId":4,"parentCallId":3,"depth":3,"function":"countDigits"}
+{"sequence":14,"event":"function_param","callId":4,"function":"countDigits","name":"number","value":1234}
+{"sequence":15,"event":"return_value","callId":4,"function":"countDigits","expression":"digits","value":4}
+{"sequence":16,"event":"call_return","callId":4,"parentCallId":3,"function":"countDigits","reason":"return","value":4}
+{"sequence":17,"event":"function_result","callerCallId":3,"callee":"countDigits","expression":"countDigits(first)","value":4}
+{"sequence":18,"event":"call_arg","callerCallId":3,"callee":"maximum","index":0,"expression":"countDigits(first)","value":4}
+{"sequence":19,"event":"function_call","callerCallId":3,"callee":"countDigits","expression":"countDigits(second)"}
+{"sequence":20,"event":"call_arg","callerCallId":3,"callee":"countDigits","index":0,"expression":"second","value":5678}
+{"sequence":21,"event":"call_enter","callId":5,"parentCallId":3,"depth":3,"function":"countDigits"}
+{"sequence":22,"event":"function_param","callId":5,"function":"countDigits","name":"number","value":5678}
+{"sequence":23,"event":"return_value","callId":5,"function":"countDigits","expression":"digits","value":4}
+{"sequence":24,"event":"call_return","callId":5,"parentCallId":3,"function":"countDigits","reason":"return","value":4}
+{"sequence":25,"event":"function_result","callerCallId":3,"callee":"countDigits","expression":"countDigits(second)","value":4}
+{"sequence":26,"event":"call_arg","callerCallId":3,"callee":"maximum","index":1,"expression":"countDigits(second)","value":4}
+{"sequence":27,"event":"call_enter","callId":6,"parentCallId":3,"depth":3,"function":"maximum"}
+{"sequence":28,"event":"function_param","callId":6,"function":"maximum","name":"first","value":4}
+{"sequence":29,"event":"function_param","callId":6,"function":"maximum","name":"second","value":4}
+{"sequence":30,"event":"return_value","callId":6,"function":"maximum","expression":"second","value":4}
+{"sequence":31,"event":"call_return","callId":6,"parentCallId":3,"function":"maximum","reason":"return","value":4}
+{"sequence":32,"event":"function_result","callerCallId":3,"callee":"maximum","expression":"maximum(\n        countDigits(first),\n        countDigits(second)\n    )","value":4}
+{"sequence":33,"event":"function_call","callerCallId":3,"callee":"powerOfTen","expression":"powerOfTen(half)"}
+{"sequence":34,"event":"call_arg","callerCallId":3,"callee":"powerOfTen","index":0,"expression":"half","value":2}
+{"sequence":35,"event":"call_enter","callId":7,"parentCallId":3,"depth":3,"function":"powerOfTen"}
+{"sequence":36,"event":"function_param","callId":7,"function":"powerOfTen","name":"exponent","value":2}
+{"sequence":37,"event":"return_value","callId":7,"function":"powerOfTen","expression":"result","value":100}
+{"sequence":38,"event":"call_return","callId":7,"parentCallId":3,"function":"powerOfTen","reason":"return","value":100}
+{"sequence":39,"event":"function_result","callerCallId":3,"callee":"powerOfTen","expression":"powerOfTen(half)","value":100}
+{"sequence":40,"event":"function_call","callerCallId":3,"callee":"karatsuba","expression":"karatsuba(firstLow, secondLow)"}
+{"sequence":41,"event":"call_arg","callerCallId":3,"callee":"karatsuba","index":0,"expression":"firstLow","value":34}
+{"sequence":42,"event":"call_arg","callerCallId":3,"callee":"karatsuba","index":1,"expression":"secondLow","value":78}
+{"sequence":43,"event":"call_enter","callId":8,"parentCallId":3,"depth":3,"function":"karatsuba"}
+{"sequence":44,"event":"function_param","callId":8,"function":"karatsuba","name":"first","value":34}
+{"sequence":45,"event":"function_param","callId":8,"function":"karatsuba","name":"second","value":78}
+{"sequence":46,"event":"function_call","callerCallId":8,"callee":"maximum","expression":"maximum(\n        countDigits(first),\n        countDigits(second)\n    )"}
+{"sequence":47,"event":"function_call","callerCallId":8,"callee":"countDigits","expression":"countDigits(first)"}
+{"sequence":48,"event":"call_arg","callerCallId":8,"callee":"countDigits","index":0,"expression":"first","value":34}
+{"sequence":49,"event":"call_enter","callId":9,"parentCallId":8,"depth":4,"function":"countDigits"}
+{"sequence":50,"event":"function_param","callId":9,"function":"countDigits","name":"number","value":34}
+{"sequence":51,"event":"return_value","callId":9,"function":"countDigits","expression":"digits","value":2}
+{"sequence":52,"event":"call_return","callId":9,"parentCallId":8,"function":"countDigits","reason":"return","value":2}
+{"sequence":53,"event":"function_result","callerCallId":8,"callee":"countDigits","expression":"countDigits(first)","value":2}
+{"sequence":54,"event":"call_arg","callerCallId":8,"callee":"maximum","index":0,"expression":"countDigits(first)","value":2}
+{"sequence":55,"event":"function_call","callerCallId":8,"callee":"countDigits","expression":"countDigits(second)"}
+{"sequence":56,"event":"call_arg","callerCallId":8,"callee":"countDigits","index":0,"expression":"second","value":78}
+{"sequence":57,"event":"call_enter","callId":10,"parentCallId":8,"depth":4,"function":"countDigits"}
+{"sequence":58,"event":"function_param","callId":10,"function":"countDigits","name":"number","value":78}
+{"sequence":59,"event":"return_value","callId":10,"function":"countDigits","expression":"digits","value":2}
+{"sequence":60,"event":"call_return","callId":10,"parentCallId":8,"function":"countDigits","reason":"return","value":2}
+{"sequence":61,"event":"function_result","callerCallId":8,"callee":"countDigits","expression":"countDigits(second)","value":2}
+{"sequence":62,"event":"call_arg","callerCallId":8,"callee":"maximum","index":1,"expression":"countDigits(second)","value":2}
+{"sequence":63,"event":"call_enter","callId":11,"parentCallId":8,"depth":4,"function":"maximum"}
+{"sequence":64,"event":"function_param","callId":11,"function":"maximum","name":"first","value":2}
+{"sequence":65,"event":"function_param","callId":11,"function":"maximum","name":"second","value":2}
+{"sequence":66,"event":"return_value","callId":11,"function":"maximum","expression":"second","value":2}
+{"sequence":67,"event":"call_return","callId":11,"parentCallId":8,"function":"maximum","reason":"return","value":2}
+{"sequence":68,"event":"function_result","callerCallId":8,"callee":"maximum","expression":"maximum(\n        countDigits(first),\n        countDigits(second)\n    )","value":2}
+{"sequence":69,"event":"function_call","callerCallId":8,"callee":"powerOfTen","expression":"powerOfTen(half)"}
+{"sequence":70,"event":"call_arg","callerCallId":8,"callee":"powerOfTen","index":0,"expression":"half","value":1}
+{"sequence":71,"event":"call_enter","callId":12,"parentCallId":8,"depth":4,"function":"powerOfTen"}
+{"sequence":72,"event":"function_param","callId":12,"function":"powerOfTen","name":"exponent","value":1}
+{"sequence":73,"event":"return_value","callId":12,"function":"powerOfTen","expression":"result","value":10}
+{"sequence":74,"event":"call_return","callId":12,"parentCallId":8,"function":"powerOfTen","reason":"return","value":10}
+{"sequence":75,"event":"function_result","callerCallId":8,"callee":"powerOfTen","expression":"powerOfTen(half)","value":10}
+{"sequence":76,"event":"function_call","callerCallId":8,"callee":"karatsuba","expression":"karatsuba(firstLow, secondLow)"}
+{"sequence":77,"event":"call_arg","callerCallId":8,"callee":"karatsuba","index":0,"expression":"firstLow","value":4}
+{"sequence":78,"event":"call_arg","callerCallId":8,"callee":"karatsuba","index":1,"expression":"secondLow","value":8}
+{"sequence":79,"event":"call_enter","callId":13,"parentCallId":8,"depth":4,"function":"karatsuba"}
+{"sequence":80,"event":"function_param","callId":13,"function":"karatsuba","name":"first","value":4}
+{"sequence":81,"event":"function_param","callId":13,"function":"karatsuba","name":"second","value":8}
+{"sequence":82,"event":"return_value","callId":13,"function":"karatsuba","expression":"first * second","value":32}
+{"sequence":83,"event":"call_return","callId":13,"parentCallId":8,"function":"karatsuba","reason":"return","value":32}
+{"sequence":84,"event":"function_result","callerCallId":8,"callee":"karatsuba","expression":"karatsuba(firstLow, secondLow)","value":32}
+{"sequence":85,"event":"function_call","callerCallId":8,"callee":"karatsuba","expression":"karatsuba(firstHigh, secondHigh)"}
+{"sequence":86,"event":"call_arg","callerCallId":8,"callee":"karatsuba","index":0,"expression":"firstHigh","value":3}
+{"sequence":87,"event":"call_arg","callerCallId":8,"callee":"karatsuba","index":1,"expression":"secondHigh","value":7}
+{"sequence":88,"event":"call_enter","callId":14,"parentCallId":8,"depth":4,"function":"karatsuba"}
+{"sequence":89,"event":"function_param","callId":14,"function":"karatsuba","name":"first","value":3}
+{"sequence":90,"event":"function_param","callId":14,"function":"karatsuba","name":"second","value":7}
+{"sequence":91,"event":"return_value","callId":14,"function":"karatsuba","expression":"first * second","value":21}
+{"sequence":92,"event":"call_return","callId":14,"parentCallId":8,"function":"karatsuba","reason":"return","value":21}
+{"sequence":93,"event":"function_result","callerCallId":8,"callee":"karatsuba","expression":"karatsuba(firstHigh, secondHigh)","value":21}
+{"sequence":94,"event":"function_call","callerCallId":8,"callee":"karatsuba","expression":"karatsuba(\n        firstHigh + firstLow,\n        secondHigh + secondLow\n    )"}
+{"sequence":95,"event":"call_arg","callerCallId":8,"callee":"karatsuba","index":0,"expression":"firstHigh + firstLow","value":7}
+{"sequence":96,"event":"call_arg","callerCallId":8,"callee":"karatsuba","index":1,"expression":"secondHigh + secondLow","value":15}
+{"sequence":97,"event":"call_enter","callId":15,"parentCallId":8,"depth":4,"function":"karatsuba"}
+{"sequence":98,"event":"function_param","callId":15,"function":"karatsuba","name":"first","value":7}
+{"sequence":99,"event":"function_param","callId":15,"function":"karatsuba","name":"second","value":15}
+{"sequence":100,"event":"return_value","callId":15,"function":"karatsuba","expression":"first * second","value":105}
+{"sequence":101,"event":"call_return","callId":15,"parentCallId":8,"function":"karatsuba","reason":"return","value":105}
+{"sequence":102,"event":"function_result","callerCallId":8,"callee":"karatsuba","expression":"karatsuba(\n        firstHigh + firstLow,\n        secondHigh + secondLow\n    )","value":105}
+{"sequence":103,"event":"function_call","callerCallId":8,"callee":"powerOfTen","expression":"powerOfTen(2 * half)"}
+{"sequence":104,"event":"call_arg","callerCallId":8,"callee":"powerOfTen","index":0,"expression":"2 * half","value":2}
+{"sequence":105,"event":"call_enter","callId":16,"parentCallId":8,"depth":4,"function":"powerOfTen"}
+{"sequence":106,"event":"function_param","callId":16,"function":"powerOfTen","name":"exponent","value":2}
+{"sequence":107,"event":"return_value","callId":16,"function":"powerOfTen","expression":"result","value":100}
+{"sequence":108,"event":"call_return","callId":16,"parentCallId":8,"function":"powerOfTen","reason":"return","value":100}
+{"sequence":109,"event":"function_result","callerCallId":8,"callee":"powerOfTen","expression":"powerOfTen(2 * half)","value":100}
+{"sequence":110,"event":"return_value","callId":8,"function":"karatsuba","expression":"(\n        highProduct * powerOfTen(2 * half)\n        + middleProduct * divisor\n        + lowProduct\n    )","value":2652}
+{"sequence":111,"event":"call_return","callId":8,"parentCallId":3,"function":"karatsuba","reason":"return","value":2652}
+{"sequence":112,"event":"function_result","callerCallId":3,"callee":"karatsuba","expression":"karatsuba(firstLow, secondLow)","value":2652}
+{"sequence":113,"event":"function_call","callerCallId":3,"callee":"karatsuba","expression":"karatsuba(firstHigh, secondHigh)"}
+{"sequence":114,"event":"call_arg","callerCallId":3,"callee":"karatsuba","index":0,"expression":"firstHigh","value":12}
+{"sequence":115,"event":"call_arg","callerCallId":3,"callee":"karatsuba","index":1,"expression":"secondHigh","value":56}
+{"sequence":116,"event":"call_enter","callId":17,"parentCallId":3,"depth":3,"function":"karatsuba"}
+{"sequence":117,"event":"function_param","callId":17,"function":"karatsuba","name":"first","value":12}
+{"sequence":118,"event":"function_param","callId":17,"function":"karatsuba","name":"second","value":56}
+{"sequence":119,"event":"function_call","callerCallId":17,"callee":"maximum","expression":"maximum(\n        countDigits(first),\n        countDigits(second)\n    )"}
+{"sequence":120,"event":"function_call","callerCallId":17,"callee":"countDigits","expression":"countDigits(first)"}
+{"sequence":121,"event":"call_arg","callerCallId":17,"callee":"countDigits","index":0,"expression":"first","value":12}
+{"sequence":122,"event":"call_enter","callId":18,"parentCallId":17,"depth":4,"function":"countDigits"}
+{"sequence":123,"event":"function_param","callId":18,"function":"countDigits","name":"number","value":12}
+{"sequence":124,"event":"return_value","callId":18,"function":"countDigits","expression":"digits","value":2}
+{"sequence":125,"event":"call_return","callId":18,"parentCallId":17,"function":"countDigits","reason":"return","value":2}
+{"sequence":126,"event":"function_result","callerCallId":17,"callee":"countDigits","expression":"countDigits(first)","value":2}
+{"sequence":127,"event":"call_arg","callerCallId":17,"callee":"maximum","index":0,"expression":"countDigits(first)","value":2}
+{"sequence":128,"event":"function_call","callerCallId":17,"callee":"countDigits","expression":"countDigits(second)"}
+{"sequence":129,"event":"call_arg","callerCallId":17,"callee":"countDigits","index":0,"expression":"second","value":56}
+{"sequence":130,"event":"call_enter","callId":19,"parentCallId":17,"depth":4,"function":"countDigits"}
+{"sequence":131,"event":"function_param","callId":19,"function":"countDigits","name":"number","value":56}
+{"sequence":132,"event":"return_value","callId":19,"function":"countDigits","expression":"digits","value":2}
+{"sequence":133,"event":"call_return","callId":19,"parentCallId":17,"function":"countDigits","reason":"return","value":2}
+{"sequence":134,"event":"function_result","callerCallId":17,"callee":"countDigits","expression":"countDigits(second)","value":2}
+{"sequence":135,"event":"call_arg","callerCallId":17,"callee":"maximum","index":1,"expression":"countDigits(second)","value":2}
+{"sequence":136,"event":"call_enter","callId":20,"parentCallId":17,"depth":4,"function":"maximum"}
+{"sequence":137,"event":"function_param","callId":20,"function":"maximum","name":"first","value":2}
+{"sequence":138,"event":"function_param","callId":20,"function":"maximum","name":"second","value":2}
+{"sequence":139,"event":"return_value","callId":20,"function":"maximum","expression":"second","value":2}
+{"sequence":140,"event":"call_return","callId":20,"parentCallId":17,"function":"maximum","reason":"return","value":2}
+{"sequence":141,"event":"function_result","callerCallId":17,"callee":"maximum","expression":"maximum(\n        countDigits(first),\n        countDigits(second)\n    )","value":2}
+{"sequence":142,"event":"function_call","callerCallId":17,"callee":"powerOfTen","expression":"powerOfTen(half)"}
+{"sequence":143,"event":"call_arg","callerCallId":17,"callee":"powerOfTen","index":0,"expression":"half","value":1}
+{"sequence":144,"event":"call_enter","callId":21,"parentCallId":17,"depth":4,"function":"powerOfTen"}
+{"sequence":145,"event":"function_param","callId":21,"function":"powerOfTen","name":"exponent","value":1}
+{"sequence":146,"event":"return_value","callId":21,"function":"powerOfTen","expression":"result","value":10}
+{"sequence":147,"event":"call_return","callId":21,"parentCallId":17,"function":"powerOfTen","reason":"return","value":10}
+{"sequence":148,"event":"function_result","callerCallId":17,"callee":"powerOfTen","expression":"powerOfTen(half)","value":10}
+{"sequence":149,"event":"function_call","callerCallId":17,"callee":"karatsuba","expression":"karatsuba(firstLow, secondLow)"}
+{"sequence":150,"event":"call_arg","callerCallId":17,"callee":"karatsuba","index":0,"expression":"firstLow","value":2}
+{"sequence":151,"event":"call_arg","callerCallId":17,"callee":"karatsuba","index":1,"expression":"secondLow","value":6}
+{"sequence":152,"event":"call_enter","callId":22,"parentCallId":17,"depth":4,"function":"karatsuba"}
+{"sequence":153,"event":"function_param","callId":22,"function":"karatsuba","name":"first","value":2}
+{"sequence":154,"event":"function_param","callId":22,"function":"karatsuba","name":"second","value":6}
+{"sequence":155,"event":"return_value","callId":22,"function":"karatsuba","expression":"first * second","value":12}
+{"sequence":156,"event":"call_return","callId":22,"parentCallId":17,"function":"karatsuba","reason":"return","value":12}
+{"sequence":157,"event":"function_result","callerCallId":17,"callee":"karatsuba","expression":"karatsuba(firstLow, secondLow)","value":12}
+{"sequence":158,"event":"function_call","callerCallId":17,"callee":"karatsuba","expression":"karatsuba(firstHigh, secondHigh)"}
+{"sequence":159,"event":"call_arg","callerCallId":17,"callee":"karatsuba","index":0,"expression":"firstHigh","value":1}
+{"sequence":160,"event":"call_arg","callerCallId":17,"callee":"karatsuba","index":1,"expression":"secondHigh","value":5}
+{"sequence":161,"event":"call_enter","callId":23,"parentCallId":17,"depth":4,"function":"karatsuba"}
+{"sequence":162,"event":"function_param","callId":23,"function":"karatsuba","name":"first","value":1}
+{"sequence":163,"event":"function_param","callId":23,"function":"karatsuba","name":"second","value":5}
+{"sequence":164,"event":"return_value","callId":23,"function":"karatsuba","expression":"first * second","value":5}
+{"sequence":165,"event":"call_return","callId":23,"parentCallId":17,"function":"karatsuba","reason":"return","value":5}
+{"sequence":166,"event":"function_result","callerCallId":17,"callee":"karatsuba","expression":"karatsuba(firstHigh, secondHigh)","value":5}
+{"sequence":167,"event":"function_call","callerCallId":17,"callee":"karatsuba","expression":"karatsuba(\n        firstHigh + firstLow,\n        secondHigh + secondLow\n    )"}
+{"sequence":168,"event":"call_arg","callerCallId":17,"callee":"karatsuba","index":0,"expression":"firstHigh + firstLow","value":3}
+{"sequence":169,"event":"call_arg","callerCallId":17,"callee":"karatsuba","index":1,"expression":"secondHigh + secondLow","value":11}
+{"sequence":170,"event":"call_enter","callId":24,"parentCallId":17,"depth":4,"function":"karatsuba"}
+{"sequence":171,"event":"function_param","callId":24,"function":"karatsuba","name":"first","value":3}
+{"sequence":172,"event":"function_param","callId":24,"function":"karatsuba","name":"second","value":11}
+{"sequence":173,"event":"return_value","callId":24,"function":"karatsuba","expression":"first * second","value":33}
+{"sequence":174,"event":"call_return","callId":24,"parentCallId":17,"function":"karatsuba","reason":"return","value":33}
+{"sequence":175,"event":"function_result","callerCallId":17,"callee":"karatsuba","expression":"karatsuba(\n        firstHigh + firstLow,\n        secondHigh + secondLow\n    )","value":33}
+{"sequence":176,"event":"function_call","callerCallId":17,"callee":"powerOfTen","expression":"powerOfTen(2 * half)"}
+{"sequence":177,"event":"call_arg","callerCallId":17,"callee":"powerOfTen","index":0,"expression":"2 * half","value":2}
+{"sequence":178,"event":"call_enter","callId":25,"parentCallId":17,"depth":4,"function":"powerOfTen"}
+{"sequence":179,"event":"function_param","callId":25,"function":"powerOfTen","name":"exponent","value":2}
+{"sequence":180,"event":"return_value","callId":25,"function":"powerOfTen","expression":"result","value":100}
+{"sequence":181,"event":"call_return","callId":25,"parentCallId":17,"function":"powerOfTen","reason":"return","value":100}
+{"sequence":182,"event":"function_result","callerCallId":17,"callee":"powerOfTen","expression":"powerOfTen(2 * half)","value":100}
+{"sequence":183,"event":"return_value","callId":17,"function":"karatsuba","expression":"(\n        highProduct * powerOfTen(2 * half)\n        + middleProduct * divisor\n        + lowProduct\n    )","value":672}
+{"sequence":184,"event":"call_return","callId":17,"parentCallId":3,"function":"karatsuba","reason":"return","value":672}
+{"sequence":185,"event":"function_result","callerCallId":3,"callee":"karatsuba","expression":"karatsuba(firstHigh, secondHigh)","value":672}
+{"sequence":186,"event":"function_call","callerCallId":3,"callee":"karatsuba","expression":"karatsuba(\n        firstHigh + firstLow,\n        secondHigh + secondLow\n    )"}
+{"sequence":187,"event":"call_arg","callerCallId":3,"callee":"karatsuba","index":0,"expression":"firstHigh + firstLow","value":46}
+{"sequence":188,"event":"call_arg","callerCallId":3,"callee":"karatsuba","index":1,"expression":"secondHigh + secondLow","value":134}
+{"sequence":189,"event":"call_enter","callId":26,"parentCallId":3,"depth":3,"function":"karatsuba"}
+{"sequence":190,"event":"function_param","callId":26,"function":"karatsuba","name":"first","value":46}
+{"sequence":191,"event":"function_param","callId":26,"function":"karatsuba","name":"second","value":134}
+{"sequence":192,"event":"function_call","callerCallId":26,"callee":"maximum","expression":"maximum(\n        countDigits(first),\n        countDigits(second)\n    )"}
+{"sequence":193,"event":"function_call","callerCallId":26,"callee":"countDigits","expression":"countDigits(first)"}
+{"sequence":194,"event":"call_arg","callerCallId":26,"callee":"countDigits","index":0,"expression":"first","value":46}
+{"sequence":195,"event":"call_enter","callId":27,"parentCallId":26,"depth":4,"function":"countDigits"}
+{"sequence":196,"event":"function_param","callId":27,"function":"countDigits","name":"number","value":46}
+{"sequence":197,"event":"return_value","callId":27,"function":"countDigits","expression":"digits","value":2}
+{"sequence":198,"event":"call_return","callId":27,"parentCallId":26,"function":"countDigits","reason":"return","value":2}
+{"sequence":199,"event":"function_result","callerCallId":26,"callee":"countDigits","expression":"countDigits(first)","value":2}
+{"sequence":200,"event":"call_arg","callerCallId":26,"callee":"maximum","index":0,"expression":"countDigits(first)","value":2}
+{"sequence":201,"event":"function_call","callerCallId":26,"callee":"countDigits","expression":"countDigits(second)"}
+{"sequence":202,"event":"call_arg","callerCallId":26,"callee":"countDigits","index":0,"expression":"second","value":134}
+{"sequence":203,"event":"call_enter","callId":28,"parentCallId":26,"depth":4,"function":"countDigits"}
+{"sequence":204,"event":"function_param","callId":28,"function":"countDigits","name":"number","value":134}
+{"sequence":205,"event":"return_value","callId":28,"function":"countDigits","expression":"digits","value":3}
+{"sequence":206,"event":"call_return","callId":28,"parentCallId":26,"function":"countDigits","reason":"return","value":3}
+{"sequence":207,"event":"function_result","callerCallId":26,"callee":"countDigits","expression":"countDigits(second)","value":3}
+{"sequence":208,"event":"call_arg","callerCallId":26,"callee":"maximum","index":1,"expression":"countDigits(second)","value":3}
+{"sequence":209,"event":"call_enter","callId":29,"parentCallId":26,"depth":4,"function":"maximum"}
+{"sequence":210,"event":"function_param","callId":29,"function":"maximum","name":"first","value":2}
+{"sequence":211,"event":"function_param","callId":29,"function":"maximum","name":"second","value":3}
+{"sequence":212,"event":"return_value","callId":29,"function":"maximum","expression":"second","value":3}
+{"sequence":213,"event":"call_return","callId":29,"parentCallId":26,"function":"maximum","reason":"return","value":3}
+{"sequence":214,"event":"function_result","callerCallId":26,"callee":"maximum","expression":"maximum(\n        countDigits(first),\n        countDigits(second)\n    )","value":3}
+{"sequence":215,"event":"function_call","callerCallId":26,"callee":"powerOfTen","expression":"powerOfTen(half)"}
+{"sequence":216,"event":"call_arg","callerCallId":26,"callee":"powerOfTen","index":0,"expression":"half","value":1}
+{"sequence":217,"event":"call_enter","callId":30,"parentCallId":26,"depth":4,"function":"powerOfTen"}
+{"sequence":218,"event":"function_param","callId":30,"function":"powerOfTen","name":"exponent","value":1}
+{"sequence":219,"event":"return_value","callId":30,"function":"powerOfTen","expression":"result","value":10}
+{"sequence":220,"event":"call_return","callId":30,"parentCallId":26,"function":"powerOfTen","reason":"return","value":10}
+{"sequence":221,"event":"function_result","callerCallId":26,"callee":"powerOfTen","expression":"powerOfTen(half)","value":10}
+{"sequence":222,"event":"function_call","callerCallId":26,"callee":"karatsuba","expression":"karatsuba(firstLow, secondLow)"}
+{"sequence":223,"event":"call_arg","callerCallId":26,"callee":"karatsuba","index":0,"expression":"firstLow","value":6}
+{"sequence":224,"event":"call_arg","callerCallId":26,"callee":"karatsuba","index":1,"expression":"secondLow","value":4}
+{"sequence":225,"event":"call_enter","callId":31,"parentCallId":26,"depth":4,"function":"karatsuba"}
+{"sequence":226,"event":"function_param","callId":31,"function":"karatsuba","name":"first","value":6}
+{"sequence":227,"event":"function_param","callId":31,"function":"karatsuba","name":"second","value":4}
+{"sequence":228,"event":"return_value","callId":31,"function":"karatsuba","expression":"first * second","value":24}
+{"sequence":229,"event":"call_return","callId":31,"parentCallId":26,"function":"karatsuba","reason":"return","value":24}
+{"sequence":230,"event":"function_result","callerCallId":26,"callee":"karatsuba","expression":"karatsuba(firstLow, secondLow)","value":24}
+{"sequence":231,"event":"function_call","callerCallId":26,"callee":"karatsuba","expression":"karatsuba(firstHigh, secondHigh)"}
+{"sequence":232,"event":"call_arg","callerCallId":26,"callee":"karatsuba","index":0,"expression":"firstHigh","value":4}
+{"sequence":233,"event":"call_arg","callerCallId":26,"callee":"karatsuba","index":1,"expression":"secondHigh","value":13}
+{"sequence":234,"event":"call_enter","callId":32,"parentCallId":26,"depth":4,"function":"karatsuba"}
+{"sequence":235,"event":"function_param","callId":32,"function":"karatsuba","name":"first","value":4}
+{"sequence":236,"event":"function_param","callId":32,"function":"karatsuba","name":"second","value":13}
+{"sequence":237,"event":"return_value","callId":32,"function":"karatsuba","expression":"first * second","value":52}
+{"sequence":238,"event":"call_return","callId":32,"parentCallId":26,"function":"karatsuba","reason":"return","value":52}
+{"sequence":239,"event":"function_result","callerCallId":26,"callee":"karatsuba","expression":"karatsuba(firstHigh, secondHigh)","value":52}
+{"sequence":240,"event":"function_call","callerCallId":26,"callee":"karatsuba","expression":"karatsuba(\n        firstHigh + firstLow,\n        secondHigh + secondLow\n    )"}
+{"sequence":241,"event":"call_arg","callerCallId":26,"callee":"karatsuba","index":0,"expression":"firstHigh + firstLow","value":10}
+{"sequence":242,"event":"call_arg","callerCallId":26,"callee":"karatsuba","index":1,"expression":"secondHigh + secondLow","value":17}
+{"sequence":243,"event":"call_enter","callId":33,"parentCallId":26,"depth":4,"function":"karatsuba"}
+{"sequence":244,"event":"function_param","callId":33,"function":"karatsuba","name":"first","value":10}
+{"sequence":245,"event":"function_param","callId":33,"function":"karatsuba","name":"second","value":17}
+{"sequence":246,"event":"function_call","callerCallId":33,"callee":"maximum","expression":"maximum(\n        countDigits(first),\n        countDigits(second)\n    )"}
+{"sequence":247,"event":"function_call","callerCallId":33,"callee":"countDigits","expression":"countDigits(first)"}
+{"sequence":248,"event":"call_arg","callerCallId":33,"callee":"countDigits","index":0,"expression":"first","value":10}
+{"sequence":249,"event":"call_enter","callId":34,"parentCallId":33,"depth":5,"function":"countDigits"}
+{"sequence":250,"event":"function_param","callId":34,"function":"countDigits","name":"number","value":10}
+{"sequence":251,"event":"return_value","callId":34,"function":"countDigits","expression":"digits","value":2}
+{"sequence":252,"event":"call_return","callId":34,"parentCallId":33,"function":"countDigits","reason":"return","value":2}
+{"sequence":253,"event":"function_result","callerCallId":33,"callee":"countDigits","expression":"countDigits(first)","value":2}
+{"sequence":254,"event":"call_arg","callerCallId":33,"callee":"maximum","index":0,"expression":"countDigits(first)","value":2}
+{"sequence":255,"event":"function_call","callerCallId":33,"callee":"countDigits","expression":"countDigits(second)"}
+{"sequence":256,"event":"call_arg","callerCallId":33,"callee":"countDigits","index":0,"expression":"second","value":17}
+{"sequence":257,"event":"call_enter","callId":35,"parentCallId":33,"depth":5,"function":"countDigits"}
+{"sequence":258,"event":"function_param","callId":35,"function":"countDigits","name":"number","value":17}
+{"sequence":259,"event":"return_value","callId":35,"function":"countDigits","expression":"digits","value":2}
+{"sequence":260,"event":"call_return","callId":35,"parentCallId":33,"function":"countDigits","reason":"return","value":2}
+{"sequence":261,"event":"function_result","callerCallId":33,"callee":"countDigits","expression":"countDigits(second)","value":2}
+{"sequence":262,"event":"call_arg","callerCallId":33,"callee":"maximum","index":1,"expression":"countDigits(second)","value":2}
+{"sequence":263,"event":"call_enter","callId":36,"parentCallId":33,"depth":5,"function":"maximum"}
+{"sequence":264,"event":"function_param","callId":36,"function":"maximum","name":"first","value":2}
+{"sequence":265,"event":"function_param","callId":36,"function":"maximum","name":"second","value":2}
+{"sequence":266,"event":"return_value","callId":36,"function":"maximum","expression":"second","value":2}
+{"sequence":267,"event":"call_return","callId":36,"parentCallId":33,"function":"maximum","reason":"return","value":2}
+{"sequence":268,"event":"function_result","callerCallId":33,"callee":"maximum","expression":"maximum(\n        countDigits(first),\n        countDigits(second)\n    )","value":2}
+{"sequence":269,"event":"function_call","callerCallId":33,"callee":"powerOfTen","expression":"powerOfTen(half)"}
+{"sequence":270,"event":"call_arg","callerCallId":33,"callee":"powerOfTen","index":0,"expression":"half","value":1}
+{"sequence":271,"event":"call_enter","callId":37,"parentCallId":33,"depth":5,"function":"powerOfTen"}
+{"sequence":272,"event":"function_param","callId":37,"function":"powerOfTen","name":"exponent","value":1}
+{"sequence":273,"event":"return_value","callId":37,"function":"powerOfTen","expression":"result","value":10}
+{"sequence":274,"event":"call_return","callId":37,"parentCallId":33,"function":"powerOfTen","reason":"return","value":10}
+{"sequence":275,"event":"function_result","callerCallId":33,"callee":"powerOfTen","expression":"powerOfTen(half)","value":10}
+{"sequence":276,"event":"function_call","callerCallId":33,"callee":"karatsuba","expression":"karatsuba(firstLow, secondLow)"}
+{"sequence":277,"event":"call_arg","callerCallId":33,"callee":"karatsuba","index":0,"expression":"firstLow","value":0}
+{"sequence":278,"event":"call_arg","callerCallId":33,"callee":"karatsuba","index":1,"expression":"secondLow","value":7}
+{"sequence":279,"event":"call_enter","callId":38,"parentCallId":33,"depth":5,"function":"karatsuba"}
+{"sequence":280,"event":"function_param","callId":38,"function":"karatsuba","name":"first","value":0}
+{"sequence":281,"event":"function_param","callId":38,"function":"karatsuba","name":"second","value":7}
+{"sequence":282,"event":"return_value","callId":38,"function":"karatsuba","expression":"first * second","value":0}
+{"sequence":283,"event":"call_return","callId":38,"parentCallId":33,"function":"karatsuba","reason":"return","value":0}
+{"sequence":284,"event":"function_result","callerCallId":33,"callee":"karatsuba","expression":"karatsuba(firstLow, secondLow)","value":0}
+{"sequence":285,"event":"function_call","callerCallId":33,"callee":"karatsuba","expression":"karatsuba(firstHigh, secondHigh)"}
+{"sequence":286,"event":"call_arg","callerCallId":33,"callee":"karatsuba","index":0,"expression":"firstHigh","value":1}
+{"sequence":287,"event":"call_arg","callerCallId":33,"callee":"karatsuba","index":1,"expression":"secondHigh","value":1}
+{"sequence":288,"event":"call_enter","callId":39,"parentCallId":33,"depth":5,"function":"karatsuba"}
+{"sequence":289,"event":"function_param","callId":39,"function":"karatsuba","name":"first","value":1}
+{"sequence":290,"event":"function_param","callId":39,"function":"karatsuba","name":"second","value":1}
+{"sequence":291,"event":"return_value","callId":39,"function":"karatsuba","expression":"first * second","value":1}
+{"sequence":292,"event":"call_return","callId":39,"parentCallId":33,"function":"karatsuba","reason":"return","value":1}
+{"sequence":293,"event":"function_result","callerCallId":33,"callee":"karatsuba","expression":"karatsuba(firstHigh, secondHigh)","value":1}
+{"sequence":294,"event":"function_call","callerCallId":33,"callee":"karatsuba","expression":"karatsuba(\n        firstHigh + firstLow,\n        secondHigh + secondLow\n    )"}
+{"sequence":295,"event":"call_arg","callerCallId":33,"callee":"karatsuba","index":0,"expression":"firstHigh + firstLow","value":1}
+{"sequence":296,"event":"call_arg","callerCallId":33,"callee":"karatsuba","index":1,"expression":"secondHigh + secondLow","value":8}
+{"sequence":297,"event":"call_enter","callId":40,"parentCallId":33,"depth":5,"function":"karatsuba"}
+{"sequence":298,"event":"function_param","callId":40,"function":"karatsuba","name":"first","value":1}
+{"sequence":299,"event":"function_param","callId":40,"function":"karatsuba","name":"second","value":8}
+{"sequence":300,"event":"return_value","callId":40,"function":"karatsuba","expression":"first * second","value":8}
+{"sequence":301,"event":"call_return","callId":40,"parentCallId":33,"function":"karatsuba","reason":"return","value":8}
+{"sequence":302,"event":"function_result","callerCallId":33,"callee":"karatsuba","expression":"karatsuba(\n        firstHigh + firstLow,\n        secondHigh + secondLow\n    )","value":8}
+{"sequence":303,"event":"function_call","callerCallId":33,"callee":"powerOfTen","expression":"powerOfTen(2 * half)"}
+{"sequence":304,"event":"call_arg","callerCallId":33,"callee":"powerOfTen","index":0,"expression":"2 * half","value":2}
+{"sequence":305,"event":"call_enter","callId":41,"parentCallId":33,"depth":5,"function":"powerOfTen"}
+{"sequence":306,"event":"function_param","callId":41,"function":"powerOfTen","name":"exponent","value":2}
+{"sequence":307,"event":"return_value","callId":41,"function":"powerOfTen","expression":"result","value":100}
+{"sequence":308,"event":"call_return","callId":41,"parentCallId":33,"function":"powerOfTen","reason":"return","value":100}
+{"sequence":309,"event":"function_result","callerCallId":33,"callee":"powerOfTen","expression":"powerOfTen(2 * half)","value":100}
+{"sequence":310,"event":"return_value","callId":33,"function":"karatsuba","expression":"(\n        highProduct * powerOfTen(2 * half)\n        + middleProduct * divisor\n        + lowProduct\n    )","value":170}
+{"sequence":311,"event":"call_return","callId":33,"parentCallId":26,"function":"karatsuba","reason":"return","value":170}
+{"sequence":312,"event":"function_result","callerCallId":26,"callee":"karatsuba","expression":"karatsuba(\n        firstHigh + firstLow,\n        secondHigh + secondLow\n    )","value":170}
+{"sequence":313,"event":"function_call","callerCallId":26,"callee":"powerOfTen","expression":"powerOfTen(2 * half)"}
+{"sequence":314,"event":"call_arg","callerCallId":26,"callee":"powerOfTen","index":0,"expression":"2 * half","value":2}
+{"sequence":315,"event":"call_enter","callId":42,"parentCallId":26,"depth":4,"function":"powerOfTen"}
+{"sequence":316,"event":"function_param","callId":42,"function":"powerOfTen","name":"exponent","value":2}
+{"sequence":317,"event":"return_value","callId":42,"function":"powerOfTen","expression":"result","value":100}
+{"sequence":318,"event":"call_return","callId":42,"parentCallId":26,"function":"powerOfTen","reason":"return","value":100}
+{"sequence":319,"event":"function_result","callerCallId":26,"callee":"powerOfTen","expression":"powerOfTen(2 * half)","value":100}
+{"sequence":320,"event":"return_value","callId":26,"function":"karatsuba","expression":"(\n        highProduct * powerOfTen(2 * half)\n        + middleProduct * divisor\n        + lowProduct\n    )","value":6164}
+{"sequence":321,"event":"call_return","callId":26,"parentCallId":3,"function":"karatsuba","reason":"return","value":6164}
+{"sequence":322,"event":"function_result","callerCallId":3,"callee":"karatsuba","expression":"karatsuba(\n        firstHigh + firstLow,\n        secondHigh + secondLow\n    )","value":6164}
+{"sequence":323,"event":"function_call","callerCallId":3,"callee":"powerOfTen","expression":"powerOfTen(2 * half)"}
+{"sequence":324,"event":"call_arg","callerCallId":3,"callee":"powerOfTen","index":0,"expression":"2 * half","value":4}
+{"sequence":325,"event":"call_enter","callId":43,"parentCallId":3,"depth":3,"function":"powerOfTen"}
+{"sequence":326,"event":"function_param","callId":43,"function":"powerOfTen","name":"exponent","value":4}
+{"sequence":327,"event":"return_value","callId":43,"function":"powerOfTen","expression":"result","value":10000}
+{"sequence":328,"event":"call_return","callId":43,"parentCallId":3,"function":"powerOfTen","reason":"return","value":10000}
+{"sequence":329,"event":"function_result","callerCallId":3,"callee":"powerOfTen","expression":"powerOfTen(2 * half)","value":10000}
+{"sequence":330,"event":"return_value","callId":3,"function":"karatsuba","expression":"(\n        highProduct * powerOfTen(2 * half)\n        + middleProduct * divisor\n        + lowProduct\n    )","value":7006652}
+{"sequence":331,"event":"call_return","callId":3,"parentCallId":2,"function":"karatsuba","reason":"return","value":7006652}
+{"sequence":332,"event":"function_result","callerCallId":2,"callee":"karatsuba","expression":"karatsuba(1234, 5678)","value":7006652}
+{"sequence":333,"event":"return_value","callId":2,"function":"multiplyNumbers","expression":"karatsuba(1234, 5678)","value":7006652}
+{"sequence":334,"event":"call_return","callId":2,"parentCallId":1,"function":"multiplyNumbers","reason":"return","value":7006652}
+{"sequence":335,"event":"function_result","callerCallId":1,"callee":"multiplyNumbers","expression":"multiplyNumbers()","value":7006652}
+{"sequence":336,"event":"return_value","callId":1,"function":"main","expression":"multiplyNumbers()","value":7006652}
+{"sequence":337,"event":"call_return","callId":1,"parentCallId":0,"function":"main","reason":"return","value":7006652}

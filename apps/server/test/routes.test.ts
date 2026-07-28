@@ -12,8 +12,8 @@ vi.mock("../src/services/jobStatusService.js", () => ({
   getJobStatus: vi.fn(),
 }));
 
-vi.mock("../src/services/jobEventsService.js", () => ({
-  readJobEventSnapshot: vi.fn(),
+vi.mock("../src/services/jobResultService.js", () => ({
+  getJobResult: vi.fn(),
 }));
 
 vi.mock("../src/services/jobArtifactService.js", () => ({
@@ -22,7 +22,7 @@ vi.mock("../src/services/jobArtifactService.js", () => ({
 
 const { submitCode } = await import("../src/services/submitCodeService.js");
 const { getJobStatus } = await import("../src/services/jobStatusService.js");
-const { readJobEventSnapshot } = await import("../src/services/jobEventsService.js");
+const { getJobResult } = await import("../src/services/jobResultService.js");
 const { readJobArtifact } = await import("../src/services/jobArtifactService.js");
 const { createServer } = await import("../src/http/createServer.js");
 const { registerStaticFrontend } = await import("../src/http/staticFrontend.js");
@@ -32,7 +32,7 @@ const { resetSubmitRequestGuardsForTests } = await import(
 
 const mockedSubmitCode = vi.mocked(submitCode);
 const mockedGetJobStatus = vi.mocked(getJobStatus);
-const mockedReadJobEventSnapshot = vi.mocked(readJobEventSnapshot);
+const mockedGetJobResult = vi.mocked(getJobResult);
 const mockedReadJobArtifact = vi.mocked(readJobArtifact);
 
 const servers: Array<ReturnType<typeof createServer>> = [];
@@ -73,7 +73,7 @@ describe("server routes", () => {
       job_id: "job_signed",
       status: "ready_s1",
       status_url: "/v1/jobs/job_signed",
-      events_url: "/v1/jobs/job_signed/events",
+      result_url: "/v1/jobs/job_signed/result",
       expires_at: "2026-07-27T00:00:00.000Z",
     });
 
@@ -94,7 +94,7 @@ describe("server routes", () => {
       job_id: "job_signed",
       status: "ready_s1",
       status_url: "/v1/jobs/job_signed",
-      events_url: "/v1/jobs/job_signed/events",
+      result_url: "/v1/jobs/job_signed/result",
       expires_at: "2026-07-27T00:00:00.000Z",
     });
     expect(mockedSubmitCode).toHaveBeenCalledWith({
@@ -157,7 +157,7 @@ describe("server routes", () => {
       job_id: "job_signed",
       status: "ready_s1",
       status_url: "/v1/jobs/job_signed",
-      events_url: "/v1/jobs/job_signed/events",
+      result_url: "/v1/jobs/job_signed/result",
       expires_at: "2026-07-27T00:00:00.000Z",
     });
 
@@ -251,53 +251,33 @@ describe("server routes", () => {
     });
   });
 
-  it("streams terminal job events over SSE", async () => {
-    mockedReadJobEventSnapshot.mockResolvedValue({
-      job: {
-        jobId: "internal-job-id",
-        signedPublicJobId: "job_signed",
-        language: "cpp",
-        status: "completed",
-        originalCodeObjectId: null,
-        inputObjectId: null,
-        outputObjectId: "objects/output",
-        error: null,
-        artifactManifest: {
-          jobId: "internal-job-id",
-          createdAt: "2026-07-27T00:01:00.000Z",
-          artifacts: [{ kind: "trace_jsonl", objectId: "objects/trace.jsonl" }],
-        },
-        expiresAt: new Date("2026-07-27T06:00:00.000Z"),
-        createdAt: new Date("2026-07-27T00:00:00.000Z"),
-        updatedAt: new Date("2026-07-27T00:01:00.000Z"),
-      },
+  it("returns a completed job result with static json and trace jsonl", async () => {
+    mockedGetJobResult.mockResolvedValue({
+      job_id: "job_signed",
+      status: "completed",
       terminal: true,
-      events: [
-        {
-          event: "execution_completed",
-          data: {
-            job_id: "job_signed",
-            status: "completed",
-            static_json_object_id: null,
-            trace_jsonl_object_id: "objects/trace.jsonl",
-            artifacts: [{ kind: "trace_jsonl", objectId: "objects/trace.jsonl" }],
-          },
-        },
-      ],
+      static_json: "{\"schemaVersion\":1}\n",
+      trace_jsonl: "{\"sequence\":1,\"event\":\"trace_start\"}\n",
+      static_tree_svg: "<svg></svg>\n",
     });
 
     const server = testServer();
 
     const response = await server.inject({
       method: "GET",
-      url: "/v1/jobs/job_signed/events",
+      url: "/v1/jobs/job_signed/result",
     });
 
     expect(response.statusCode).toBe(200);
-    expect(response.headers["content-type"]).toContain("text/event-stream");
-    expect(response.body).toContain("event: connected");
-    expect(response.body).toContain("event: execution_completed");
-    expect(response.body).toContain("objects/trace.jsonl");
+    expect(response.json()).toEqual({
+      job_id: "job_signed",
+      status: "completed",
+      terminal: true,
+      static_json: "{\"schemaVersion\":1}\n",
+      trace_jsonl: "{\"sequence\":1,\"event\":\"trace_start\"}\n",
+      static_tree_svg: "<svg></svg>\n",
+    });
+    expect(mockedGetJobResult).toHaveBeenCalledWith("job_signed");
   });
 
   it("returns job artifacts by kind", async () => {

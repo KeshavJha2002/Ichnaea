@@ -109,6 +109,30 @@ describe("runStageOne", () => {
     });
   });
 
+  it("accepts high main return codes because shell statuses cannot prove a signal", async () => {
+    sandboxMock.runUserCode.mockResolvedValue({
+      jobId: "job-1",
+      outputObjectId: "job-1/s1",
+      phase: "run",
+      exitCode: 188,
+      timedOut: false,
+      stdoutObjectId: "job-1/s1/stdout.txt",
+      stderrObjectId: "job-1/s1/stderr.txt",
+    });
+
+    await expect(
+      runStageOne({ jobId: "job-1", stageName: "s1", attempt: 1 }),
+    ).resolves.toEqual({
+      ok: true,
+      nextStatus: "ready_s2",
+      artifacts: {
+        output: "job-1/s1",
+        stdout: "job-1/s1/stdout.txt",
+        stderr: "job-1/s1/stderr.txt",
+      },
+    });
+  });
+
   it("maps runtime timeout to timed_out", async () => {
     sandboxMock.runUserCode.mockResolvedValue({
       jobId: "job-1",
