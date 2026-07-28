@@ -1,5 +1,7 @@
 # Tracer
 
+Live static demo: https://ichnaea-frontend-xs8j-iota.vercel.app/
+
 ![HLD Design](./design/mvp.png)
 
 Tracer is a v1 MVP for **Ichnea**, an deterministic C++ code-execution visualization.
