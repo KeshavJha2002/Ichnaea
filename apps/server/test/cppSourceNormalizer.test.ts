@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import {
+  createExecutableCppSource,
   getBitsReplacementIncludeBlock,
   normalizeCppSource,
 } from "../src/security/cppSourceNormalizer.js";
@@ -27,4 +28,35 @@ int main() { return 0; }
     expect(normalized.match(/#include <algorithm>/gu)).toHaveLength(2);
     expect(normalized).not.toContain("bits/stdc++.h");
   });
+
+  it("creates an executable source with the MVP headers and std namespace", () => {
+    const executable = createExecutableCppSource(`class Solution {
+public:
+  string value() { return "ok"; }
+};
+`);
+
+    expect(executable).toMatch(
+      new RegExp(
+        `^${escapeRegExp(getBitsReplacementIncludeBlock())}\\nusing namespace std;\\n\\nclass Solution`,
+        "u",
+      ),
+    );
+  });
+
+  it("strips duplicate convenience headers and std namespace from executable source", () => {
+    const executable = createExecutableCppSource(`#include <bits/stdc++.h>
+#include <vector>
+using namespace std;
+int main() { vector<int> values; }
+`);
+
+    expect(executable.match(/#include <vector>/gu)).toHaveLength(1);
+    expect(executable.match(/using namespace std;/gu)).toHaveLength(1);
+    expect(executable).not.toContain("bits/stdc++.h");
+  });
 });
+
+function escapeRegExp(value: string): string {
+  return value.replace(/[.*+?^${}()|[\]\\]/gu, "\\$&");
+}

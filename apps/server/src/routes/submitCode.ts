@@ -1,7 +1,7 @@
 import type { FastifyReply, FastifyRequest } from "fastify";
 
 import type { SubmitCodeErrorResponse } from "../contracts/submitCodeContract.js";
-import { submitCode } from "../services/submitCodeService.js";
+import { IdempotencyKeyReusedError, submitCode } from "../services/submitCodeService.js";
 
 export async function handleSubmitCode(
   request: FastifyRequest,
@@ -9,9 +9,16 @@ export async function handleSubmitCode(
 ): Promise<void> {
   let result: Awaited<ReturnType<typeof submitCode>>;
 
+  const idempotencyKey = request.headers["idempotency-key"] as string | undefined;
+
   try {
-    result = await submitCode(request.body);
+    result = await submitCode(request.body, idempotencyKey);
   } catch (error) {
+    if (error instanceof IdempotencyKeyReusedError) {
+      await reply.code(409).send({ code: "IDEMPOTENCY_KEY_REUSED" });
+      return;
+    }
+
     request.log.error(
       { err: error, requestId: request.id },
       "failed to create submission job",
@@ -20,7 +27,8 @@ export async function handleSubmitCode(
     const isValidationError =
       message.startsWith("request body") ||
       message.startsWith("language") ||
-      message.startsWith("code");
+      message.startsWith("code") ||
+      message.startsWith("Idempotency-Key");
 
     await writeError(
       reply,
@@ -31,7 +39,7 @@ export async function handleSubmitCode(
     return;
   }
 
-  await reply.code(202).send(result);
+  await reply.code(result.statusCode).send(result.response);
 }
 
 async function writeError(

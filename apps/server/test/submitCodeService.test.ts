@@ -23,9 +23,19 @@ vi.mock("@tracer/config", () => ({
   })),
 }));
 
+const mockClient = {
+  query: vi.fn(),
+  release: vi.fn(),
+};
+
 vi.mock("@tracer/job-store", () => ({
   createJob: vi.fn(),
-  createPostgresPool: vi.fn(() => ({ mockedPool: true })),
+  createIdempotencyKey: vi.fn(),
+  getIdempotencyKey: vi.fn(),
+  createPostgresPool: vi.fn(() => ({
+    connect: vi.fn(() => Promise.resolve(mockClient)),
+    end: vi.fn(),
+  })),
 }));
 
 vi.mock("@tracer/job-queue", () => ({
@@ -48,6 +58,31 @@ const mockedWriteFile = vi.mocked(fs.default.writeFile);
 beforeEach(() => {
   vi.useRealTimers();
   vi.clearAllMocks();
+  
+  mockClient.query.mockImplementation(async (query: string, params?: any[]) => {
+    if (query === "BEGIN" || query === "COMMIT" || query === "ROLLBACK") {
+      return { rows: [] };
+    }
+    
+    if (query.includes("INSERT INTO jobs")) {
+      const [jobId, publicJobId] = params || [];
+      return {
+        rows: [
+          {
+            job_id: jobId,
+            public_job_id: publicJobId,
+            language: "cpp",
+            status: "ready_s1",
+            expires_at: new Date("2026-07-27T06:00:00.000Z"),
+            created_at: new Date("2026-07-27T00:00:00.000Z"),
+            updated_at: new Date("2026-07-27T00:00:00.000Z"),
+          },
+        ],
+      };
+    }
+    
+    return { rows: [] };
+  });
 });
 
 describe("submitCode", () => {
@@ -77,25 +112,31 @@ describe("submitCode", () => {
         input: [3, 1, 5, 8],
       }),
     ).resolves.toEqual({
-      job_id: "job_signed.public_signature",
-      status: "ready_s1",
-      status_url: "/v1/jobs/job_signed.public_signature",
-      result_url: "/v1/jobs/job_signed.public_signature/result",
-      expires_at: "2026-07-27T06:00:00.000Z",
+      response: {
+        job_id: "job_signed.public_signature",
+        status: "ready_s1",
+        status_url: "/v1/jobs/job_signed.public_signature",
+        result_url: "/v1/jobs/job_signed.public_signature/result",
+        expires_at: "2026-07-27T06:00:00.000Z",
+      },
+      statusCode: 202,
     });
 
-    expect(mockedCreateJob).toHaveBeenCalledWith(
-      { mockedPool: true },
-      expect.objectContaining({
-        signedPublicJobId: "job_signed.public_signature",
-        language: "cpp",
-        status: "ready_s1",
-        originalCodeObjectId: expect.stringMatching(/^[0-9a-f-]+\/original\.cpp$/u),
-        inputObjectId: expect.stringMatching(/^[0-9a-f-]+\/input\.txt$/u),
-        expiresAt: new Date("2026-07-27T06:00:00.000Z"),
-      }),
+    const insertJobCall = mockClient.query.mock.calls.find(
+      (call: any[]) => call[0]?.includes && call[0].includes("INSERT INTO jobs"),
     );
-    expect(mockedCreateJob.mock.calls[0]?.[1].jobId).toEqual(expect.any(String));
+    expect(insertJobCall).toBeDefined();
+    expect(insertJobCall?.[1]).toEqual(
+      expect.arrayContaining([
+        expect.stringMatching(/^[0-9a-f-]{36}$/),
+        "job_signed.public_signature",
+        "cpp",
+        "ready_s1",
+        expect.stringMatching(/^[0-9a-f-]+\/original\.cpp$/u),
+        expect.stringMatching(/^[0-9a-f-]+\/input\.txt$/u),
+        new Date("2026-07-27T06:00:00.000Z"),
+      ]),
+    );
     expect(mockedMkdir).toHaveBeenCalledWith(
       expect.stringMatching(/\.runtime\/objects\/[0-9a-f-]+$/u),
       { recursive: true },
@@ -115,7 +156,7 @@ describe("submitCode", () => {
       expect.stringMatching(/\.runtime\/objects\/[0-9a-f-]+\/original\.cpp$/u),
     );
     expect(producerMock.publishTraceJobRequested).toHaveBeenCalledWith({
-      jobId: "internal-job-id",
+      jobId: expect.stringMatching(/^[0-9a-f-]{36}$/),
       stage: "s1",
       attempt: 1,
     });

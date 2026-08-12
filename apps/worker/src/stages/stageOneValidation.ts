@@ -1,3 +1,5 @@
+import { readFile } from "node:fs/promises";
+
 import type { StageContext, StageResult } from "../orchestration/stageRunner.js";
 import {
   resolveRuntimeObjectPath,
@@ -21,11 +23,13 @@ export async function runStageOne(context: StageContext): Promise<StageResult> {
   }
 
   if (result.phase === "compile" && result.exitCode !== 0) {
+    const compileError = await readCompilerError(result.stderrObjectId);
+
     return {
       ok: false,
       status: "code_error_s1",
       retryable: false,
-      error: `stage one validation failed during ${result.phase}`,
+      error: compileError || `stage one validation failed during ${result.phase}`,
     };
   }
 
@@ -43,7 +47,7 @@ export async function runStageOne(context: StageContext): Promise<StageResult> {
 export function createStageOneExecutionRequest(
   context: StageContext,
 ): SandboxExecutionRequest {
-  const sourceObjectId = context.originalCodeObjectId ?? `${context.jobId}/original.cpp`;
+  const sourceObjectId = `${context.jobId}/execution.cpp`;
   const inputObjectId = context.inputObjectId ?? `${context.jobId}/input.txt`;
 
   return {
@@ -55,4 +59,12 @@ export function createStageOneExecutionRequest(
     timeoutSeconds: stageOneExecutionTimeoutSeconds,
     compileTimeoutSeconds: stageOneCompileTimeoutSeconds,
   };
+}
+
+async function readCompilerError(stderrObjectId: string): Promise<string> {
+  try {
+    return (await readFile(resolveRuntimeObjectPath(stderrObjectId), "utf8")).trim();
+  } catch {
+    return "";
+  }
 }

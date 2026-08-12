@@ -6,6 +6,12 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 
 vi.mock("../src/services/submitCodeService.js", () => ({
   submitCode: vi.fn(),
+  IdempotencyKeyReusedError: class IdempotencyKeyReusedError extends Error {
+    constructor() {
+      super("Idempotency key reused with different payload");
+      this.name = "IdempotencyKeyReusedError";
+    }
+  },
 }));
 
 vi.mock("../src/services/jobStatusService.js", () => ({
@@ -70,11 +76,14 @@ async function staticTestServer(frontendDistDir: string): Promise<ReturnType<typ
 describe("server routes", () => {
   it("accepts a valid C++ submission", async () => {
     mockedSubmitCode.mockResolvedValue({
-      job_id: "job_signed",
-      status: "ready_s1",
-      status_url: "/v1/jobs/job_signed",
-      result_url: "/v1/jobs/job_signed/result",
-      expires_at: "2026-07-27T00:00:00.000Z",
+      response: {
+        job_id: "job_signed",
+        status: "ready_s1",
+        status_url: "/v1/jobs/job_signed",
+        result_url: "/v1/jobs/job_signed/result",
+        expires_at: "2026-07-27T00:00:00.000Z",
+      },
+      statusCode: 202,
     });
 
     const server = testServer();
@@ -97,11 +106,14 @@ describe("server routes", () => {
       result_url: "/v1/jobs/job_signed/result",
       expires_at: "2026-07-27T00:00:00.000Z",
     });
-    expect(mockedSubmitCode).toHaveBeenCalledWith({
-      language: "cpp",
-      code: "int main() { return 0; }",
-      input: [3, 1, 5, 8],
-    });
+    expect(mockedSubmitCode).toHaveBeenCalledWith(
+      {
+        language: "cpp",
+        code: "int main() { return 0; }",
+        input: [3, 1, 5, 8],
+      },
+      undefined,
+    );
   });
 
   it("returns validation errors from submission", async () => {
@@ -154,11 +166,14 @@ describe("server routes", () => {
   it("rate limits submissions per client", async () => {
     process.env.SUBMIT_RATE_LIMIT_MAX_PER_MINUTE = "1";
     mockedSubmitCode.mockResolvedValue({
-      job_id: "job_signed",
-      status: "ready_s1",
-      status_url: "/v1/jobs/job_signed",
-      result_url: "/v1/jobs/job_signed/result",
-      expires_at: "2026-07-27T00:00:00.000Z",
+      response: {
+        job_id: "job_signed",
+        status: "ready_s1",
+        status_url: "/v1/jobs/job_signed",
+        result_url: "/v1/jobs/job_signed/result",
+        expires_at: "2026-07-27T00:00:00.000Z",
+      },
+      statusCode: 202,
     });
 
     const server = testServer();

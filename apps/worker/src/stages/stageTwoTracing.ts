@@ -26,6 +26,8 @@ type StageTwoPaths = {
   jobDir: string;
   sourceObjectId: string;
   sourceCpp: string;
+  executionSourceObjectId: string;
+  executionSourceCpp: string;
   inputObjectId: string;
   inputCppStdin: string;
   astDumpObjectId: string;
@@ -54,6 +56,7 @@ export async function runStageTwo(context: StageContext): Promise<StageResult> {
 
   try {
     await ensureReadable(paths.sourceCpp);
+    await ensureReadable(paths.executionSourceCpp);
     await mkdir(paths.jobDir, { recursive: true });
     await generateAstDump(paths);
     await writeStaticJson(context, paths);
@@ -69,7 +72,7 @@ export async function runStageTwo(context: StageContext): Promise<StageResult> {
       timeoutSeconds: Number(process.env.STAGE_TWO_TIMEOUT_SECONDS ?? 40),
       compileTimeoutSeconds: Number(process.env.CPP_COMPILE_TIMEOUT_SECONDS ?? 60),
     });
-    const executionFailure = classifyStageTwoExecutionFailure(execution);
+    const executionFailure = await classifyStageTwoExecutionFailure(execution);
     if (executionFailure) {
       return executionFailure;
     }
@@ -97,8 +100,20 @@ export function classifyStageTwoExecutionFailure(
     phase: "compile" | "run";
     exitCode: number;
     timedOut: boolean;
+    stderrObjectId?: string;
   },
-): StageResult | null {
+): Promise<StageResult | null> {
+  return classifyStageTwoExecutionFailureInternal(result);
+}
+
+async function classifyStageTwoExecutionFailureInternal(
+  result: {
+    phase: "compile" | "run";
+    exitCode: number;
+    timedOut: boolean;
+    stderrObjectId?: string;
+  },
+): Promise<StageResult | null> {
   if (result.timedOut) {
     return {
       ok: false,
@@ -109,11 +124,15 @@ export function classifyStageTwoExecutionFailure(
   }
 
   if (result.phase === "compile" && result.exitCode !== 0) {
+    const compileError = result.stderrObjectId
+      ? await readCompilerError(result.stderrObjectId)
+      : "";
+
     return {
       ok: false,
       status: "code_error_s2",
       retryable: false,
-      error: "stage two traced code failed during compile",
+      error: compileError || "stage two traced code failed during compile",
     };
   }
 
@@ -128,12 +147,15 @@ function resolveStageTwoPaths(
   const stageTwoObjectPrefix = `${jobId}/s2`;
   const jobDir = resolveRuntimeObjectPath(stageTwoObjectPrefix);
   const sourceObjectId = originalCodeObjectId ?? `${jobId}/original.cpp`;
+  const executionSourceObjectId = `${jobId}/execution.cpp`;
   const resolvedInputObjectId = inputObjectId ?? `${jobId}/input.txt`;
 
   return {
     jobDir,
     sourceObjectId,
     sourceCpp: resolveRuntimeObjectPath(sourceObjectId),
+    executionSourceObjectId,
+    executionSourceCpp: resolveRuntimeObjectPath(executionSourceObjectId),
     inputObjectId: resolvedInputObjectId,
     inputCppStdin: resolveRuntimeObjectPath(resolvedInputObjectId),
     astDumpObjectId: `${stageTwoObjectPrefix}/ast.dump.txt`,
@@ -153,7 +175,7 @@ async function generateAstDump(paths: StageTwoPaths): Promise<void> {
   const compiler = process.env.CPP_AST_COMPILER ?? "clang++";
   const standard = process.env.CPP_STANDARD ?? "c++20";
 
-  const result = await runCommand(
+  const result = await runCommandAllowFailure(
     compiler,
     [
       `-std=${standard}`,
@@ -165,7 +187,13 @@ async function generateAstDump(paths: StageTwoPaths): Promise<void> {
     paths.jobDir,
   );
 
-  await writeFile(paths.astDump, result.stdout, "utf8");
+  await writeFile(
+    paths.astDump,
+    result.exitCode === 0
+      ? result.stdout
+      : `${result.stdout}\n${result.stderr}`.trimStart(),
+    "utf8",
+  );
 }
 
 async function writeStaticJson(
@@ -223,11 +251,11 @@ async function generateTracedCpp(paths: StageTwoPaths): Promise<void> {
       paths.tracedCpp,
       "-trace-runtime-header",
       "trace_runtime.hpp",
-      paths.sourceCpp,
+      paths.executionSourceCpp,
       "--",
       `-std=${standard}`,
       `-I${paths.jobDir}`,
-      `-I${path.dirname(paths.sourceCpp)}`,
+      `-I${path.dirname(paths.executionSourceCpp)}`,
     ],
     paths.jobDir,
   );
@@ -463,6 +491,25 @@ async function runCommand(
   args: string[],
   cwd: string,
 ): Promise<{ stdout: string; stderr: string }> {
+  const completed = await runCommandAllowFailure(command, args, cwd);
+
+  if (completed.exitCode !== 0) {
+    throw new Error(
+      `${command} failed with exit code ${completed.exitCode}: ${completed.stderr.trim()}`,
+    );
+  }
+
+  return {
+    stdout: completed.stdout,
+    stderr: completed.stderr,
+  };
+}
+
+async function runCommandAllowFailure(
+  command: string,
+  args: string[],
+  cwd: string,
+): Promise<{ exitCode: number | null; stdout: string; stderr: string }> {
   const completed = await new Promise<{
     exitCode: number | null;
     stdout: string;
@@ -487,16 +534,7 @@ async function runCommand(
     });
   });
 
-  if (completed.exitCode !== 0) {
-    throw new Error(
-      `${command} failed with exit code ${completed.exitCode}: ${completed.stderr.trim()}`,
-    );
-  }
-
-  return {
-    stdout: completed.stdout,
-    stderr: completed.stderr,
-  };
+  return completed;
 }
 
 async function ensureReadable(filePath: string): Promise<void> {
@@ -509,4 +547,12 @@ async function ensureReadable(filePath: string): Promise<void> {
 
 function sha256(content: Buffer | string): string {
   return createHash("sha256").update(content).digest("hex");
+}
+
+async function readCompilerError(stderrObjectId: string): Promise<string> {
+  try {
+    return (await readFile(resolveRuntimeObjectPath(stderrObjectId), "utf8")).trim();
+  } catch {
+    return "";
+  }
 }

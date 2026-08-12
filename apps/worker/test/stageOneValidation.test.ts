@@ -4,8 +4,12 @@ const sandboxMock = vi.hoisted(() => ({
   resolveRuntimeObjectPath: vi.fn((objectId: string) => `/objects/${objectId}`),
   runUserCode: vi.fn(),
 }));
+const fsMock = vi.hoisted(() => ({
+  readFile: vi.fn(),
+}));
 
 vi.mock("../src/runtime/sandboxExecutionWorker.js", () => sandboxMock);
+vi.mock("node:fs/promises", () => fsMock);
 
 const { createStageOneExecutionRequest, runStageOne } = await import(
   "../src/stages/stageOneValidation.js"
@@ -13,16 +17,17 @@ const { createStageOneExecutionRequest, runStageOne } = await import(
 
 beforeEach(() => {
   vi.clearAllMocks();
+  fsMock.readFile.mockRejectedValue(new Error("not found"));
 });
 
 describe("runStageOne", () => {
-  it("selects the original source object and validation output object", () => {
+  it("selects the executable source object and validation output object", () => {
     expect(
       createStageOneExecutionRequest({ jobId: "job-1", stageName: "s1", attempt: 1 }),
     ).toEqual({
       jobId: "job-1",
       mode: "validation",
-      sourcePath: "/objects/job-1/original.cpp",
+      sourcePath: "/objects/job-1/execution.cpp",
       inputPath: "/objects/job-1/input.txt",
       outputObjectId: "job-1/s1",
       timeoutSeconds: 4,
@@ -56,7 +61,7 @@ describe("runStageOne", () => {
     expect(sandboxMock.runUserCode).toHaveBeenCalledWith({
       jobId: "job-1",
       mode: "validation",
-      sourcePath: "/objects/job-1/original.cpp",
+      sourcePath: "/objects/job-1/execution.cpp",
       inputPath: "/objects/job-1/input.txt",
       outputObjectId: "job-1/s1",
       timeoutSeconds: 4,
@@ -83,6 +88,33 @@ describe("runStageOne", () => {
       retryable: false,
       error: "stage one validation failed during compile",
     });
+  });
+
+  it("returns the compiler stderr for compile errors", async () => {
+    fsMock.readFile.mockResolvedValue("main.cpp:1:12: error: expected ';'\n");
+    sandboxMock.runUserCode.mockResolvedValue({
+      jobId: "job-1",
+      outputObjectId: "job-1/s1",
+      phase: "compile",
+      exitCode: 1,
+      timedOut: false,
+      stdoutObjectId: "job-1/s1/stdout.txt",
+      stderrObjectId: "job-1/s1/compile_stderr.txt",
+    });
+
+    await expect(
+      runStageOne({ jobId: "job-1", stageName: "s1", attempt: 1 }),
+    ).resolves.toEqual({
+      ok: false,
+      status: "code_error_s1",
+      retryable: false,
+      error: "main.cpp:1:12: error: expected ';'",
+    });
+
+    expect(fsMock.readFile).toHaveBeenCalledWith(
+      "/objects/job-1/s1/compile_stderr.txt",
+      "utf8",
+    );
   });
 
   it("accepts a normal non-zero main return code", async () => {
